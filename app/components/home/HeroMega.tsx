@@ -69,6 +69,10 @@ export interface HeroMegaData extends CustomClassProps {
   banner_link?: string;
   banner_fit?: DropdownRaw;
   banner_height?: DropdownRaw;
+  badge?: string;
+  title?: string;
+  subtitle?: string;
+  cta_text?: string;
   slides?: MegaSlide[];
   /** Defensive alias if slides payload arrives under `banners` */
   banners?: MegaSlide[];
@@ -198,6 +202,10 @@ export function HeroMega(props: HeroMegaProps) {
     banner_link = '/products',
     banner_fit: rawBannerFit,
     banner_height: rawBannerHeight,
+    badge = '',
+    title = '',
+    subtitle = '',
+    cta_text = 'تسوق الآن',
     slides,
     banners,
     autoplay = true,
@@ -234,12 +242,17 @@ export function HeroMega(props: HeroMegaProps) {
   const showSidebar = sidebarSource !== 'hidden';
   const showSubcategories = sidebar_show_subcategories !== false;
 
+  const [hasMounted, setHasMounted] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isSliderPaused, setIsSliderPaused] = useState(false);
   const [expandedParents, setExpandedParents] = useState<Record<string, boolean>>({});
   const [expandedSubLists, setExpandedSubLists] = useState<Record<string, boolean>>({});
 
-  const shouldFetchCategories = sidebarSource === 'categories';
+  useEffect(() => {
+    setHasMounted(true);
+  }, []);
+
+  const shouldFetchCategories = hasMounted && sidebarSource === 'categories';
 
   const { data: liveCategories } = useQuery({
     ...category.queries.list(),
@@ -277,7 +290,7 @@ export function HeroMega(props: HeroMegaProps) {
           badge: d.badge?.trim() || undefined,
           subLinks: parseSubLinksString(d.sub_links),
         }));
-    } else if (Array.isArray(liveCategories) && liveCategories.length > 0) {
+    } else if (hasMounted && Array.isArray(liveCategories) && liveCategories.length > 0) {
       all = (liveCategories as RawCategoryLike[])
         .filter((cat) => (cat?.name || cat?.title || '').trim().length > 0)
         .map((cat) => ({
@@ -285,7 +298,7 @@ export function HeroMega(props: HeroMegaProps) {
           url: cat.url || (cat.id ? `/categories/${cat.id}` : '/products'),
           subLinks: extractCategorySubLinks(cat),
         }));
-    } else if (Array.isArray(headerMenu) && headerMenu.length > 0) {
+    } else if (hasMounted && Array.isArray(headerMenu) && headerMenu.length > 0) {
       all = (headerMenu as RawCategoryLike[])
         .filter((item) => (item?.title || item?.name || '').trim().length > 0)
         .map((item) => ({
@@ -308,6 +321,7 @@ export function HeroMega(props: HeroMegaProps) {
       hasMoreDepts: all.length > maxSidebarLinks,
     };
   }, [
+    hasMounted,
     showSidebar,
     sidebarSource,
     sidebar_manual_links,
@@ -324,30 +338,61 @@ export function HeroMega(props: HeroMegaProps) {
     return alt;
   }, [slides, banners]);
 
-  const slideList = useMemo<MegaSlide[]>(() => {
-    if (rawSlideCollection.length > 0) {
-      return rawSlideCollection.map((slide, idx) => ({
-        image: slide.image || (idx === 0 ? banner_image : ''),
-        mobile_image: slide.mobile_image || (idx === 0 ? banner_mobile_image : ''),
-        badge: slide.badge || slide.tagline || '',
-        title: slide.title || '',
-        subtitle: slide.subtitle || slide.price_label || '',
-        price: slide.price || '',
-        cta_text: slide.cta_text || 'تسوق الآن',
-        link: slide.link || slide.cta_url || banner_link || '/products',
-      }));
+  const resolvedSlides = useMemo<MegaSlide[]>(() => {
+    const cleanBannerImg = banner_image?.trim() || '';
+    const cleanBannerMobileImg = banner_mobile_image?.trim() || '';
+    const cleanBannerLink = banner_link?.trim() || '/products';
+
+    const normalizeSlide = (slide: MegaSlide): MegaSlide => ({
+      image: slide.image?.trim() || '',
+      mobile_image: slide.mobile_image?.trim() || '',
+      badge: (slide.badge || slide.tagline || '').trim(),
+      title: (slide.title || '').trim(),
+      subtitle: (slide.subtitle || slide.price_label || '').trim(),
+      price: (slide.price || '').trim(),
+      cta_text: (slide.cta_text || 'تسوق الآن').trim(),
+      link: (slide.link || slide.cta_url || cleanBannerLink).trim(),
+    });
+
+    if (rawSlideCollection.length >= 2) {
+      return rawSlideCollection.map(normalizeSlide);
     }
 
-    if (banner_image || banner_mobile_image) {
+    if (rawSlideCollection.length === 1) {
+      const single = normalizeSlide(rawSlideCollection[0]);
+      if (cleanBannerImg && cleanBannerImg !== single.image) {
+        return [
+          {
+            image: cleanBannerImg,
+            mobile_image: cleanBannerMobileImg,
+            badge: badge.trim(),
+            title: title.trim(),
+            subtitle: subtitle.trim(),
+            cta_text: (cta_text || 'تسوق الآن').trim(),
+            link: cleanBannerLink,
+          },
+          single,
+        ];
+      }
       return [
         {
-          image: banner_image,
-          mobile_image: banner_mobile_image,
-          badge: '',
-          title: '',
-          subtitle: '',
-          cta_text: 'تسوق الآن',
-          link: banner_link || '/products',
+          ...single,
+          image: single.image || cleanBannerImg,
+          mobile_image: single.mobile_image || cleanBannerMobileImg,
+        },
+      ];
+    }
+
+    if (cleanBannerImg || cleanBannerMobileImg) {
+      return [
+        {
+          image: cleanBannerImg,
+          mobile_image: cleanBannerMobileImg,
+          badge: badge.trim(),
+          title: title.trim(),
+          subtitle: subtitle.trim(),
+          cta_text: (cta_text || 'تسوق الآن').trim(),
+          link: cleanBannerLink,
         },
       ];
     }
@@ -358,14 +403,23 @@ export function HeroMega(props: HeroMegaProps) {
         title: 'تصاميم عصرية وجودة استثنائية',
         subtitle: 'اكتشف العروض الحصرية والتوصيل السريع لجميع المناطق',
         cta_text: 'تسوق الآن',
-        link: banner_link || '/products',
+        link: cleanBannerLink,
         image: '',
         mobile_image: '',
       },
     ];
-  }, [rawSlideCollection, banner_image, banner_mobile_image, banner_link]);
+  }, [
+    rawSlideCollection,
+    banner_image,
+    banner_mobile_image,
+    banner_link,
+    badge,
+    title,
+    subtitle,
+    cta_text,
+  ]);
 
-  const primarySlide = slideList[0];
+  const primarySlide = resolvedSlides[0];
   const resolvedBannerImage = banner_image || primarySlide?.image || '';
   const resolvedBannerMobileImage = banner_mobile_image || primarySlide?.mobile_image || '';
   const resolvedBannerLink = toInternalStorePath(
@@ -374,14 +428,17 @@ export function HeroMega(props: HeroMegaProps) {
     storeUsername,
   );
 
-  const safeIndex = slideList.length > 0 ? activeIndex % slideList.length : 0;
-  const hasMultipleSlides = slideList.length > 1;
-  const isInteractiveSlider =
-    (bannerMode === 'slider' || bannerMode === 'banner_with_promos') && hasMultipleSlides;
+  const safeIndex = resolvedSlides.length > 0 ? activeIndex % resolvedSlides.length : 0;
+  const hasMultipleSlides = resolvedSlides.length > 1;
+  const useSliderView =
+    bannerMode === 'slider' ||
+    bannerMode === 'banner_with_promos' ||
+    (bannerMode === 'image_with_text' && hasMultipleSlides);
+  const isInteractiveSlider = useSliderView && hasMultipleSlides;
 
   const stepSlide = (delta: number) => {
-    if (slideList.length <= 1) return;
-    setActiveIndex((prev) => (prev + delta + slideList.length) % slideList.length);
+    if (resolvedSlides.length <= 1) return;
+    setActiveIndex((prev) => (prev + delta + resolvedSlides.length) % resolvedSlides.length);
   };
 
   // Autoplay for slider mode (pauses on hover/focus)
@@ -395,17 +452,17 @@ export function HeroMega(props: HeroMegaProps) {
       : 5000;
 
     const timer = window.setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % slideList.length);
+      setActiveIndex((prev) => (prev + 1) % resolvedSlides.length);
     }, speedMs);
 
     return () => window.clearInterval(timer);
-  }, [isInteractiveSlider, autoplay, autoplay_speed, isSliderPaused, slideList.length]);
+  }, [isInteractiveSlider, autoplay, autoplay_speed, isSliderPaused, resolvedSlides.length]);
 
-  const showPromos = bannerMode === 'banner_with_promos';
   const validPromos = useMemo(
     () => (Array.isArray(promos) ? promos.filter(hasPromoContent) : []),
     [promos],
   );
+  const showPromos = bannerMode === 'banner_with_promos' || validPromos.length > 0;
   const promoList: MegaPromoCard[] =
     validPromos.length > 0
       ? validPromos.slice(0, 2)
@@ -481,8 +538,7 @@ export function HeroMega(props: HeroMegaProps) {
     );
     const badgeText = slide.badge || slide.tagline || '';
     const subtitleText = slide.subtitle || slide.price_label || '';
-    const isImageOnlySlide =
-      hasImage && !slide.title?.trim() && !badgeText.trim() && !subtitleText.trim();
+    const isImageOnlySlide = hasImage && !slide.title?.trim() && !subtitleText.trim();
 
     if (isImageOnlySlide) {
       return (
@@ -496,13 +552,13 @@ export function HeroMega(props: HeroMegaProps) {
             isActive && 'th-hero-mega__slide--active',
           )}
           aria-hidden={!isActive}
-          aria-label={`بنر ${idx + 1}`}
+          aria-label={badgeText.trim() || `بنر ${idx + 1}`}
         >
           <picture className="th-hero-mega__picture">
             {slideMobileImg && <source media="(max-width: 767px)" srcSet={slideMobileImg} />}
             <img
               src={slideImg || slideMobileImg}
-              alt={slide.title || `بنر ${idx + 1}`}
+              alt={badgeText.trim() || `بنر ${idx + 1}`}
               className="th-hero-mega__full-img"
               loading={idx === 0 ? 'eager' : 'lazy'}
               fetchPriority={idx === 0 ? 'high' : 'auto'}
@@ -535,10 +591,7 @@ export function HeroMega(props: HeroMegaProps) {
           ) : subtitleText ? (
             <p className="th-hero-mega__subtext">{subtitleText}</p>
           ) : null}
-          <Link
-            to={slideHref}
-            className="th-btn th-btn--primary th-btn--pill"
-          >
+          <Link to={slideHref} className="th-btn th-btn--primary th-btn--pill">
             {slide.cta_text || 'تسوق الآن'}
           </Link>
         </div>
@@ -741,7 +794,7 @@ export function HeroMega(props: HeroMegaProps) {
                   bannerMode === 'image_only' && 'th-hero-mega__main--image-only',
                 )}
                 role="region"
-                aria-roledescription={bannerMode === 'slider' ? 'carousel' : undefined}
+                aria-roledescription={isInteractiveSlider ? 'carousel' : undefined}
                 aria-label="العروض الرئيسية"
                 onMouseEnter={() => setIsSliderPaused(true)}
                 onMouseLeave={() => setIsSliderPaused(false)}
@@ -751,6 +804,7 @@ export function HeroMega(props: HeroMegaProps) {
                 {bannerMode === 'image_only' && renderImageOnlyBanner()}
 
                 {bannerMode === 'image_with_text' &&
+                  !useSliderView &&
                   renderSlideCard(
                     {
                       ...primarySlide,
@@ -762,14 +816,14 @@ export function HeroMega(props: HeroMegaProps) {
                     true,
                   )}
 
-                {(bannerMode === 'slider' || bannerMode === 'banner_with_promos') && (
+                {useSliderView && (
                   <>
                     <div className="th-hero-mega__slider-viewport">
                       <div
                         className="th-hero-mega__slider-track"
                         style={{ transform: `translate3d(${trackOffset}%, 0, 0)` }}
                       >
-                        {slideList.map((slide, idx) =>
+                        {resolvedSlides.map((slide, idx) =>
                           renderSlideCard(slide, idx, idx === safeIndex),
                         )}
                       </div>
@@ -826,7 +880,7 @@ export function HeroMega(props: HeroMegaProps) {
                           </svg>
                         </button>
                         <div className="th-hero-mega__dots" role="tablist" aria-label="اختر الشريحة">
-                          {slideList.map((slide, idx) => (
+                          {resolvedSlides.map((slide, idx) => (
                             <button
                               key={`dot-${idx}`}
                               type="button"
@@ -847,7 +901,7 @@ export function HeroMega(props: HeroMegaProps) {
                 )}
               </div>
 
-              {/* 2 Stacked Promo Cards (shown in `banner_with_promos` mode) */}
+              {/* Side Promo Cards (shown in `banner_with_promos` mode OR whenever promos exist) */}
               {showPromos && (
                 <div
                   className={sanitizeCustomClass(
@@ -856,12 +910,32 @@ export function HeroMega(props: HeroMegaProps) {
                   )}
                 >
                   {promoList.map((promo, idx) => {
-                    const promoTitle = promo.title || (idx === 0 ? 'عرض خاص' : 'وصل حديثاً');
+                    const promoImage = promo.image?.trim() || '';
+                    const isImageOnlyPromo = Boolean(promoImage) && !promo.title?.trim();
+                    const promoTitle = promo.title?.trim() || (idx === 0 ? 'عرض خاص' : 'وصل حديثاً');
                     const promoHref = toInternalStorePath(
                       promo.link || promo.url || '/offers',
                       storeUrl,
                       storeUsername,
                     );
+
+                    if (isImageOnlyPromo) {
+                      return (
+                        <Link
+                          key={`promo-img-${idx}`}
+                          to={promoHref}
+                          className="th-mega-promo th-mega-promo--image-only"
+                          aria-label={promo.badge?.trim() || `عرض ترويجي ${idx + 1}`}
+                        >
+                          <img
+                            src={promoImage}
+                            alt={promo.badge?.trim() || `عرض ترويجي ${idx + 1}`}
+                            className="th-mega-promo__full-img"
+                            loading="lazy"
+                          />
+                        </Link>
+                      );
+                    }
 
                     return (
                       <Link
@@ -885,9 +959,9 @@ export function HeroMega(props: HeroMegaProps) {
                             {promo.cta_text || 'تسوق الآن'}
                           </span>
                         </div>
-                        {promo.image && (
+                        {promoImage && (
                           <img
-                            src={promo.image}
+                            src={promoImage}
                             alt={promoTitle}
                             className="th-mega-promo__img"
                             width={104}
