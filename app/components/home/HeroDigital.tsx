@@ -38,6 +38,7 @@ export function HeroDigital(props: HeroDigitalProps) {
     preview_title,
     preview_price,
     preview_product_id,
+    hide_on_mobile = false,
     custom_class,
     className,
   } = config;
@@ -63,7 +64,13 @@ export function HeroDigital(props: HeroDigitalProps) {
 
   return (
     <section
-      className={sanitizeCustomClass('th-hero-stage', 'th-hero-digital', custom_class, className)}
+      className={sanitizeCustomClass(
+        'th-hero-stage',
+        'th-hero-digital',
+        hide_on_mobile && 'th-hide-mobile',
+        custom_class,
+        className,
+      )}
     >
       <div className="th-container">
         <div

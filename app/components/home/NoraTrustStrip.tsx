@@ -61,7 +61,7 @@ export interface NoraTrustStripProps extends NoraTrustStripData {
 
 export function NoraTrustStrip(props: NoraTrustStripProps) {
   const config: NoraTrustStripData = props.data ?? props;
-  const { items, embedded = false, custom_class, className } = config;
+  const { items, embedded = false, hide_on_mobile = false, custom_class, className } = config;
   const list = items && items.length > 0 ? items : DEFAULT_TRUST_ITEMS;
 
   const content = (
@@ -90,7 +90,12 @@ export function NoraTrustStrip(props: NoraTrustStripProps) {
 
   return (
     <section
-      className={sanitizeCustomClass('th-section th-section--compact', custom_class, className)}
+      className={sanitizeCustomClass(
+        'th-section th-section--compact',
+        hide_on_mobile && 'th-hide-mobile',
+        custom_class,
+        className,
+      )}
     >
       <div className="th-container">{content}</div>
     </section>

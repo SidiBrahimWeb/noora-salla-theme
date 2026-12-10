@@ -6,6 +6,17 @@
   display: none;
 }
 
+@media (max-width: 767px) {
+  .th-hide-mobile,
+  .th-hero-stage.th-hide-mobile,
+  .th-section.th-hide-mobile,
+  .th-dept-menu.th-hide-mobile,
+  .th-hero-mega__promos.th-hide-mobile,
+  .th-hero-trust-strip.th-hide-mobile {
+    display: none;
+  }
+}
+
 .th-sr-only {
   position: absolute;
   width: 1px;

@@ -4,6 +4,7 @@ export type ThemePreset = 'modern' | 'luxury' | 'dark';
 export type ProductCardStyle = 'modern' | 'luxury' | 'marketplace' | 'floating';
 export type HeadingSizeScale = 'compact' | 'normal' | 'large';
 export type HeroBannerMode = 'image_only' | 'image_with_text' | 'slider' | 'banner_with_promos';
+export type HeroSidebarSource = 'categories' | 'manual' | 'hidden';
 
 export interface NoraThemeSettings {
   theme_preset?: ThemePreset;
@@ -127,6 +128,7 @@ export interface SallaCartState {
 export interface CustomClassProps {
   custom_class?: string;
   className?: string;
+  hide_on_mobile?: boolean;
 }
 
 export interface TrustStripItem {

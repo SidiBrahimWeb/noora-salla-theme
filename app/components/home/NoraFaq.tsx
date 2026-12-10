@@ -38,6 +38,7 @@ export function NoraFaq(props: NoraFaqProps) {
     eyebrow = 'إجابات سريعة',
     title = 'الأسئلة الشائعة',
     items,
+    hide_on_mobile = false,
     custom_class,
     className,
   } = config;
@@ -46,7 +47,15 @@ export function NoraFaq(props: NoraFaqProps) {
   const faqList = items && items.length > 0 ? items : DEFAULT_FAQ;
 
   return (
-    <section className={sanitizeCustomClass('th-section', 'th-faq', custom_class, className)}>
+    <section
+      className={sanitizeCustomClass(
+        'th-section',
+        'th-faq',
+        hide_on_mobile && 'th-hide-mobile',
+        custom_class,
+        className,
+      )}
+    >
       <div className="th-container">
         <div className="th-section__head th-section__head--centered">
           <div className="th-section__head-group th-section__head-group--centered">

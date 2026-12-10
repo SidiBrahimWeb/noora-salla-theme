@@ -23,7 +23,7 @@ export interface HeroCinematicProps extends HeroCinematicData {
 
 export function HeroCinematic(props: HeroCinematicProps) {
   const config: HeroCinematicData = props.data ?? props;
-  const { slides = [], custom_class, className } = config;
+  const { slides = [], hide_on_mobile = false, custom_class, className } = config;
   const [activeIndex, setActiveIndex] = useState(0);
 
   const list: CinematicSlide[] =
@@ -43,7 +43,13 @@ export function HeroCinematic(props: HeroCinematicProps) {
 
   return (
     <section
-      className={sanitizeCustomClass('th-hero-stage', 'th-hero-cinematic', custom_class, className)}
+      className={sanitizeCustomClass(
+        'th-hero-stage',
+        'th-hero-cinematic',
+        hide_on_mobile && 'th-hide-mobile',
+        custom_class,
+        className,
+      )}
     >
       <div className="th-container">
         <div

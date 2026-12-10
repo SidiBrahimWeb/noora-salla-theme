@@ -34,6 +34,7 @@ export function HeroLuxury(props: HeroLuxuryProps) {
     glass_title,
     glass_subtitle,
     glass_product_id,
+    hide_on_mobile = false,
     custom_class,
     className,
   } = config;
@@ -52,7 +53,13 @@ export function HeroLuxury(props: HeroLuxuryProps) {
 
   return (
     <section
-      className={sanitizeCustomClass('th-hero-stage', 'th-hero-luxury', custom_class, className)}
+      className={sanitizeCustomClass(
+        'th-hero-stage',
+        'th-hero-luxury',
+        hide_on_mobile && 'th-hide-mobile',
+        custom_class,
+        className,
+      )}
     >
       <div className="th-container">
         <div className="th-hero-luxury__box">

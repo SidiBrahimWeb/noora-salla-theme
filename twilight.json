@@ -25,12 +25,18 @@
   ],
   "settings": [
     {
+      "id": "section_appearance_title",
+      "type": "static",
+      "format": "title",
+      "label": "المظهر العام والبطاقات"
+    },
+    {
       "id": "theme_preset",
       "type": "items",
       "format": "dropdown-list",
       "icon": "sicon-palette",
       "label": "نمط المظهر العام",
-      "description": "اختر الهوية اللونية الأساسية للمتجر، ويمكنك تخصيصها بالكامل عبر محرر Custom CSS.",
+      "description": "اختر الهوية البصرية الأساسية للمتجر.",
       "source": "Manual",
       "required": true,
       "value": "modern",
@@ -38,37 +44,66 @@
         {
           "label": "عصري نظيف (Modern)",
           "value": "modern",
-          "key": "preset-modern"
+          "key": "modern"
         }
       ],
       "options": [
         {
           "label": "عصري نظيف (Modern)",
           "value": "modern",
-          "key": "preset-modern"
+          "key": "modern"
         },
         {
           "label": "فخامة هادئة (Luxury)",
           "value": "luxury",
-          "key": "preset-luxury"
+          "key": "luxury"
         },
         {
           "label": "داكن احترافي (Dark)",
           "value": "dark",
-          "key": "preset-dark"
+          "key": "dark"
         }
       ]
     },
     {
-      "id": "header_is_sticky",
-      "type": "boolean",
-      "format": "switch",
-      "icon": "sicon-pin",
-      "label": "تثبيت الهيدر عند التمرير",
-      "description": "يبقي شريط التنقل العلوي ظاهراً أثناء تصفح الصفحة.",
-      "value": true,
-      "selected": true,
-      "required": false
+      "id": "product_card_style",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-layout-grid-rearrange",
+      "label": "نمط بطاقة المنتج",
+      "description": "التصميم المستخدم لبطاقات المنتجات في كافة صفحات المتجر.",
+      "source": "Manual",
+      "required": false,
+      "value": "modern",
+      "selected": [
+        {
+          "label": "عصري متكامل (Modern)",
+          "value": "modern",
+          "key": "modern"
+        }
+      ],
+      "options": [
+        {
+          "label": "عصري متكامل (Modern)",
+          "value": "modern",
+          "key": "modern"
+        },
+        {
+          "label": "فخامة هادئة (Luxury Editorial)",
+          "value": "luxury",
+          "key": "luxury"
+        },
+        {
+          "label": "متجر شامل (Marketplace Compact)",
+          "value": "marketplace",
+          "key": "marketplace"
+        },
+        {
+          "label": "بطاقة عائمة (Soft Floating)",
+          "value": "floating",
+          "key": "floating"
+        }
+      ]
     },
     {
       "id": "card_radius",
@@ -76,7 +111,7 @@
       "format": "number",
       "icon": "sicon-rounded-square",
       "label": "استدارة البطاقات (بكسل)",
-      "description": "التحكم في درجة استدارة زوايا البطاقات من 0 إلى 28 بكسل.",
+      "description": "درجة استدارة زوايا البطاقات من 0 إلى 28 بكسل.",
       "value": 14,
       "min": 0,
       "max": 28,
@@ -88,110 +123,17 @@
       "format": "number",
       "icon": "sicon-rounded-square",
       "label": "استدارة الأزرار (بكسل)",
-      "description": "التحكم في درجة استدارة زوايا الأزرار من 0 إلى 30 بكسل.",
+      "description": "درجة استدارة زوايا الأزرار من 0 إلى 30 بكسل.",
       "value": 10,
       "min": 0,
       "max": 30,
       "required": false
     },
     {
-      "id": "free_shipping_threshold",
-      "type": "number",
-      "format": "number",
-      "icon": "sicon-shipping-fast",
-      "label": "الحد الأدنى للشحن المجاني",
-      "description": "المبلغ المطلوب لتفعيل شريط التقدم نحو الشحن المجاني داخل سلة التسوق.",
-      "value": 300,
-      "min": 0,
-      "required": false
-    },
-    {
-      "id": "announcement_enabled",
-      "type": "boolean",
-      "format": "switch",
-      "icon": "sicon-megaphone",
-      "label": "تفعيل شريط الإعلانات العلوي",
-      "description": "إظهار شريط العروض وكود الخصم أعلى الهيدر.",
-      "value": true,
-      "selected": true,
-      "required": false
-    },
-    {
-      "id": "announcement_text",
-      "type": "string",
-      "format": "text",
-      "icon": "sicon-type",
-      "label": "نص شريط الإعلانات",
-      "description": "الرسالة الترويجية التي تظهر في الشريط العلوي.",
-      "value": "عروض نهاية الموسم — شحن مجاني للطلبات فوق 300 ر.س",
-      "required": false
-    },
-    {
-      "id": "announcement_coupon",
-      "type": "string",
-      "format": "text",
-      "icon": "sicon-ticket",
-      "label": "كود الخصم القابل للنسخ",
-      "description": "اتركه فارغاً لإخفاء زر نسخ الكوبون.",
-      "value": "NORA20",
-      "required": false
-    },
-    {
-      "id": "announcement_end_date",
-      "type": "string",
-      "format": "text",
-      "icon": "sicon-clock",
-      "label": "تاريخ انتهاء العرض (ISO)",
-      "description": "اختياري: أدخل تاريخ انتهاء بصيغة مثل 2026-12-31T23:59:59Z لإظهار العد التنازلي.",
-      "placeholder": "2026-12-31T23:59:59Z",
-      "value": "",
-      "required": false
-    },
-    {
-      "id": "product_card_style",
-      "type": "items",
-      "format": "dropdown-list",
-      "icon": "sicon-layout-grid-rearrange",
-      "label": "نمط بطاقة المنتج",
-      "description": "اختر تصميم بطاقات المنتجات المستخدمة في جميع أنحاء المتجر.",
-      "source": "Manual",
-      "required": false,
-      "value": "modern",
-      "selected": [
-        {
-          "label": "عصري متكامل (Modern)",
-          "value": "modern",
-          "key": "card-modern"
-        }
-      ],
-      "options": [
-        {
-          "label": "عصري متكامل (Modern)",
-          "value": "modern",
-          "key": "card-modern"
-        },
-        {
-          "label": "فخامة هادئة (Luxury Editorial)",
-          "value": "luxury",
-          "key": "card-luxury"
-        },
-        {
-          "label": "متجر شامل (Marketplace Compact)",
-          "value": "marketplace",
-          "key": "card-marketplace"
-        },
-        {
-          "label": "بطاقة عائمة (Soft Floating)",
-          "value": "floating",
-          "key": "card-floating"
-        }
-      ]
-    },
-    {
       "id": "section_colors_title",
       "type": "static",
       "format": "title",
-      "label": "تخصيص الألوان (اختياري — يرث نمط المظهر عند تركه فارغاً)"
+      "label": "الألوان"
     },
     {
       "id": "color_primary",
@@ -199,8 +141,8 @@
       "format": "color",
       "icon": "sicon-palette",
       "label": "اللون الأساسي للمتجر",
-      "description": "اتركه فارغاً لاستخدام لون المظهر الافتراضي.",
-      "value": "",
+      "description": "لون الهوية الرئيسي المستخدم في العناصر البارزة والروابط النشطة.",
+      "value": "#111827",
       "required": false
     },
     {
@@ -209,8 +151,8 @@
       "format": "color",
       "icon": "sicon-palette",
       "label": "اللون الثانوي / لون التمييز",
-      "description": "يستخدم للروابط المميزة والعناصر الثانوية.",
-      "value": "",
+      "description": "يستخدم للروابط المميزة والشارات والتنبيهات التفاعلية.",
+      "value": "#2563EB",
       "required": false
     },
     {
@@ -219,7 +161,8 @@
       "format": "color",
       "icon": "sicon-palette",
       "label": "لون خلفية الصفحات",
-      "value": "",
+      "description": "الخلفية العامة لصفحات المتجر.",
+      "value": "#F7F8FA",
       "required": false
     },
     {
@@ -228,7 +171,8 @@
       "format": "color",
       "icon": "sicon-palette",
       "label": "لون خلفية البطاقات والأقسام",
-      "value": "",
+      "description": "لون خلفية بطاقات المنتجات والصناديق.",
+      "value": "#FFFFFF",
       "required": false
     },
     {
@@ -237,7 +181,8 @@
       "format": "color",
       "icon": "sicon-palette",
       "label": "لون النصوص الرئيسية والعناوين",
-      "value": "",
+      "description": "اللون الأساسي للعناوين والنصوص الواضحة.",
+      "value": "#0F172A",
       "required": false
     },
     {
@@ -246,7 +191,8 @@
       "format": "color",
       "icon": "sicon-palette",
       "label": "لون النصوص الفرعية",
-      "value": "",
+      "description": "لون الأوصاف والتفاصيل الثانوية.",
+      "value": "#64748B",
       "required": false
     },
     {
@@ -255,7 +201,8 @@
       "format": "color",
       "icon": "sicon-palette",
       "label": "لون خلفية الهيدر",
-      "value": "",
+      "description": "خلفية الشريط العلوي للتنقل.",
+      "value": "#FFFFFF",
       "required": false
     },
     {
@@ -264,7 +211,8 @@
       "format": "color",
       "icon": "sicon-palette",
       "label": "لون نصوص وأيقونات الهيدر",
-      "value": "",
+      "description": "لون الروابط والأيقونات داخل الهيدر.",
+      "value": "#0F172A",
       "required": false
     },
     {
@@ -273,7 +221,8 @@
       "format": "color",
       "icon": "sicon-palette",
       "label": "لون خلفية الفوتر",
-      "value": "",
+      "description": "خلفية تذييل الصفحة أسفل المتجر.",
+      "value": "#F3F4F6",
       "required": false
     },
     {
@@ -282,7 +231,8 @@
       "format": "color",
       "icon": "sicon-palette",
       "label": "لون نصوص الفوتر",
-      "value": "",
+      "description": "لون الروابط والنصوص داخل الفوتر.",
+      "value": "#0F172A",
       "required": false
     },
     {
@@ -291,7 +241,8 @@
       "format": "color",
       "icon": "sicon-palette",
       "label": "لون خلفية الأزرار الرئيسية",
-      "value": "",
+      "description": "لون أزرار الإضافة للسلة والإجراءات الأساسية.",
+      "value": "#111827",
       "required": false
     },
     {
@@ -300,7 +251,8 @@
       "format": "color",
       "icon": "sicon-palette",
       "label": "لون نص الأزرار الرئيسية",
-      "value": "",
+      "description": "لون النص داخل الأزرار الرئيسية.",
+      "value": "#FFFFFF",
       "required": false
     },
     {
@@ -309,14 +261,15 @@
       "format": "color",
       "icon": "sicon-palette",
       "label": "لون شارة الخصم والتخفيض",
-      "value": "",
+      "description": "لون خلفية شارة نسبة التخفيض على المنتجات.",
+      "value": "#BE123C",
       "required": false
     },
     {
       "id": "section_typography_title",
       "type": "static",
       "format": "title",
-      "label": "الخطوط وأحجام النصوص"
+      "label": "الخطوط والأحجام"
     },
     {
       "id": "font_family",
@@ -332,39 +285,39 @@
         {
           "label": "خط سلة الافتراضي",
           "value": "inherit",
-          "key": "font-inherit"
+          "key": "inherit"
         }
       ],
       "options": [
         {
           "label": "خط سلة الافتراضي",
           "value": "inherit",
-          "key": "font-inherit"
+          "key": "inherit"
         },
         {
           "label": "IBM Plex Sans Arabic",
           "value": "IBM Plex Sans Arabic",
-          "key": "font-ibm-plex"
+          "key": "IBM Plex Sans Arabic"
         },
         {
           "label": "Tajawal",
           "value": "Tajawal",
-          "key": "font-tajawal"
+          "key": "Tajawal"
         },
         {
           "label": "Cairo",
           "value": "Cairo",
-          "key": "font-cairo"
+          "key": "Cairo"
         },
         {
           "label": "Almarai",
           "value": "Almarai",
-          "key": "font-almarai"
+          "key": "Almarai"
         },
         {
           "label": "Noto Kufi Arabic",
           "value": "Noto Kufi Arabic",
-          "key": "font-noto-kufi"
+          "key": "Noto Kufi Arabic"
         }
       ]
     },
@@ -373,7 +326,7 @@
       "type": "number",
       "format": "number",
       "icon": "sicon-type",
-      "label": "حجم الخط الأساسي (px)",
+      "label": "حجم الخط الأساسي (بكسل)",
       "description": "حجم النص الأساسي في المتجر من 13 إلى 19 بكسل.",
       "value": 15,
       "min": 13,
@@ -394,40 +347,51 @@
         {
           "label": "متوازن",
           "value": "normal",
-          "key": "heading-normal"
+          "key": "normal"
         }
       ],
       "options": [
         {
           "label": "صغير",
           "value": "compact",
-          "key": "heading-compact"
+          "key": "compact"
         },
         {
           "label": "متوازن",
           "value": "normal",
-          "key": "heading-normal"
+          "key": "normal"
         },
         {
           "label": "بارز",
           "value": "large",
-          "key": "heading-large"
+          "key": "large"
         }
       ]
     },
     {
-      "id": "section_logo_title",
+      "id": "section_header_logo_title",
       "type": "static",
       "format": "title",
-      "label": "حجم الشعار المتجاوب"
+      "label": "الهيدر والشعار"
+    },
+    {
+      "id": "header_is_sticky",
+      "type": "boolean",
+      "format": "switch",
+      "icon": "sicon-pin",
+      "label": "تثبيت الهيدر عند التمرير",
+      "description": "يبقي شريط التنقل العلوي ظاهراً أثناء تصفح الصفحة.",
+      "value": true,
+      "selected": true,
+      "required": false
     },
     {
       "id": "logo_height_desktop",
       "type": "number",
       "format": "number",
       "icon": "sicon-image",
-      "label": "ارتفاع الشعار في الشاشات الكبيرة — الكمبيوتر (px)",
-      "description": "ارتفاع شعار المتجر في الهيدر على الشاشات الكبيرة (24 إلى 110 بكسل).",
+      "label": "ارتفاع الشعار — الكمبيوتر (بكسل)",
+      "description": "ارتفاع شعار المتجر على الشاشات الكبيرة من 24 إلى 110 بكسل.",
       "value": 44,
       "min": 24,
       "max": 110,
@@ -438,11 +402,70 @@
       "type": "number",
       "format": "number",
       "icon": "sicon-image",
-      "label": "ارتفاع الشعار في الشاشات الصغيرة — الجوال (px)",
-      "description": "ارتفاع شعار المتجر في الهيدر على الجوال (20 إلى 76 بكسل).",
+      "label": "ارتفاع الشعار — الجوال (بكسل)",
+      "description": "ارتفاع شعار المتجر على الجوال من 20 إلى 76 بكسل.",
       "value": 32,
       "min": 20,
       "max": 76,
+      "required": false
+    },
+    {
+      "id": "section_announcement_shipping_title",
+      "type": "static",
+      "format": "title",
+      "label": "الشريط الإعلاني والشحن المجاني"
+    },
+    {
+      "id": "announcement_enabled",
+      "type": "boolean",
+      "format": "switch",
+      "icon": "sicon-megaphone",
+      "label": "تفعيل الشريط الإعلاني العلوي",
+      "description": "إظهار شريط العروض وكود الخصم أعلى الهيدر.",
+      "value": true,
+      "selected": true,
+      "required": false
+    },
+    {
+      "id": "announcement_text",
+      "type": "string",
+      "format": "text",
+      "icon": "sicon-type",
+      "label": "نص الشريط الإعلاني",
+      "description": "الرسالة الترويجية التي تظهر في الشريط العلوي.",
+      "value": "عروض نهاية الموسم — شحن مجاني للطلبات فوق 300 ر.س",
+      "required": false
+    },
+    {
+      "id": "announcement_coupon",
+      "type": "string",
+      "format": "text",
+      "icon": "sicon-ticket",
+      "label": "كود الخصم القابل للنسخ",
+      "description": "اتركه فارغاً لإخفاء زر نسخ الكوبون.",
+      "value": "NORA20",
+      "required": false
+    },
+    {
+      "id": "announcement_end_date",
+      "type": "string",
+      "format": "text",
+      "icon": "sicon-clock",
+      "label": "تاريخ انتهاء العرض (ISO)",
+      "description": "اختياري: أدخل تاريخ انتهاء مثل 2026-12-31T23:59:59Z لإظهار العد التنازلي.",
+      "placeholder": "2026-12-31T23:59:59Z",
+      "value": "",
+      "required": false
+    },
+    {
+      "id": "free_shipping_threshold",
+      "type": "number",
+      "format": "number",
+      "icon": "sicon-shipping-fast",
+      "label": "الحد الأدنى للشحن المجاني",
+      "description": "المبلغ المطلوب لتفعيل شريط التقدم نحو الشحن المجاني في السلة.",
+      "value": 300,
+      "min": 0,
       "required": false
     }
   ],
@@ -454,67 +477,39 @@
       "icon": "sicon-layout-grid-rearrange",
       "fields": [
         {
-          "id": "departments_title",
-          "type": "string",
-          "format": "text",
-          "label": "عنوان قائمة الأقسام",
-          "value": "جميع الأقسام"
-        },
-        {
-          "id": "departments",
-          "type": "collection",
-          "label": "أقسام مخصصة (اختياري — يجلب أقسام المتجر تلقائياً عند تركه فارغاً)",
-          "minLength": 0,
-          "maxLength": 12,
-          "fields": [
-            {
-              "id": "title",
-              "type": "string",
-              "format": "text",
-              "label": "اسم القسم"
-            },
-            {
-              "id": "url",
-              "type": "string",
-              "format": "text",
-              "label": "رابط القسم"
-            }
-          ]
-        },
-        {
           "id": "banner_mode",
           "type": "items",
           "format": "dropdown-list",
-          "label": "وضع عرض البنر بجانب القائمة الجانبية",
+          "label": "وضع عرض البنر الرئيسي",
           "source": "Manual",
           "value": "image_with_text",
           "selected": [
             {
               "label": "بنر مع عنوان وزر (Overlay)",
               "value": "image_with_text",
-              "key": "mode-image-with-text"
+              "key": "image_with_text"
             }
           ],
           "options": [
             {
               "label": "صورة بنر كاملة فقط",
               "value": "image_only",
-              "key": "mode-image-only"
+              "key": "image_only"
             },
             {
               "label": "بنر مع عنوان وزر (Overlay)",
               "value": "image_with_text",
-              "key": "mode-image-with-text"
+              "key": "image_with_text"
             },
             {
               "label": "سلايدر بنرات متحرك",
               "value": "slider",
-              "key": "mode-slider"
+              "key": "slider"
             },
             {
               "label": "بنر رئيسي + بطاقتي عروض جانبية",
               "value": "banner_with_promos",
-              "key": "mode-banner-with-promos"
+              "key": "banner_with_promos"
             }
           ]
         },
@@ -522,13 +517,13 @@
           "id": "banner_image",
           "type": "string",
           "format": "image",
-          "label": "صورة البنر الرئيسية — ديسكتوب"
+          "label": "صورة البنر الرئيسية — كمبيوتر"
         },
         {
           "id": "banner_mobile_image",
           "type": "string",
           "format": "image",
-          "label": "صورة البنر للجوال — اختياري"
+          "label": "صورة البنر — جوال (اختياري)"
         },
         {
           "id": "banner_link",
@@ -548,19 +543,19 @@
             {
               "label": "ملء الإطار (Cover)",
               "value": "cover",
-              "key": "fit-cover"
+              "key": "cover"
             }
           ],
           "options": [
             {
               "label": "ملء الإطار (Cover)",
               "value": "cover",
-              "key": "fit-cover"
+              "key": "cover"
             },
             {
               "label": "عرض الصورة كاملة بدون قص (Contain)",
               "value": "contain",
-              "key": "fit-contain"
+              "key": "contain"
             }
           ]
         },
@@ -575,39 +570,51 @@
             {
               "label": "متوسط",
               "value": "medium",
-              "key": "height-medium"
+              "key": "medium"
             }
           ],
           "options": [
             {
               "label": "مدمج",
               "value": "compact",
-              "key": "height-compact"
+              "key": "compact"
             },
             {
               "label": "متوسط",
               "value": "medium",
-              "key": "height-medium"
+              "key": "medium"
             },
             {
               "label": "مرتفع",
               "value": "tall",
-              "key": "height-tall"
+              "key": "tall"
             }
           ]
         },
         {
           "id": "slides",
           "type": "collection",
-          "label": "شرائح السلايدر الرئيسي",
+          "label": "شرائح السلايدر (لوضع السلايدر المتحرك)",
           "minLength": 0,
           "maxLength": 8,
           "fields": [
             {
-              "id": "tagline",
+              "id": "image",
+              "type": "string",
+              "format": "image",
+              "label": "صورة السلايد - كمبيوتر"
+            },
+            {
+              "id": "mobile_image",
+              "type": "string",
+              "format": "image",
+              "label": "صورة السلايد - جوال (اختياري)"
+            },
+            {
+              "id": "badge",
               "type": "string",
               "format": "text",
-              "label": "العنوان الفرعي"
+              "label": "شارة صغيرة (اختيارية)"
             },
             {
               "id": "title",
@@ -616,17 +623,10 @@
               "label": "العنوان الرئيسي"
             },
             {
-              "id": "price_label",
+              "id": "subtitle",
               "type": "string",
               "format": "text",
-              "label": "تسمية السعر",
-              "value": "يبدأ من"
-            },
-            {
-              "id": "price",
-              "type": "string",
-              "format": "text",
-              "label": "السعر"
+              "label": "الوصف القصير"
             },
             {
               "id": "cta_text",
@@ -636,37 +636,49 @@
               "value": "تسوق الآن"
             },
             {
-              "id": "cta_url",
+              "id": "link",
               "type": "string",
               "format": "text",
-              "label": "رابط الزر"
-            },
-            {
-              "id": "image",
-              "type": "string",
-              "format": "image",
-              "label": "صورة الشريحة — ديسكتوب"
-            },
-            {
-              "id": "mobile_image",
-              "type": "string",
-              "format": "image",
-              "label": "صورة الشريحة — جوال (اختياري)"
+              "label": "رابط الانتقال",
+              "value": "/products"
             }
           ]
         },
         {
+          "id": "autoplay",
+          "type": "boolean",
+          "format": "switch",
+          "label": "تشغيل تلقائي للسلايدر",
+          "value": true,
+          "selected": true
+        },
+        {
+          "id": "autoplay_speed",
+          "type": "number",
+          "format": "number",
+          "label": "سرعة التبديل التلقائي (بالثواني)",
+          "value": 5,
+          "min": 2,
+          "max": 15
+        },
+        {
           "id": "promos",
           "type": "collection",
-          "label": "البطاقات الترويجية الجانبية (بطاقتان)",
+          "label": "البطاقات الترويجية الجانبية (بطاقتان لوضع البنر + بطاقات)",
           "minLength": 0,
           "maxLength": 2,
           "fields": [
             {
+              "id": "image",
+              "type": "string",
+              "format": "image",
+              "label": "صورة البطاقة الترويجية"
+            },
+            {
               "id": "badge",
               "type": "string",
               "format": "text",
-              "label": "شارة الخصم"
+              "label": "شارة"
             },
             {
               "id": "title",
@@ -675,11 +687,88 @@
               "label": "العنوان"
             },
             {
-              "id": "cta_text",
+              "id": "subtitle",
               "type": "string",
               "format": "text",
-              "label": "نص الرابط",
-              "value": "تسوق الآن"
+              "label": "الوصف"
+            },
+            {
+              "id": "link",
+              "type": "string",
+              "format": "text",
+              "label": "الرابط",
+              "value": "/offers"
+            }
+          ]
+        },
+        {
+          "id": "sidebar_source",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "مصدر روابط القائمة الجانبية",
+          "source": "Manual",
+          "value": "categories",
+          "selected": [
+            {
+              "label": "تلقائي من تصنيفات المتجر",
+              "value": "categories",
+              "key": "categories"
+            }
+          ],
+          "options": [
+            {
+              "label": "تلقائي من تصنيفات المتجر",
+              "value": "categories",
+              "key": "categories"
+            },
+            {
+              "label": "إدخال الروابط يدوياً",
+              "value": "manual",
+              "key": "manual"
+            },
+            {
+              "label": "إخفاء القائمة الجانبية",
+              "value": "hidden",
+              "key": "hidden"
+            }
+          ]
+        },
+        {
+          "id": "departments_title",
+          "type": "string",
+          "format": "text",
+          "label": "عنوان القائمة الجانبية",
+          "value": "جميع الأقسام"
+        },
+        {
+          "id": "sidebar_max_links",
+          "type": "number",
+          "format": "number",
+          "label": "الحد الأقصى لعدد الروابط الرئيسية",
+          "value": 8,
+          "min": 2,
+          "max": 20
+        },
+        {
+          "id": "sidebar_show_subcategories",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إظهار التصنيفات الفرعية أسفل التصنيف",
+          "value": true,
+          "selected": true
+        },
+        {
+          "id": "sidebar_manual_links",
+          "type": "collection",
+          "label": "الروابط اليدوية للقائمة الجانبية (عند اختيار الإدخال اليدوي)",
+          "minLength": 0,
+          "maxLength": 20,
+          "fields": [
+            {
+              "id": "title",
+              "type": "string",
+              "format": "text",
+              "label": "عنوان الرابط"
             },
             {
               "id": "url",
@@ -688,17 +777,23 @@
               "label": "الرابط"
             },
             {
-              "id": "image",
+              "id": "badge",
               "type": "string",
-              "format": "image",
-              "label": "الصورة"
+              "format": "text",
+              "label": "شارة صغيرة اختيارية (مثل: جديد / خصم)"
+            },
+            {
+              "id": "sub_links",
+              "type": "string",
+              "format": "text",
+              "label": "روابط فرعية اختيارية (مثال: عطور رجالية|/men, عطور نسائية|/women)"
             }
           ]
         },
         {
           "id": "trust_items",
           "type": "collection",
-          "label": "شريط الثقة أسفل الهيرو (5 عناصر)",
+          "label": "شريط المميزات أسفل الهيرو (حتى 5 عناصر)",
           "minLength": 0,
           "maxLength": 5,
           "fields": [
@@ -723,10 +818,42 @@
           ]
         },
         {
+          "id": "hide_on_mobile",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إخفاء هذا القسم في الشاشات الصغيرة (الجوال)",
+          "value": false,
+          "selected": false
+        },
+        {
+          "id": "hide_sidebar_on_mobile",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إخفاء قائمة الأقسام الجانبية في الجوال",
+          "value": false,
+          "selected": false
+        },
+        {
+          "id": "hide_promos_on_mobile",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إخفاء البطاقات الترويجية في الجوال",
+          "value": false,
+          "selected": false
+        },
+        {
+          "id": "hide_trust_on_mobile",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إخفاء شريط المميزات أسفل الهيرو في الجوال",
+          "value": false,
+          "selected": false
+        },
+        {
           "id": "custom_class",
           "type": "string",
           "format": "text",
-          "label": "كلاس CSS مخصص (للمطورين)",
+          "label": "كلاس CSS إضافي (للمطورين)",
           "value": ""
         }
       ]
@@ -806,10 +933,18 @@
           "label": "معرف المنتج للإضافة السريعة"
         },
         {
+          "id": "hide_on_mobile",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إخفاء هذا القسم في الشاشات الصغيرة (الجوال)",
+          "value": false,
+          "selected": false
+        },
+        {
           "id": "custom_class",
           "type": "string",
           "format": "text",
-          "label": "كلاس CSS مخصص (للمطورين)",
+          "label": "كلاس CSS إضافي (للمطورين)",
           "value": ""
         }
       ]
@@ -879,10 +1014,18 @@
           ]
         },
         {
+          "id": "hide_on_mobile",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إخفاء هذا القسم في الشاشات الصغيرة (الجوال)",
+          "value": false,
+          "selected": false
+        },
+        {
           "id": "custom_class",
           "type": "string",
           "format": "text",
-          "label": "كلاس CSS مخصص (للمطورين)",
+          "label": "كلاس CSS إضافي (للمطورين)",
           "value": ""
         }
       ]
@@ -977,10 +1120,18 @@
           "label": "معرف المنتج للإضافة السريعة"
         },
         {
+          "id": "hide_on_mobile",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إخفاء هذا القسم في الشاشات الصغيرة (الجوال)",
+          "value": false,
+          "selected": false
+        },
+        {
           "id": "custom_class",
           "type": "string",
           "format": "text",
-          "label": "كلاس CSS مخصص (للمطورين)",
+          "label": "كلاس CSS إضافي (للمطورين)",
           "value": ""
         }
       ]
@@ -1016,39 +1167,39 @@
             {
               "label": "الأحدث",
               "value": "latest",
-              "key": "source-latest"
+              "key": "latest"
             }
           ],
           "options": [
             {
               "label": "الأحدث",
               "value": "latest",
-              "key": "source-latest"
+              "key": "latest"
             },
             {
               "label": "الأقدم",
               "value": "oldest",
-              "key": "source-oldest"
+              "key": "oldest"
             },
             {
               "label": "الأكثر مبيعاً",
               "value": "sales",
-              "key": "source-sales"
+              "key": "sales"
             },
             {
               "label": "الأعلى تقييماً",
               "value": "most_rated",
-              "key": "source-most-rated"
+              "key": "most_rated"
             },
             {
               "label": "من تصنيف محدد",
               "value": "category",
-              "key": "source-category"
+              "key": "category"
             },
             {
               "label": "منتجات مختارة يدوياً",
               "value": "selected",
-              "key": "source-selected"
+              "key": "selected"
             }
           ]
         },
@@ -1087,10 +1238,18 @@
           "selected": true
         },
         {
+          "id": "hide_on_mobile",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إخفاء هذا القسم في الشاشات الصغيرة (الجوال)",
+          "value": false,
+          "selected": false
+        },
+        {
           "id": "custom_class",
           "type": "string",
           "format": "text",
-          "label": "كلاس CSS مخصص (للمطورين)",
+          "label": "كلاس CSS إضافي (للمطورين)",
           "value": ""
         }
       ]
@@ -1129,10 +1288,18 @@
           ]
         },
         {
+          "id": "hide_on_mobile",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إخفاء هذا القسم في الشاشات الصغيرة (الجوال)",
+          "value": false,
+          "selected": false
+        },
+        {
           "id": "custom_class",
           "type": "string",
           "format": "text",
-          "label": "كلاس CSS مخصص (للمطورين)",
+          "label": "كلاس CSS إضافي (للمطورين)",
           "value": ""
         }
       ]
@@ -1179,10 +1346,18 @@
           ]
         },
         {
+          "id": "hide_on_mobile",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إخفاء هذا القسم في الشاشات الصغيرة (الجوال)",
+          "value": false,
+          "selected": false
+        },
+        {
           "id": "custom_class",
           "type": "string",
           "format": "text",
-          "label": "كلاس CSS مخصص (للمطورين)",
+          "label": "كلاس CSS إضافي (للمطورين)",
           "value": ""
         }
       ]

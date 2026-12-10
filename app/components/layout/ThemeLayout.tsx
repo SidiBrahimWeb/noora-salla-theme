@@ -35,10 +35,33 @@ function extractDropdownValue(raw: unknown): string {
   return '';
 }
 
-function cleanColor(raw: unknown): string | undefined {
+const DEFAULT_MODERN_COLORS: Record<string, string> = {
+  color_primary: '#111827',
+  color_accent: '#2563EB',
+  color_bg: '#F7F8FA',
+  color_surface: '#FFFFFF',
+  color_text: '#0F172A',
+  color_text_muted: '#64748B',
+  header_bg: '#FFFFFF',
+  header_text: '#0F172A',
+  footer_bg: '#F3F4F6',
+  footer_text: '#0F172A',
+  btn_bg: '#111827',
+  btn_text: '#FFFFFF',
+  badge_sale_bg: '#BE123C',
+};
+
+function cleanColor(raw: unknown, key: string, preset: string): string | undefined {
   if (typeof raw !== 'string') return undefined;
   const trimmed = raw.trim();
-  return trimmed.length > 0 ? trimmed : undefined;
+  if (!trimmed) return undefined;
+  const defaultHex = DEFAULT_MODERN_COLORS[key];
+  // When a non-modern preset (luxury / dark) is active, let the preset tokens apply
+  // unless the merchant explicitly picked a custom color different from the default swatch.
+  if (preset !== 'modern' && defaultHex && trimmed.toUpperCase() === defaultHex.toUpperCase()) {
+    return undefined;
+  }
+  return trimmed;
 }
 
 function clampNumber(raw: unknown, fallback: number, min: number, max: number): number {
@@ -53,25 +76,26 @@ export function ThemeLayout({ children }: ThemeLayoutProps) {
   const [cart, setCart] = useState<SallaCartState>(INITIAL_CART);
   const [cartOpen, setCartOpen] = useState(false);
 
+  const presetChoice = extractDropdownValue(settings?.theme_preset) || 'modern';
   const fontChoice = extractDropdownValue(settings?.font_family) || 'inherit';
   const headingScaleChoice = extractDropdownValue(settings?.heading_size_scale) || 'normal';
 
   const customVars = useMemo<Record<string, string>>(() => {
     const vars: Record<string, string> = {};
 
-    const colorPrimary = cleanColor(settings?.color_primary);
-    const colorAccent = cleanColor(settings?.color_accent);
-    const colorBg = cleanColor(settings?.color_bg);
-    const colorSurface = cleanColor(settings?.color_surface);
-    const colorText = cleanColor(settings?.color_text);
-    const colorTextMuted = cleanColor(settings?.color_text_muted);
-    const headerBg = cleanColor(settings?.header_bg);
-    const headerText = cleanColor(settings?.header_text);
-    const footerBg = cleanColor(settings?.footer_bg);
-    const footerText = cleanColor(settings?.footer_text);
-    const btnBg = cleanColor(settings?.btn_bg);
-    const btnText = cleanColor(settings?.btn_text);
-    const badgeSaleBg = cleanColor(settings?.badge_sale_bg);
+    const colorPrimary = cleanColor(settings?.color_primary, 'color_primary', presetChoice);
+    const colorAccent = cleanColor(settings?.color_accent, 'color_accent', presetChoice);
+    const colorBg = cleanColor(settings?.color_bg, 'color_bg', presetChoice);
+    const colorSurface = cleanColor(settings?.color_surface, 'color_surface', presetChoice);
+    const colorText = cleanColor(settings?.color_text, 'color_text', presetChoice);
+    const colorTextMuted = cleanColor(settings?.color_text_muted, 'color_text_muted', presetChoice);
+    const headerBg = cleanColor(settings?.header_bg, 'header_bg', presetChoice);
+    const headerText = cleanColor(settings?.header_text, 'header_text', presetChoice);
+    const footerBg = cleanColor(settings?.footer_bg, 'footer_bg', presetChoice);
+    const footerText = cleanColor(settings?.footer_text, 'footer_text', presetChoice);
+    const btnBg = cleanColor(settings?.btn_bg, 'btn_bg', presetChoice);
+    const btnText = cleanColor(settings?.btn_text, 'btn_text', presetChoice);
+    const badgeSaleBg = cleanColor(settings?.badge_sale_bg, 'badge_sale_bg', presetChoice);
 
     if (colorPrimary) vars['--th-primary'] = colorPrimary;
     if (colorAccent) vars['--th-accent'] = colorAccent;
@@ -112,7 +136,7 @@ export function ThemeLayout({ children }: ThemeLayoutProps) {
     vars['--th-radius-btn'] = `${buttonRadius}px`;
 
     return vars;
-  }, [settings, fontChoice, headingScaleChoice]);
+  }, [settings, presetChoice, fontChoice, headingScaleChoice]);
 
   // Sync custom CSS variables to documentElement so body/portals inherit them seamlessly
   useEffect(() => {

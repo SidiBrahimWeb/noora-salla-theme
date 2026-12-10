@@ -28,7 +28,11 @@ export interface NoraProductsSliderData extends CustomClassProps {
   title?: string;
   source?: PickerValue | PickerValue[];
   category?: PickerValue | PickerValue[];
-  products?: PickerValue | PickerValue[] | { source?: string; source_value?: PickerValue[] } | SallaProduct[];
+  products?:
+    | PickerValue
+    | PickerValue[]
+    | { source?: string; source_value?: PickerValue[] }
+    | SallaProduct[];
   limit?: number | string;
   show_tabs?: boolean;
   show_filter_tabs?: boolean;
@@ -36,6 +40,12 @@ export interface NoraProductsSliderData extends CustomClassProps {
 
 export interface NoraProductsSliderProps extends NoraProductsSliderData {
   data?: NoraProductsSliderData;
+}
+
+interface SallaProductSdkLike {
+  product?: {
+    fetch?: (params?: Record<string, unknown>) => Promise<unknown>;
+  };
 }
 
 const QUICK_TABS: ReadonlyArray<{ key: QuickTabKey; label: string }> = [
@@ -89,47 +99,104 @@ function normalizeSourceKey(raw: PickerValue | PickerValue[]): NoraProductSource
   const val = extractSingleValue(raw)?.toLowerCase();
   switch (val) {
     case 'oldest':
+    case 'source-oldest':
       return 'oldest';
     case 'sales':
+    case 'source-sales':
     case 'best_selling':
     case 'most_sales':
       return 'sales';
     case 'most_rated':
+    case 'source-most-rated':
     case 'top-rated':
     case 'top_rated':
       return 'most_rated';
     case 'category':
+    case 'source-category':
     case 'categories':
       return 'category';
     case 'selected':
+    case 'source-selected':
     case 'chosen_products':
       return 'selected';
     case 'latest':
+    case 'source-latest':
     case 'all':
     default:
       return 'latest';
   }
 }
 
-function isPrehydratedProductList(raw: unknown): raw is SallaProduct[] {
+function isProductLike(item: unknown): item is SallaProduct {
   return (
-    Array.isArray(raw) &&
-    raw.length > 0 &&
-    typeof raw[0] === 'object' &&
-    raw[0] !== null &&
-    'id' in raw[0] &&
-    'name' in raw[0]
+    typeof item === 'object' &&
+    item !== null &&
+    ('id' in item || 'sku' in item) &&
+    'name' in item
   );
 }
 
-function extractItems(raw: unknown): SallaProduct[] {
-  if (!raw) return [];
-  if (Array.isArray(raw)) return raw as SallaProduct[];
-  if (typeof raw === 'object') {
-    const record = raw as { items?: unknown; data?: unknown };
-    if (Array.isArray(record.items)) return record.items as SallaProduct[];
-    if (Array.isArray(record.data)) return record.data as SallaProduct[];
+function isPrehydratedProductList(raw: unknown): raw is SallaProduct[] {
+  return Array.isArray(raw) && raw.length > 0 && isProductLike(raw[0]);
+}
+
+/**
+ * Extracts a normalized product array from any Salla API / SDK response shape:
+ * direct array, `{ items }`, `{ data }`, `{ products }`, or nested `{ data: { items | products | data } }`.
+ */
+function extractItems(raw: unknown, depth = 0): SallaProduct[] {
+  if (!raw || depth > 3) return [];
+  if (Array.isArray(raw)) {
+    return raw.filter(isProductLike);
   }
+  if (typeof raw === 'object') {
+    const record = raw as {
+      items?: unknown;
+      products?: unknown;
+      data?: unknown;
+      result?: unknown;
+    };
+    const candidates = [record.items, record.products, record.data, record.result];
+    for (const candidate of candidates) {
+      if (Array.isArray(candidate)) {
+        const filtered = candidate.filter(isProductLike);
+        if (filtered.length > 0) return filtered;
+      } else if (candidate && typeof candidate === 'object') {
+        const nested = extractItems(candidate, depth + 1);
+        if (nested.length > 0) return nested;
+      }
+    }
+  }
+  return [];
+}
+
+/**
+ * Safety-net fetcher invoked only when `product.queries.list` returns empty or errors.
+ * Mirrors `LatestProducts.tsx` (`product.list({ source: 'latest' })` without `perPage`)
+ * and falls back to `window.salla.product.fetch` on the client if needed.
+ */
+async function fetchFallbackCatalogProducts(): Promise<SallaProduct[]> {
+  try {
+    const direct = await product.list({ source: 'latest' });
+    const directItems = extractItems(direct);
+    if (directItems.length > 0) return directItems;
+  } catch {
+    // Fall through to Salla SDK fallback below
+  }
+
+  if (typeof window !== 'undefined') {
+    const sdk = (window as unknown as { salla?: SallaProductSdkLike }).salla;
+    if (sdk?.product?.fetch) {
+      try {
+        const sdkRes = await sdk.product.fetch({ source: 'latest' });
+        const sdkItems = extractItems(sdkRes);
+        if (sdkItems.length > 0) return sdkItems;
+      } catch {
+        // Ignore and return empty
+      }
+    }
+  }
+
   return [];
 }
 
@@ -144,6 +211,7 @@ export function NoraProductsSlider(props: NoraProductsSliderProps) {
     limit: rawLimit = 8,
     show_tabs,
     show_filter_tabs,
+    hide_on_mobile = false,
     custom_class,
     className,
   } = config;
@@ -253,12 +321,12 @@ export function NoraProductsSlider(props: NoraProductsSliderProps) {
   } = useQuery({
     ...product.queries.list(listParams),
     staleTime: 60_000,
-    retry: 1,
+    retry: 2,
   });
 
   const primaryItems = useMemo(() => extractItems(result), [result]);
 
-  // Fallback to `latest` whenever a non-latest tab/source errors or returns 0 items
+  // Tier 2 fallback: whenever a non-latest source errors or returns 0 items, try `latest`
   const shouldFallbackLatest =
     queryParams.source !== 'latest' &&
     ((!isPrimaryPending && primaryItems.length === 0) || isPrimaryError);
@@ -267,14 +335,35 @@ export function NoraProductsSlider(props: NoraProductsSliderProps) {
     data: fallbackResult,
     isPending: isFallbackPending,
     isFetching: isFallbackFetching,
+    isError: isFallbackError,
   } = useQuery({
     ...product.queries.list({ source: 'latest', perPage: limit }),
     enabled: shouldFallbackLatest,
     staleTime: 60_000,
-    retry: 1,
+    retry: 2,
   });
 
   const fallbackItems = useMemo(() => extractItems(fallbackResult), [fallbackResult]);
+
+  // Tier 3 safety net: if both primary and tier-2 fallback settled with 0 items,
+  // invoke bare `product.list({ source: 'latest' })` + `window.salla.product.fetch`.
+  const primarySettledEmpty = !isPrimaryPending && (primaryItems.length === 0 || isPrimaryError);
+  const tier2SettledEmpty =
+    !shouldFallbackLatest || (!isFallbackPending && (fallbackItems.length === 0 || isFallbackError));
+  const shouldRunSafetyFallback =
+    prehydratedProducts.length === 0 && primarySettledEmpty && tier2SettledEmpty;
+
+  const {
+    data: safetyItems = [],
+    isPending: isSafetyPending,
+    isFetching: isSafetyFetching,
+  } = useQuery({
+    queryKey: ['nora-products-slider-safety-fallback'],
+    queryFn: fetchFallbackCatalogProducts,
+    enabled: shouldRunSafetyFallback,
+    staleTime: 60_000,
+    retry: 1,
+  });
 
   const displayProducts = useMemo<SallaProduct[]>(() => {
     const rawItems =
@@ -282,19 +371,31 @@ export function NoraProductsSlider(props: NoraProductsSliderProps) {
         ? primaryItems
         : fallbackItems.length > 0
           ? fallbackItems
-          : prehydratedProducts;
+          : safetyItems.length > 0
+            ? safetyItems
+            : prehydratedProducts;
 
     if (queryParams.reverseOrder) {
       return [...rawItems].reverse().slice(0, limit);
     }
     return rawItems.slice(0, limit);
-  }, [primaryItems, fallbackItems, prehydratedProducts, queryParams.reverseOrder, limit]);
+  }, [
+    primaryItems,
+    fallbackItems,
+    safetyItems,
+    prehydratedProducts,
+    queryParams.reverseOrder,
+    limit,
+  ]);
 
   const showSkeleton =
     displayProducts.length === 0 &&
-    (isPrimaryPending || (shouldFallbackLatest && isFallbackPending));
+    (isPrimaryPending ||
+      (shouldFallbackLatest && isFallbackPending) ||
+      (shouldRunSafetyFallback && isSafetyPending));
   const isRefreshing =
-    displayProducts.length > 0 && (isPrimaryFetching || isFallbackFetching);
+    displayProducts.length > 0 &&
+    (isPrimaryFetching || isFallbackFetching || isSafetyFetching);
 
   const scrollTrack = (direction: 'prev' | 'next') => {
     const el = trackRef.current;
@@ -306,7 +407,13 @@ export function NoraProductsSlider(props: NoraProductsSliderProps) {
 
   return (
     <section
-      className={sanitizeCustomClass('th-section', 'th-product-slider', custom_class, className)}
+      className={sanitizeCustomClass(
+        'th-section',
+        'th-product-slider',
+        hide_on_mobile && 'th-hide-mobile',
+        custom_class,
+        className,
+      )}
     >
       <div className="th-container">
         <div className="th-section__head">
