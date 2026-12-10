@@ -7,10 +7,14 @@ export interface FaqItem {
   answer: string;
 }
 
-export interface NoraFaqProps extends CustomClassProps {
+export interface NoraFaqData extends CustomClassProps {
   eyebrow?: string;
   title?: string;
   items?: FaqItem[];
+}
+
+export interface NoraFaqProps extends NoraFaqData {
+  data?: NoraFaqData;
 }
 
 const DEFAULT_FAQ: FaqItem[] = [
@@ -28,13 +32,16 @@ const DEFAULT_FAQ: FaqItem[] = [
   },
 ];
 
-export function NoraFaq({
-  eyebrow = 'إجابات سريعة',
-  title = 'الأسئلة الشائعة',
-  items,
-  custom_class,
-  className,
-}: NoraFaqProps) {
+export function NoraFaq(props: NoraFaqProps) {
+  const config: NoraFaqData = props.data ?? props;
+  const {
+    eyebrow = 'إجابات سريعة',
+    title = 'الأسئلة الشائعة',
+    items,
+    custom_class,
+    className,
+  } = config;
+
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const faqList = items && items.length > 0 ? items : DEFAULT_FAQ;
 
@@ -42,7 +49,7 @@ export function NoraFaq({
     <section className={sanitizeCustomClass('th-section', 'th-faq', custom_class, className)}>
       <div className="th-container">
         <div className="th-section__head th-section__head--centered">
-          <div>
+          <div className="th-section__head-group th-section__head-group--centered">
             {eyebrow && <span className="th-section__eyebrow">{eyebrow}</span>}
             <h2 className="th-section__title">{title}</h2>
           </div>
@@ -69,19 +76,20 @@ export function NoraFaq({
                 >
                   <span>{item.question}</span>
                   <span className="th-faq__icon" aria-hidden="true">
-                    +
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                      <path d="M12 5v14M5 12h14" />
+                    </svg>
                   </span>
                 </button>
-                {isOpen && (
-                  <div
-                    id={panelId}
-                    role="region"
-                    aria-labelledby={buttonId}
-                    className="th-faq__a"
-                  >
-                    {item.answer}
-                  </div>
-                )}
+                <div
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={buttonId}
+                  className="th-faq__a-wrap"
+                  hidden={!isOpen}
+                >
+                  <div className="th-faq__a">{item.answer}</div>
+                </div>
               </div>
             );
           })}

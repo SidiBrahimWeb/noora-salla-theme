@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { addItemToSallaCart, sanitizeCustomClass } from '../../lib/salla-cart';
 import type { CustomClassProps } from '../../lib/types';
 
-export interface HeroLuxuryProps extends CustomClassProps {
+export interface HeroLuxuryData extends CustomClassProps {
   badge?: string;
   title?: string;
   description?: string;
@@ -16,21 +16,28 @@ export interface HeroLuxuryProps extends CustomClassProps {
   glass_product_id?: string | number;
 }
 
-export function HeroLuxury({
-  badge = '✦ مجموعة مختارة',
-  title = 'تصاميم هادئة ترتقي بتفاصيل يومك',
-  description = 'تشكيلة مختارة بعناية تجمع بين الجودة العالية والتفاصيل الراقية مع شحن سريع.',
-  primary_cta_text = 'تسوق المجموعة',
-  primary_cta_url = '/products',
-  secondary_cta_text,
-  secondary_cta_url = '/offers',
-  image,
-  glass_title,
-  glass_subtitle,
-  glass_product_id,
-  custom_class,
-  className,
-}: HeroLuxuryProps) {
+export interface HeroLuxuryProps extends HeroLuxuryData {
+  data?: HeroLuxuryData;
+}
+
+export function HeroLuxury(props: HeroLuxuryProps) {
+  const config: HeroLuxuryData = props.data ?? props;
+  const {
+    badge = 'مجموعة مختارة',
+    title = 'تصاميم هادئة ترتقي بتفاصيل يومك',
+    description = 'تشكيلة مختارة بعناية تجمع بين الجودة العالية والتفاصيل الراقية مع شحن سريع لجميع المناطق.',
+    primary_cta_text = 'تسوق المجموعة',
+    primary_cta_url = '/products',
+    secondary_cta_text,
+    secondary_cta_url = '/offers',
+    image,
+    glass_title,
+    glass_subtitle,
+    glass_product_id,
+    custom_class,
+    className,
+  } = config;
+
   const [adding, setAdding] = useState(false);
 
   const handleQuickAdd = async () => {
@@ -44,10 +51,12 @@ export function HeroLuxury({
   };
 
   return (
-    <section className={sanitizeCustomClass('th-hero-stage', 'th-hero-luxury', custom_class, className)}>
+    <section
+      className={sanitizeCustomClass('th-hero-stage', 'th-hero-luxury', custom_class, className)}
+    >
       <div className="th-container">
         <div className="th-hero-luxury__box">
-          <div>
+          <div className="th-hero-luxury__content">
             {badge && <span className="th-hero-luxury__badge">{badge}</span>}
             <h1 className="th-hero-luxury__title">{title}</h1>
             {description && <p className="th-hero-luxury__desc">{description}</p>}
@@ -64,8 +73,13 @@ export function HeroLuxury({
             </div>
           </div>
 
-          <div className="th-hero-luxury__visual">
-            {image && (
+          <div
+            className={sanitizeCustomClass(
+              'th-hero-luxury__visual',
+              !image && 'th-hero-luxury__visual--placeholder',
+            )}
+          >
+            {image ? (
               <img
                 src={image}
                 alt={title}
@@ -73,6 +87,11 @@ export function HeroLuxury({
                 loading="eager"
                 fetchPriority="high"
               />
+            ) : (
+              <div className="th-hero-luxury__editorial-fallback" aria-hidden="true">
+                <span className="th-hero-luxury__fallback-mark">NORA</span>
+                <span className="th-hero-luxury__fallback-caption">تشكيلة مختارة بعناية</span>
+              </div>
             )}
 
             {glass_title && (

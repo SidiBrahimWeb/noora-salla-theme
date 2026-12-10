@@ -1,16 +1,16 @@
 /* ==========================================================================
-   05-OBJECTS: LAYOUT PRIMITIVES
+   05-OBJECTS: LAYOUT PRIMITIVES & SECTION HEADERS
    ========================================================================== */
 
 .th-container {
   width: 100%;
   max-width: var(--th-container);
   margin-inline: auto;
-  padding-inline: 18px;
+  padding-inline: 20px;
 }
 
 .th-section {
-  padding-block: 52px;
+  padding-block: 56px;
 }
 
 .th-section--compact {
@@ -23,7 +23,7 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 26px;
+  margin-bottom: 28px;
 }
 
 .th-section__head--centered {
@@ -31,32 +31,47 @@
   text-align: center;
 }
 
+.th-section__head-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.th-section__head-group--centered {
+  align-items: center;
+  text-align: center;
+}
+
 .th-section__eyebrow {
-  display: inline-block;
-  font-size: 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: var(--th-radius-pill);
+  background-color: var(--th-accent-soft);
+  color: var(--th-primary);
+  font-size: 0.76rem;
   font-weight: 700;
-  color: var(--th-accent);
-  margin-bottom: 4px;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
 }
 
 .th-section__title {
   font-family: var(--th-font-heading);
-  font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+  font-size: clamp(1.4rem, 2.4vw, 1.95rem);
   font-weight: 800;
   line-height: 1.25;
   color: var(--th-text);
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  margin: 0;
 }
 
 .th-section__subtitle {
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   color: var(--th-muted);
-  margin-top: 4px;
+  margin: 0;
 }
 
 .th-hero-stage {
-  padding-top: 20px;
-  padding-bottom: 12px;
+  padding-top: 24px;
+  padding-bottom: 16px;
 }

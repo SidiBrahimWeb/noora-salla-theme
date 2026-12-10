@@ -5,14 +5,19 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 11px 22px;
+  padding: 12px 24px;
   border-radius: var(--th-radius-btn);
   font-size: 0.9rem;
   font-weight: 600;
   line-height: 1.1;
   border: 1px solid transparent;
   white-space: nowrap;
-  transition: all 180ms var(--th-ease);
+  transition:
+    background-color 180ms var(--th-ease),
+    border-color 180ms var(--th-ease),
+    color 180ms var(--th-ease),
+    transform 160ms var(--th-ease),
+    box-shadow 180ms var(--th-ease);
 
   @include th-focus-ring;
 
@@ -32,19 +37,29 @@
   border-color: var(--th-primary);
 
   &:hover:not(:disabled) {
-    background-color: var(--th-accent);
-    border-color: var(--th-accent);
+    filter: brightness(1.08);
     box-shadow: var(--th-shadow-sm);
   }
 }
 
 .th-btn--accent {
-  background-color: var(--th-accent);
-  color: #ffffff;
-  border-color: var(--th-accent);
+  background-color: var(--th-primary);
+  color: var(--th-primary-contrast);
+  border-color: var(--th-primary);
 
   &:hover:not(:disabled) {
     filter: brightness(1.08);
+    box-shadow: var(--th-shadow-sm);
+  }
+}
+
+.th-btn--light {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #ffffff;
+
+  &:hover:not(:disabled) {
+    background-color: #f1f5f9;
     box-shadow: var(--th-shadow-sm);
   }
 }
@@ -56,7 +71,7 @@
 
   &:hover:not(:disabled) {
     border-color: var(--th-text);
-    background-color: var(--th-surface);
+    background-color: var(--th-surface-alt);
   }
 }
 
@@ -82,7 +97,7 @@
 }
 
 .th-btn--sm {
-  padding: 8px 14px;
+  padding: 9px 15px;
   font-size: 0.82rem;
 }
 

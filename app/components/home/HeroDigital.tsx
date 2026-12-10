@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { addItemToSallaCart, sanitizeCustomClass } from '../../lib/salla-cart';
 import type { CustomClassProps } from '../../lib/types';
 
-export interface HeroDigitalProps extends CustomClassProps {
+export interface HeroDigitalData extends CustomClassProps {
   title?: string;
   gradient_text?: string;
   checks?: Array<{ text: string } | string>;
@@ -17,30 +17,39 @@ export interface HeroDigitalProps extends CustomClassProps {
   preview_product_id?: string | number;
 }
 
+export interface HeroDigitalProps extends HeroDigitalData {
+  data?: HeroDigitalData;
+}
+
 const DEFAULT_CHECKS = ['وصول فوري بعد الدفع', 'تحديثات مجانية مدى الحياة', 'دعم فني متواصل'];
 
-export function HeroDigital({
-  title = 'أطلق مشروعك الرقمي ',
-  gradient_text = 'بأدوات جاهزة وتسليم فوري',
-  checks,
-  primary_cta_text = 'ابدأ الآن',
-  primary_cta_url = '/products',
-  secondary_cta_text = 'تصفح الكل',
-  secondary_cta_url = '/products',
-  social_proof = '★★★★★ تقييم 4.9/5 من آلاف العملاء',
-  preview_image,
-  preview_title,
-  preview_price,
-  preview_product_id,
-  custom_class,
-  className,
-}: HeroDigitalProps) {
+export function HeroDigital(props: HeroDigitalProps) {
+  const config: HeroDigitalData = props.data ?? props;
+  const {
+    title = 'أطلق مشروعك الرقمي ',
+    gradient_text = 'بأدوات جاهزة وتسليم فوري',
+    checks,
+    primary_cta_text = 'ابدأ الآن',
+    primary_cta_url = '/products',
+    secondary_cta_text = 'تصفح الكل',
+    secondary_cta_url = '/products',
+    social_proof = '★★★★★ تقييم 4.9/5 من آلاف العملاء',
+    preview_image,
+    preview_title,
+    preview_price,
+    preview_product_id,
+    custom_class,
+    className,
+  } = config;
+
   const [adding, setAdding] = useState(false);
 
   const checkItems =
     checks && checks.length > 0
       ? checks.map((c) => (typeof c === 'string' ? c : c.text)).filter(Boolean)
       : DEFAULT_CHECKS;
+
+  const hasPreview = Boolean(preview_image || preview_title);
 
   const handleQuickAdd = async () => {
     if (!preview_product_id) return;
@@ -53,10 +62,17 @@ export function HeroDigital({
   };
 
   return (
-    <section className={sanitizeCustomClass('th-hero-stage', 'th-hero-digital', custom_class, className)}>
+    <section
+      className={sanitizeCustomClass('th-hero-stage', 'th-hero-digital', custom_class, className)}
+    >
       <div className="th-container">
-        <div className="th-hero-digital__box">
-          <div>
+        <div
+          className={sanitizeCustomClass(
+            'th-hero-digital__box',
+            !hasPreview && 'th-hero-digital__box--centered',
+          )}
+        >
+          <div className="th-hero-digital__content">
             <h1 className="th-hero-digital__title">
               {title}
               {gradient_text && <span className="th-hero-digital__grad">{gradient_text}</span>}
@@ -65,7 +81,7 @@ export function HeroDigital({
             <ul className="th-hero-digital__checks">
               {checkItems.map((item, idx) => (
                 <li key={`${item}-${idx}`} className="th-hero-digital__check-item">
-                  <span className="th-pdp-feature-icon" aria-hidden="true">
+                  <span className="th-hero-digital__check-badge" aria-hidden="true">
                     <svg
                       width="12"
                       height="12"
@@ -85,7 +101,7 @@ export function HeroDigital({
             </ul>
 
             <div className="th-hero-digital__actions">
-              <a href={primary_cta_url} className="th-btn th-btn--accent">
+              <a href={primary_cta_url} className="th-btn th-btn--primary">
                 {primary_cta_text}
               </a>
               {secondary_cta_text && (
@@ -98,7 +114,7 @@ export function HeroDigital({
             {social_proof && <div className="th-hero-digital__proof">{social_proof}</div>}
           </div>
 
-          {(preview_image || preview_title) && (
+          {hasPreview && (
             <div className="th-hero-digital__preview">
               {preview_image && (
                 <img

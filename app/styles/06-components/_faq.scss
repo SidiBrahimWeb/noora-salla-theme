@@ -3,8 +3,8 @@
 .th-faq__list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  max-width: 860px;
+  gap: 12px;
+  max-width: 820px;
   margin-inline: auto;
 }
 
@@ -13,17 +13,25 @@
   border: 1px solid var(--th-border);
   border-radius: var(--th-radius-card);
   overflow: hidden;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.th-faq__item--open {
+  border-color: var(--th-accent-border);
+  box-shadow: var(--th-shadow-sm);
 }
 
 .th-faq__q {
   width: 100%;
-  padding: 16px 20px;
+  padding: 18px 22px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 14px;
   font-weight: 700;
-  font-size: 0.94rem;
+  font-size: 0.96rem;
   text-align: start;
   color: var(--th-text);
 
@@ -31,17 +39,30 @@
 }
 
 .th-faq__icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--th-surface-alt);
+  color: var(--th-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
-  transition: transform 200ms var(--th-ease);
+  transition:
+    transform 220ms var(--th-ease),
+    background-color 180ms ease,
+    color 180ms ease;
 }
 
 .th-faq__item--open .th-faq__icon {
   transform: rotate(45deg);
+  background-color: var(--th-accent-soft);
+  color: var(--th-primary);
 }
 
 .th-faq__a {
-  padding: 0 20px 16px;
-  font-size: 0.88rem;
+  padding: 0 22px 20px;
+  font-size: 0.9rem;
   color: var(--th-muted);
-  line-height: 1.7;
+  line-height: 1.75;
 }

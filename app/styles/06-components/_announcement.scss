@@ -3,9 +3,10 @@
 .th-announcement {
   background-color: var(--th-primary);
   color: var(--th-primary-contrast);
-  font-size: 0.8rem;
-  padding-block: 8px;
-  padding-inline: 14px;
+  font-size: 0.81rem;
+  font-weight: 500;
+  padding-block: 9px;
+  padding-inline: 16px;
 }
 
 .th-announcement__inner {
@@ -13,7 +14,7 @@
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 10px 18px;
+  gap: 8px 16px;
 }
 
 .th-announcement__timer {
@@ -21,22 +22,23 @@
   align-items: center;
   gap: 6px;
   font-variant-numeric: tabular-nums;
-  background-color: rgba(255, 255, 255, 0.12);
+  background-color: rgba(255, 255, 255, 0.14);
   padding: 2px 10px;
   border-radius: var(--th-radius-pill);
-  font-weight: 600;
+  font-weight: 700;
+  font-size: 0.78rem;
 }
 
 .th-coupon-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 2px 10px;
+  padding: 3px 12px;
   border-radius: var(--th-radius-pill);
-  border: 1px dashed rgba(255, 255, 255, 0.55);
-  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px dashed rgba(255, 255, 255, 0.5);
+  background-color: rgba(255, 255, 255, 0.12);
   color: inherit;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 700;
   transition: background-color 180ms ease;
 

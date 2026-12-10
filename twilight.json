@@ -13,50 +13,49 @@
     "en": "Multi-niche, conversion-focused, Custom-CSS-first Salla Twilight for React theme."
   },
   "features": [
+    "mega-menu",
+    "fonts",
+    "color",
     "breadcrumb",
     "component-home-slider",
     "component-featured-products",
     "component-fixed-products",
     "component-products-slider",
-    "filters",
-    "mega-menu",
-    "quick-view"
+    "filters"
   ],
   "settings": [
     {
       "id": "theme_preset",
       "type": "items",
       "format": "dropdown-list",
-      "label": {
-        "ar": "نمط المظهر العام",
-        "en": "Global Theme Preset"
-      },
-      "description": {
-        "ar": "اختر الهوية اللونية الأساسية للمتجر ويمكنك تخصيصها عبر Custom CSS.",
-        "en": "Choose the base visual preset for your storefront."
-      },
+      "icon": "sicon-palette",
+      "label": "نمط المظهر العام",
+      "description": "اختر الهوية اللونية الأساسية للمتجر، ويمكنك تخصيصها بالكامل عبر محرر Custom CSS.",
+      "source": "Manual",
+      "required": true,
       "value": "modern",
+      "selected": [
+        {
+          "label": "عصري نظيف (Modern)",
+          "value": "modern",
+          "key": "preset-modern"
+        }
+      ],
       "options": [
         {
+          "label": "عصري نظيف (Modern)",
           "value": "modern",
-          "label": {
-            "ar": "عصري (Modern)",
-            "en": "Modern"
-          }
+          "key": "preset-modern"
         },
         {
+          "label": "فخامة هادئة (Luxury)",
           "value": "luxury",
-          "label": {
-            "ar": "فخامة هادئة (Luxury)",
-            "en": "Quiet Luxury"
-          }
+          "key": "preset-luxury"
         },
         {
+          "label": "داكن احترافي (Dark)",
           "value": "dark",
-          "label": {
-            "ar": "داكن (Dark Noir)",
-            "en": "Dark Noir"
-          }
+          "key": "preset-dark"
         }
       ]
     },
@@ -64,100 +63,95 @@
       "id": "header_is_sticky",
       "type": "boolean",
       "format": "switch",
-      "label": {
-        "ar": "تثبيت الهيدر عند التمرير",
-        "en": "Sticky Header"
-      },
-      "value": true
+      "icon": "sicon-pin",
+      "label": "تثبيت الهيدر عند التمرير",
+      "description": "يبقي شريط التنقل العلوي ظاهراً أثناء تصفح الصفحة.",
+      "value": true,
+      "selected": true,
+      "required": false
     },
     {
       "id": "card_radius",
       "type": "number",
       "format": "number",
-      "label": {
-        "ar": "استدارة البطاقات (px)",
-        "en": "Card Border Radius (px)"
-      },
+      "icon": "sicon-rounded-square",
+      "label": "استدارة البطاقات (بكسل)",
+      "description": "التحكم في درجة استدارة زوايا البطاقات من 0 إلى 28 بكسل.",
       "value": 14,
       "min": 0,
-      "max": 28
+      "max": 28,
+      "required": false
     },
     {
       "id": "button_radius",
       "type": "number",
       "format": "number",
-      "label": {
-        "ar": "استدارة الأزرار (px)",
-        "en": "Button Border Radius (px)"
-      },
+      "icon": "sicon-rounded-square",
+      "label": "استدارة الأزرار (بكسل)",
+      "description": "التحكم في درجة استدارة زوايا الأزرار من 0 إلى 30 بكسل.",
       "value": 10,
       "min": 0,
-      "max": 30
+      "max": 30,
+      "required": false
     },
     {
       "id": "free_shipping_threshold",
       "type": "number",
       "format": "number",
-      "label": {
-        "ar": "الحد الأدنى للشحن المجاني",
-        "en": "Free Shipping Threshold"
-      },
-      "description": {
-        "ar": "المبلغ المطلوب لتفعيل شريط التقدم نحو الشحن المجاني في السلة.",
-        "en": "Cart subtotal required to unlock free shipping in the cart drawer."
-      },
+      "icon": "sicon-shipping-fast",
+      "label": "الحد الأدنى للشحن المجاني",
+      "description": "المبلغ المطلوب لتفعيل شريط التقدم نحو الشحن المجاني داخل سلة التسوق.",
       "value": 300,
-      "min": 0
+      "min": 0,
+      "required": false
     },
     {
       "id": "announcement_enabled",
       "type": "boolean",
       "format": "switch",
-      "label": {
-        "ar": "تفعيل شريط الإعلانات العلوي",
-        "en": "Enable Top Announcement Bar"
-      },
-      "value": true
+      "icon": "sicon-megaphone",
+      "label": "تفعيل شريط الإعلانات العلوي",
+      "description": "إظهار شريط العروض وكود الخصم أعلى الهيدر.",
+      "value": true,
+      "selected": true,
+      "required": false
     },
     {
       "id": "announcement_text",
       "type": "string",
       "format": "text",
-      "label": {
-        "ar": "نص شريط الإعلانات",
-        "en": "Announcement Bar Text"
-      },
-      "value": "عروض نهاية الموسم — خصم إضافي 20%"
+      "icon": "sicon-type",
+      "label": "نص شريط الإعلانات",
+      "description": "الرسالة الترويجية التي تظهر في الشريط العلوي.",
+      "value": "عروض نهاية الموسم — شحن مجاني للطلبات فوق 300 ر.س",
+      "required": false
     },
     {
       "id": "announcement_coupon",
       "type": "string",
       "format": "text",
-      "label": {
-        "ar": "كود الخصم القابل للنسخ",
-        "en": "Copyable Coupon Code"
-      },
-      "value": "NORA20"
+      "icon": "sicon-ticket",
+      "label": "كود الخصم القابل للنسخ",
+      "description": "اتركه فارغاً لإخفاء زر نسخ الكوبون.",
+      "value": "NORA20",
+      "required": false
     },
     {
       "id": "announcement_end_date",
       "type": "string",
       "format": "text",
-      "label": {
-        "ar": "تاريخ انتهاء العرض (ISO أو عدد الساعات)",
-        "en": "Countdown End Date (ISO)"
-      },
+      "icon": "sicon-clock",
+      "label": "تاريخ انتهاء العرض (ISO)",
+      "description": "اختياري: أدخل تاريخ انتهاء بصيغة مثل 2026-12-31T23:59:59Z لإظهار العد التنازلي.",
       "placeholder": "2026-12-31T23:59:59Z",
-      "value": ""
+      "value": "",
+      "required": false
     }
   ],
   "components": [
     {
       "key": "nora-hero-mega",
-      "title": {
-        "ar": "هيرو المتاجر الشاملة والأقسام (Mega Hero)",
-        "en": "Mega Store Hero (Departments + Slider + Promos)"
-      },
+      "title": "هيرو المتاجر الشاملة والأقسام (Mega Hero)",
       "path": "home.nora-hero-mega",
       "icon": "sicon-layout-grid-rearrange",
       "fields": [
@@ -165,234 +159,162 @@
           "id": "departments_title",
           "type": "string",
           "format": "text",
-          "label": {
-            "ar": "عنوان قائمة الأقسام",
-            "en": "Departments Menu Title"
-          },
+          "label": "عنوان قائمة الأقسام",
           "value": "جميع الأقسام"
         },
         {
           "id": "departments",
           "type": "collection",
-          "label": {
-            "ar": "قائمة الأقسام الجانبية",
-            "en": "Sidebar Departments"
-          },
+          "label": "أقسام مخصصة (اختياري — يجلب أقسام المتجر تلقائياً عند تركه فارغاً)",
+          "minLength": 0,
+          "maxLength": 12,
           "fields": [
             {
               "id": "title",
               "type": "string",
               "format": "text",
-              "label": {
-                "ar": "اسم القسم",
-                "en": "Department Name"
-              }
+              "label": "اسم القسم"
             },
             {
               "id": "url",
               "type": "string",
               "format": "text",
-              "label": {
-                "ar": "رابط القسم",
-                "en": "Department URL"
-              }
+              "label": "رابط القسم"
             }
-          ],
-          "minLength": 1,
-          "maxLength": 12
+          ]
         },
         {
           "id": "slides",
           "type": "collection",
-          "label": {
-            "ar": "شرائح السلايدر الرئيسي",
-            "en": "Main Slider Slides"
-          },
+          "label": "شرائح السلايدر الرئيسي",
+          "minLength": 1,
+          "maxLength": 8,
           "fields": [
             {
               "id": "tagline",
               "type": "string",
               "format": "text",
-              "label": {
-                "ar": "العنوان الفرعي",
-                "en": "Tagline"
-              }
+              "label": "العنوان الفرعي"
             },
             {
               "id": "title",
               "type": "string",
               "format": "text",
-              "label": {
-                "ar": "العنوان الرئيسي",
-                "en": "Title"
-              }
+              "label": "العنوان الرئيسي"
             },
             {
               "id": "price_label",
               "type": "string",
               "format": "text",
-              "label": {
-                "ar": "تسمية السعر",
-                "en": "Price Label"
-              },
-              "value": "السعر"
+              "label": "تسمية السعر",
+              "value": "يبدأ من"
             },
             {
               "id": "price",
               "type": "string",
               "format": "text",
-              "label": {
-                "ar": "السعر",
-                "en": "Price"
-              }
+              "label": "السعر"
             },
             {
               "id": "cta_text",
               "type": "string",
               "format": "text",
-              "label": {
-                "ar": "نص الزر",
-                "en": "CTA Text"
-              },
+              "label": "نص الزر",
               "value": "تسوق الآن"
             },
             {
               "id": "cta_url",
               "type": "string",
               "format": "text",
-              "label": {
-                "ar": "رابط الزر",
-                "en": "CTA URL"
-              }
+              "label": "رابط الزر"
             },
             {
               "id": "image",
               "type": "string",
               "format": "image",
-              "label": {
-                "ar": "صورة الشريحة",
-                "en": "Slide Image"
-              }
+              "label": "صورة الشريحة"
             }
-          ],
-          "minLength": 1,
-          "maxLength": 12
+          ]
         },
         {
           "id": "promos",
           "type": "collection",
-          "label": {
-            "ar": "البطاقات الترويجية الجانبية (بطاقتان)",
-            "en": "Stacked Promo Cards (2 Cards)"
-          },
+          "label": "البطاقات الترويجية الجانبية (بطاقتان)",
+          "minLength": 0,
+          "maxLength": 2,
           "fields": [
             {
               "id": "badge",
               "type": "string",
               "format": "text",
-              "label": {
-                "ar": "شارة الخصم",
-                "en": "Discount Badge"
-              }
+              "label": "شارة الخصم"
             },
             {
               "id": "title",
               "type": "string",
               "format": "text",
-              "label": {
-                "ar": "العنوان",
-                "en": "Title"
-              }
+              "label": "العنوان"
             },
             {
               "id": "cta_text",
               "type": "string",
               "format": "text",
-              "label": {
-                "ar": "نص الرابط",
-                "en": "CTA Label"
-              },
+              "label": "نص الرابط",
               "value": "تسوق الآن"
             },
             {
               "id": "url",
               "type": "string",
               "format": "text",
-              "label": {
-                "ar": "الرابط",
-                "en": "URL"
-              }
+              "label": "الرابط"
             },
             {
               "id": "image",
               "type": "string",
               "format": "image",
-              "label": {
-                "ar": "الصورة",
-                "en": "Image"
-              }
+              "label": "الصورة"
             }
-          ],
-          "minLength": 1,
-          "maxLength": 2
+          ]
         },
         {
           "id": "trust_items",
           "type": "collection",
-          "label": {
-            "ar": "شريط الثقة أسفل الهيرو (5 عناصر)",
-            "en": "Trust Strip Items (5 Columns)"
-          },
+          "label": "شريط الثقة أسفل الهيرو (5 عناصر)",
+          "minLength": 0,
+          "maxLength": 5,
           "fields": [
             {
               "id": "icon",
               "type": "string",
               "format": "text",
-              "label": {
-                "ar": "الأيقونة (truck, headset, card, shield, check)",
-                "en": "Icon Key"
-              }
+              "label": "رمز الأيقونة (truck, headset, card, shield, check)"
             },
             {
               "id": "title",
               "type": "string",
               "format": "text",
-              "label": {
-                "ar": "العنوان",
-                "en": "Title"
-              }
+              "label": "العنوان"
             },
             {
               "id": "subtitle",
               "type": "string",
               "format": "text",
-              "label": {
-                "ar": "الوصف المختصر",
-                "en": "Subtitle"
-              }
+              "label": "الوصف المختصر"
             }
-          ],
-          "minLength": 1,
-          "maxLength": 10
+          ]
         },
         {
           "id": "custom_class",
           "type": "string",
           "format": "text",
-          "label": {
-            "ar": "كلاس CSS مخصص",
-            "en": "Custom CSS Class"
-          },
+          "label": "كلاس CSS مخصص (للمطورين)",
           "value": ""
         }
       ]
     },
     {
       "key": "nora-hero-luxury",
-      "title": {
-        "ar": "هيرو الفخامة الهادئة (Luxury Split)",
-        "en": "Quiet Luxury Editorial Split Hero"
-      },
+      "title": "هيرو الفخامة الهادئة (Luxury Split)",
       "path": "home.nora-hero-luxury",
       "icon": "sicon-sparkles",
       "fields": [
@@ -400,226 +322,155 @@
           "id": "badge",
           "type": "string",
           "format": "text",
-          "label": {
-            "ar": "الشارة العلوية",
-            "en": "Badge"
-          }
+          "label": "الشارة العلوية",
+          "value": "مجموعة مختارة"
         },
         {
           "id": "title",
           "type": "string",
           "format": "text",
-          "label": {
-            "ar": "العنوان الرئيسي",
-            "en": "Title"
-          }
+          "label": "العنوان الرئيسي"
         },
         {
           "id": "description",
           "type": "string",
           "format": "text",
-          "label": {
-            "ar": "الوصف",
-            "en": "Description"
-          }
+          "label": "الوصف"
         },
         {
           "id": "primary_cta_text",
           "type": "string",
           "format": "text",
-          "label": {
-            "ar": "نص الزر الرئيسي",
-            "en": "Primary CTA Text"
-          },
+          "label": "نص الزر الرئيسي",
           "value": "تسوق المجموعة"
         },
         {
           "id": "primary_cta_url",
           "type": "string",
           "format": "text",
-          "label": {
-            "ar": "رابط الزر الرئيسي",
-            "en": "Primary CTA URL"
-          }
+          "label": "رابط الزر الرئيسي"
         },
         {
           "id": "secondary_cta_text",
           "type": "string",
           "format": "text",
-          "label": {
-            "ar": "نص الزر الثانوي",
-            "en": "Secondary CTA Text"
-          }
+          "label": "نص الزر الثانوي"
         },
         {
           "id": "secondary_cta_url",
           "type": "string",
           "format": "text",
-          "label": {
-            "ar": "رابط الزر الثانوي",
-            "en": "Secondary CTA URL"
-          }
+          "label": "رابط الزر الثانوي"
         },
         {
           "id": "image",
           "type": "string",
           "format": "image",
-          "label": {
-            "ar": "الصورة الرئيسية",
-            "en": "Hero Image"
-          }
+          "label": "الصورة الرئيسية"
         },
         {
           "id": "glass_title",
           "type": "string",
           "format": "text",
-          "label": {
-            "ar": "عنوان البطاقة الزجاجية",
-            "en": "Glass Card Title"
-          }
+          "label": "عنوان البطاقة الزجاجية"
         },
         {
           "id": "glass_subtitle",
           "type": "string",
           "format": "text",
-          "label": {
-            "ar": "وصف البطاقة الزجاجية",
-            "en": "Glass Card Subtitle"
-          }
+          "label": "وصف البطاقة الزجاجية"
         },
         {
           "id": "glass_product_id",
           "type": "string",
           "format": "text",
-          "label": {
-            "ar": "معرف المنتج للإضافة السريعة",
-            "en": "Quick-Add Product ID"
-          }
+          "label": "معرف المنتج للإضافة السريعة"
         },
         {
           "id": "custom_class",
           "type": "string",
           "format": "text",
-          "label": {
-            "ar": "كلاس CSS مخصص",
-            "en": "Custom CSS Class"
-          },
+          "label": "كلاس CSS مخصص (للمطورين)",
           "value": ""
         }
       ]
     },
     {
       "key": "nora-hero-cinematic",
-      "title": {
-        "ar": "هيرو سينمائي كامل العرض (Cinematic)",
-        "en": "Full-Bleed Cinematic Slider Hero"
-      },
+      "title": "هيرو سينمائي كامل العرض (Cinematic)",
       "path": "home.nora-hero-cinematic",
       "icon": "sicon-camera",
       "fields": [
         {
           "id": "slides",
           "type": "collection",
-          "label": {
-            "ar": "الشرائح السينمائية",
-            "en": "Cinematic Slides"
-          },
+          "label": "الشرائح السينمائية",
+          "minLength": 1,
+          "maxLength": 6,
           "fields": [
             {
               "id": "pill",
               "type": "string",
               "format": "text",
-              "label": {
-                "ar": "الشارة",
-                "en": "Pill Label"
-              }
+              "label": "الشارة"
             },
             {
               "id": "title",
               "type": "string",
               "format": "text",
-              "label": {
-                "ar": "العنوان",
-                "en": "Title"
-              }
+              "label": "العنوان"
             },
             {
               "id": "description",
               "type": "string",
               "format": "text",
-              "label": {
-                "ar": "الوصف",
-                "en": "Description"
-              }
+              "label": "الوصف"
             },
             {
               "id": "image",
               "type": "string",
               "format": "image",
-              "label": {
-                "ar": "صورة الخلفية",
-                "en": "Background Image"
-              }
+              "label": "صورة الخلفية"
             },
             {
               "id": "primary_cta_text",
               "type": "string",
               "format": "text",
-              "label": {
-                "ar": "نص الزر الرئيسي",
-                "en": "Primary CTA Text"
-              },
+              "label": "نص الزر الرئيسي",
               "value": "استكشف العروض"
             },
             {
               "id": "primary_cta_url",
               "type": "string",
               "format": "text",
-              "label": {
-                "ar": "رابط الزر الرئيسي",
-                "en": "Primary CTA URL"
-              }
+              "label": "رابط الزر الرئيسي"
             },
             {
               "id": "secondary_cta_text",
               "type": "string",
               "format": "text",
-              "label": {
-                "ar": "نص الزر الثانوي",
-                "en": "Secondary CTA Text"
-              }
+              "label": "نص الزر الثانوي"
             },
             {
               "id": "secondary_cta_url",
               "type": "string",
               "format": "text",
-              "label": {
-                "ar": "رابط الزر الثانوي",
-                "en": "Secondary CTA URL"
-              }
+              "label": "رابط الزر الثانوي"
             }
-          ],
-          "minLength": 1,
-          "maxLength": 12
+          ]
         },
         {
           "id": "custom_class",
           "type": "string",
           "format": "text",
-          "label": {
-            "ar": "كلاس CSS مخصص",
-            "en": "Custom CSS Class"
-          },
+          "label": "كلاس CSS مخصص (للمطورين)",
           "value": ""
         }
       ]
     },
     {
       "key": "nora-hero-digital",
-      "title": {
-        "ar": "هيرو المنتجات الرقمية والدورات (Digital / SaaS)",
-        "en": "Modern Digital & SaaS Hero"
-      },
+      "title": "هيرو المنتجات الرقمية والدورات (Digital / SaaS)",
       "path": "home.nora-hero-digital",
       "icon": "sicon-laptop",
       "fields": [
@@ -627,142 +478,97 @@
           "id": "title",
           "type": "string",
           "format": "text",
-          "label": {
-            "ar": "بداية العنوان",
-            "en": "Title Prefix"
-          }
+          "label": "بداية العنوان"
         },
         {
           "id": "gradient_text",
           "type": "string",
           "format": "text",
-          "label": {
-            "ar": "النص المتدرج المميز",
-            "en": "Gradient Highlight Text"
-          }
+          "label": "النص المميز في العنوان"
         },
         {
           "id": "checks",
           "type": "collection",
-          "label": {
-            "ar": "نقاط المميزات",
-            "en": "Checkmark Highlights"
-          },
+          "label": "نقاط المميزات",
+          "minLength": 0,
+          "maxLength": 6,
           "fields": [
             {
               "id": "text",
               "type": "string",
               "format": "text",
-              "label": {
-                "ar": "النص",
-                "en": "Text"
-              }
+              "label": "نص الميزة"
             }
-          ],
-          "minLength": 1,
-          "maxLength": 12
+          ]
         },
         {
           "id": "primary_cta_text",
           "type": "string",
           "format": "text",
-          "label": {
-            "ar": "نص الزر الرئيسي",
-            "en": "Primary CTA Text"
-          },
+          "label": "نص الزر الرئيسي",
           "value": "ابدأ الآن"
         },
         {
           "id": "primary_cta_url",
           "type": "string",
           "format": "text",
-          "label": {
-            "ar": "رابط الزر الرئيسي",
-            "en": "Primary CTA URL"
-          }
+          "label": "رابط الزر الرئيسي"
         },
         {
           "id": "secondary_cta_text",
           "type": "string",
           "format": "text",
-          "label": {
-            "ar": "نص الزر الثانوي",
-            "en": "Secondary CTA Text"
-          },
+          "label": "نص الزر الثانوي",
           "value": "تصفح الكل"
         },
         {
           "id": "secondary_cta_url",
           "type": "string",
           "format": "text",
-          "label": {
-            "ar": "رابط الزر الثانوي",
-            "en": "Secondary CTA URL"
-          }
+          "label": "رابط الزر الثانوي"
         },
         {
           "id": "social_proof",
           "type": "string",
           "format": "text",
-          "label": {
-            "ar": "نص التقييم والثقة",
-            "en": "Social Proof Text"
-          }
+          "label": "نص التقييم والثقة"
         },
         {
           "id": "preview_image",
           "type": "string",
           "format": "image",
-          "label": {
-            "ar": "صورة بطاقة المعاينة",
-            "en": "Preview Card Image"
-          }
+          "label": "صورة بطاقة المعاينة"
         },
         {
           "id": "preview_title",
           "type": "string",
           "format": "text",
-          "label": {
-            "ar": "عنوان بطاقة المعاينة",
-            "en": "Preview Card Title"
-          }
+          "label": "عنوان بطاقة المعاينة"
         },
         {
           "id": "preview_price",
           "type": "string",
           "format": "text",
-          "label": {
-            "ar": "سعر بطاقة المعاينة",
-            "en": "Preview Card Price"
-          }
+          "label": "سعر بطاقة المعاينة"
         },
         {
           "id": "preview_product_id",
           "type": "string",
           "format": "text",
-          "label": {
-            "ar": "معرف المنتج للإضافة السريعة",
-            "en": "Preview Product ID"
-          }
+          "label": "معرف المنتج للإضافة السريعة"
         },
         {
           "id": "custom_class",
           "type": "string",
           "format": "text",
-          "label": {
-            "ar": "كلاس CSS مخصص",
-            "en": "Custom CSS Class"
-          },
+          "label": "كلاس CSS مخصص (للمطورين)",
           "value": ""
         }
       ]
     },
     {
       "key": "nora-products-slider",
-      "title": {
-        "ar": "سلايدر منتجات نُـورَا مع التبويبات",
-        "en": "NORA Products Slider with Filter Tabs"
-      },
+      "title": "سلايدر منتجات نُـورَا مع التبويبات",
       "path": "home.nora-products-slider",
       "icon": "sicon-shopping-bag",
       "fields": [
@@ -770,121 +576,151 @@
           "id": "eyebrow",
           "type": "string",
           "format": "text",
-          "label": {
-            "ar": "العنوان المصغر",
-            "en": "Eyebrow"
-          },
+          "label": "العنوان المصغر",
           "value": "الأكثر طلباً اليوم"
         },
         {
           "id": "title",
           "type": "string",
           "format": "text",
-          "label": {
-            "ar": "عنوان القسم",
-            "en": "Section Title"
-          },
+          "label": "عنوان القسم",
           "value": "عروض اليوم"
         },
         {
-          "id": "show_filter_tabs",
-          "type": "boolean",
-          "format": "switch",
-          "label": {
-            "ar": "إظهار تبويبات التصنيفات",
-            "en": "Show Category Filter Tabs"
-          },
-          "value": true
+          "id": "source",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "مصدر المنتجات",
+          "source": "Manual",
+          "value": "latest",
+          "selected": [
+            {
+              "label": "الأحدث",
+              "value": "latest",
+              "key": "source-latest"
+            }
+          ],
+          "options": [
+            {
+              "label": "الأحدث",
+              "value": "latest",
+              "key": "source-latest"
+            },
+            {
+              "label": "الأقدم",
+              "value": "oldest",
+              "key": "source-oldest"
+            },
+            {
+              "label": "الأكثر مبيعاً",
+              "value": "sales",
+              "key": "source-sales"
+            },
+            {
+              "label": "الأعلى تقييماً",
+              "value": "most_rated",
+              "key": "source-most-rated"
+            },
+            {
+              "label": "من تصنيف محدد",
+              "value": "category",
+              "key": "source-category"
+            },
+            {
+              "label": "منتجات مختارة يدوياً",
+              "value": "selected",
+              "key": "source-selected"
+            }
+          ]
+        },
+        {
+          "id": "category",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "التصنيف (عند اختيار من تصنيف محدد)",
+          "source": "categories",
+          "required": false
         },
         {
           "id": "products",
           "type": "items",
           "format": "dropdown-list",
-          "label": {
-            "ar": "مصدر المنتجات",
-            "en": "Products Source"
-          },
+          "label": "المنتجات المختارة (عند اختيار منتجات مختارة يدوياً)",
           "source": "products",
-          "multiple": true
+          "multichoice": true,
+          "required": false
+        },
+        {
+          "id": "limit",
+          "type": "number",
+          "format": "number",
+          "label": "عدد المنتجات",
+          "value": 8,
+          "min": 4,
+          "max": 16
+        },
+        {
+          "id": "show_tabs",
+          "type": "boolean",
+          "format": "switch",
+          "label": "عرض تبويبات التصفية السريعة",
+          "value": true,
+          "selected": true
         },
         {
           "id": "custom_class",
           "type": "string",
           "format": "text",
-          "label": {
-            "ar": "كلاس CSS مخصص",
-            "en": "Custom CSS Class"
-          },
+          "label": "كلاس CSS مخصص (للمطورين)",
           "value": ""
         }
       ]
     },
     {
       "key": "nora-trust-strip",
-      "title": {
-        "ar": "شريط الثقة والضمانات (5 أعمدة)",
-        "en": "NORA Trust & Guarantees Strip"
-      },
+      "title": "شريط الثقة والضمانات",
       "path": "home.nora-trust-strip",
       "icon": "sicon-shield-check",
       "fields": [
         {
           "id": "items",
           "type": "collection",
-          "label": {
-            "ar": "عناصر الثقة",
-            "en": "Trust Items"
-          },
+          "label": "عناصر الثقة",
+          "minLength": 1,
+          "maxLength": 5,
           "fields": [
             {
               "id": "icon",
               "type": "string",
               "format": "text",
-              "label": {
-                "ar": "الأيقونة (truck, headset, card, shield, check)",
-                "en": "Icon Key"
-              }
+              "label": "رمز الأيقونة (truck, headset, card, shield, check)"
             },
             {
               "id": "title",
               "type": "string",
               "format": "text",
-              "label": {
-                "ar": "العنوان",
-                "en": "Title"
-              }
+              "label": "العنوان"
             },
             {
               "id": "subtitle",
               "type": "string",
               "format": "text",
-              "label": {
-                "ar": "الوصف",
-                "en": "Subtitle"
-              }
+              "label": "الوصف المختصر"
             }
-          ],
-          "minLength": 1,
-          "maxLength": 10
+          ]
         },
         {
           "id": "custom_class",
           "type": "string",
           "format": "text",
-          "label": {
-            "ar": "كلاس CSS مخصص",
-            "en": "Custom CSS Class"
-          },
+          "label": "كلاس CSS مخصص (للمطورين)",
           "value": ""
         }
       ]
     },
     {
       "key": "nora-faq",
-      "title": {
-        "ar": "الأسئلة الشائعة (NORA FAQ)",
-        "en": "NORA FAQ Accordion"
-      },
+      "title": "الأسئلة الشائعة (NORA FAQ)",
       "path": "home.nora-faq",
       "icon": "sicon-help-circle",
       "fields": [
@@ -892,60 +728,42 @@
           "id": "eyebrow",
           "type": "string",
           "format": "text",
-          "label": {
-            "ar": "العنوان المصغر",
-            "en": "Eyebrow"
-          },
+          "label": "العنوان المصغر",
           "value": "إجابات سريعة"
         },
         {
           "id": "title",
           "type": "string",
           "format": "text",
-          "label": {
-            "ar": "العنوان الرئيسي",
-            "en": "Section Title"
-          },
+          "label": "عنوان القسم",
           "value": "الأسئلة الشائعة"
         },
         {
           "id": "items",
           "type": "collection",
-          "label": {
-            "ar": "الأسئلة والأجوبة",
-            "en": "FAQ Items"
-          },
+          "label": "الأسئلة والأجوبة",
+          "minLength": 1,
+          "maxLength": 12,
           "fields": [
             {
               "id": "question",
               "type": "string",
               "format": "text",
-              "label": {
-                "ar": "السؤال",
-                "en": "Question"
-              }
+              "label": "السؤال"
             },
             {
               "id": "answer",
               "type": "string",
               "format": "text",
-              "label": {
-                "ar": "الإجابة",
-                "en": "Answer"
-              }
+              "label": "الإجابة"
             }
-          ],
-          "minLength": 1,
-          "maxLength": 10
+          ]
         },
         {
           "id": "custom_class",
           "type": "string",
           "format": "text",
-          "label": {
-            "ar": "كلاس CSS مخصص",
-            "en": "Custom CSS Class"
-          },
+          "label": "كلاس CSS مخصص (للمطورين)",
           "value": ""
         }
       ]

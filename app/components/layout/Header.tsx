@@ -1,4 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { menu } from '@salla.sa/twilight-theme-engine/api/menu';
 import { useStore } from '@salla.sa/twilight-theme-engine/hooks/useStore';
 import { useTheme } from '@salla.sa/twilight-theme-engine/hooks/useTheme';
 import { sanitizeCustomClass } from '../../lib/salla-cart';
@@ -12,6 +14,8 @@ export function Header({ cartCount, onOpenCart }: HeaderProps) {
   const store = useStore();
   const { settings } = useTheme();
   const isSticky = settings?.header_is_sticky !== false;
+
+  const { data: headerMenu } = useQuery(menu.queries.header());
 
   const [scrolled, setScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -35,17 +39,18 @@ export function Header({ cartCount, onOpenCart }: HeaderProps) {
     window.location.assign(`/search?q=${encodeURIComponent(q)}`);
   };
 
-  const rawNav = (
-    store as unknown as { navigation?: Array<{ id?: string | number; title: string; url: string }> }
-  )?.navigation;
-
-  const navItems: Array<{ id?: string | number; title: string; url: string }> = rawNav?.length
-    ? rawNav
-    : [
-        { title: 'الرئيسية', url: '/' },
-        { title: 'المنتجات', url: '/products' },
-        { title: 'العروض', url: '/offers' },
-      ];
+  const navItems: Array<{ id?: string | number; title: string; url: string }> =
+    headerMenu && headerMenu.length > 0
+      ? headerMenu.map((item) => ({
+          id: item.id,
+          title: item.title,
+          url: item.url || '/',
+        }))
+      : [
+          { title: 'الرئيسية', url: '/' },
+          { title: 'المنتجات', url: '/products' },
+          { title: 'العروض', url: '/offers' },
+        ];
 
   return (
     <header
@@ -90,15 +95,15 @@ export function Header({ cartCount, onOpenCart }: HeaderProps) {
         <div className="th-header__tools">
           <button
             type="button"
-            className="th-icon-btn"
+            className="th-search-trigger"
             onClick={() => setSearchOpen((prev) => !prev)}
             aria-label="البحث في المتجر"
             aria-expanded={searchOpen}
             aria-controls="th-header-search"
           >
             <svg
-              width="18"
-              height="18"
+              width="16"
+              height="16"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -108,11 +113,12 @@ export function Header({ cartCount, onOpenCart }: HeaderProps) {
               <circle cx="11" cy="11" r="7" />
               <path d="m20 20-3.5-3.5" />
             </svg>
+            <span className="th-search-trigger__label">بحث...</span>
           </button>
 
           <button
             type="button"
-            className="th-icon-btn"
+            className="th-icon-btn th-cart-trigger"
             onClick={onOpenCart}
             aria-label={`فتح سلة التسوق (${cartCount})`}
           >
@@ -122,7 +128,7 @@ export function Header({ cartCount, onOpenCart }: HeaderProps) {
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              strokeWidth="2"
+              strokeWidth="1.9"
               aria-hidden="true"
             >
               <path d="M6 7h12l-1 13H7L6 7z" />

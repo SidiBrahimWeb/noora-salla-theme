@@ -13,21 +13,27 @@ export interface CinematicSlide {
   secondary_cta_url?: string;
 }
 
-export interface HeroCinematicProps extends CustomClassProps {
+export interface HeroCinematicData extends CustomClassProps {
   slides?: CinematicSlide[];
 }
 
-export function HeroCinematic({ slides = [], custom_class, className }: HeroCinematicProps) {
+export interface HeroCinematicProps extends HeroCinematicData {
+  data?: HeroCinematicData;
+}
+
+export function HeroCinematic(props: HeroCinematicProps) {
+  const config: HeroCinematicData = props.data ?? props;
+  const { slides = [], custom_class, className } = config;
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const list =
+  const list: CinematicSlide[] =
     slides.length > 0
       ? slides
       : [
           {
-            pill: '✦ إصدار حصري',
+            pill: 'إصدار حصري',
             title: 'أداء فائق بتصميم لا يعرف التنازل',
-            description: 'اكتشف التشكيلة الجديدة بأسعار تنافسية وتقسيط ميسّر.',
+            description: 'اكتشف التشكيلة الجديدة بأسعار تنافسية وتقسيط ميسّر بدون فوائد.',
             primary_cta_text: 'استكشف العروض',
             primary_cta_url: '/products',
           },
@@ -40,7 +46,12 @@ export function HeroCinematic({ slides = [], custom_class, className }: HeroCine
       className={sanitizeCustomClass('th-hero-stage', 'th-hero-cinematic', custom_class, className)}
     >
       <div className="th-container">
-        <div className="th-hero-cinematic__wrap" role="region" aria-roledescription="carousel" aria-label="البانر السينمائي">
+        <div
+          className="th-hero-cinematic__wrap"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="البانر السينمائي"
+        >
           {current.image && (
             <img
               src={current.image}
@@ -55,12 +66,14 @@ export function HeroCinematic({ slides = [], custom_class, className }: HeroCine
           <div className="th-hero-cinematic__body">
             {current.pill && <span className="th-hero-cinematic__pill">{current.pill}</span>}
             <h1 className="th-hero-cinematic__title">{current.title}</h1>
-            {current.description && <p className="th-hero-cinematic__desc">{current.description}</p>}
+            {current.description && (
+              <p className="th-hero-cinematic__desc">{current.description}</p>
+            )}
 
             <div className="th-hero-cinematic__actions">
               <a
                 href={current.primary_cta_url || '/products'}
-                className="th-btn th-btn--accent th-btn--pill"
+                className="th-btn th-btn--light th-btn--pill"
               >
                 {current.primary_cta_text || 'استكشف العروض'}
               </a>
