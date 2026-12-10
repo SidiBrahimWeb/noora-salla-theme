@@ -1,0 +1,301 @@
+@use '../02-tools/mixins' as *;
+
+.th-pdp {
+  padding-block: 28px 72px;
+}
+
+.th-pdp__top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.th-breadcrumbs {
+  font-size: 0.82rem;
+  color: var(--th-muted);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.th-breadcrumbs__current {
+  color: var(--th-text);
+  font-weight: 700;
+}
+
+.th-pdp__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  background-color: var(--th-surface);
+  border: 1px solid var(--th-border);
+  border-radius: var(--th-radius-card);
+  padding: 22px;
+  box-shadow: var(--th-shadow-sm);
+  align-items: start;
+
+  @include th-md {
+    grid-template-columns: 1fr 1.1fr;
+    padding: 32px;
+  }
+}
+
+.th-pdp__main-img {
+  width: 100%;
+  aspect-ratio: 4 / 3.6;
+  object-fit: cover;
+  border-radius: var(--th-radius-card);
+  background-color: var(--th-surface-alt);
+  margin-bottom: 12px;
+}
+
+.th-pdp__thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.th-pdp__thumb-btn {
+  padding: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  opacity: 0.72;
+  transition:
+    opacity 160ms ease,
+    border-color 160ms ease;
+
+  @include th-focus-ring;
+}
+
+.th-pdp__thumb-btn--active {
+  border-color: var(--th-accent);
+  opacity: 1;
+}
+
+.th-pdp__thumb {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+}
+
+.th-pdp__buy-box {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  @include th-lg {
+    position: sticky;
+    top: calc(var(--th-header-h) + 20px);
+  }
+}
+
+.th-pdp__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--th-muted);
+}
+
+.th-pdp__title {
+  font-family: var(--th-font-heading);
+  font-size: clamp(1.4rem, 2.5vw, 1.95rem);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.th-pdp__price {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--th-accent);
+}
+
+.th-pdp__old-price {
+  font-size: 0.95rem;
+  color: var(--th-muted);
+  text-decoration: line-through;
+}
+
+/* Dedicated Product Features with Checkmark Icons */
+.th-pdp-features {
+  background-color: var(--th-bg);
+  border: 1px solid var(--th-feature-border);
+  border-radius: var(--th-radius-card);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.th-pdp-features__title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--th-text);
+  margin-bottom: 2px;
+}
+
+.th-pdp-features__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.th-pdp-feature-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.86rem;
+  color: var(--th-text);
+}
+
+.th-pdp-feature-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--th-check-bg);
+  color: var(--th-check-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.th-pdp__label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--th-text);
+}
+
+.th-pdp-bundles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.th-bundle-card {
+  padding: 10px 8px;
+  border-radius: 10px;
+  border: 1px solid var(--th-border);
+  background-color: var(--th-bg);
+  text-align: center;
+  font-size: 0.78rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: all 160ms ease;
+
+  @include th-focus-ring;
+}
+
+.th-bundle-card--active {
+  border-color: var(--th-accent);
+  background-color: var(--th-accent-soft);
+  font-weight: 700;
+}
+
+.th-bundle-card__sub {
+  color: var(--th-muted);
+}
+
+.th-bundle-card__save {
+  color: var(--th-success);
+  font-weight: 700;
+}
+
+.th-installment-box {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--th-border);
+  background-color: var(--th-surface-alt);
+  font-size: 0.82rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.th-installment-box__brand {
+  font-weight: 800;
+  color: var(--th-accent);
+}
+
+.th-pdp__actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.th-pdp__cta-main {
+  flex: 1;
+}
+
+.th-pdp-tabs {
+  margin-top: 28px;
+  background-color: var(--th-surface);
+  border: 1px solid var(--th-border);
+  border-radius: var(--th-radius-card);
+  overflow: hidden;
+}
+
+.th-pdp-tabs__head {
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--th-border);
+  background-color: var(--th-bg);
+}
+
+.th-pdp-tab-btn {
+  padding: 13px 20px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--th-muted);
+  border-bottom: 2px solid transparent;
+
+  @include th-focus-ring;
+}
+
+.th-pdp-tab-btn--active {
+  color: var(--th-text);
+  border-bottom-color: var(--th-accent);
+  background-color: var(--th-surface);
+}
+
+.th-pdp-tabs__body {
+  padding: 20px;
+  font-size: 0.9rem;
+  color: var(--th-muted);
+  line-height: 1.75;
+}
+
+.th-pdp-sticky-mobile {
+  position: fixed;
+  bottom: 0;
+  inset-inline: 0;
+  z-index: 65;
+  background-color: var(--th-surface);
+  border-top: 1px solid var(--th-border);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.08);
+
+  @include th-md {
+    display: none;
+  }
+}
+
+.th-pdp-sticky-mobile__label {
+  font-size: 0.74rem;
+  color: var(--th-muted);
+}

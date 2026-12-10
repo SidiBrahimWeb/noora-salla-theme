@@ -1,0 +1,22 @@
+/* ==========================================================================
+   02-TOOLS: MIXINS & RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+@mixin th-md {
+  @media (min-width: 768px) {
+    @content;
+  }
+}
+
+@mixin th-lg {
+  @media (min-width: 1024px) {
+    @content;
+  }
+}
+
+@mixin th-focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--th-accent);
+    outline-offset: 2px;
+  }
+}

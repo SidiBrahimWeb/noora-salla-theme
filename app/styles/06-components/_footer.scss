@@ -1,0 +1,81 @@
+@use '../02-tools/mixins' as *;
+
+.th-footer {
+  background-color: var(--th-surface);
+  border-top: 1px solid var(--th-border);
+  padding-top: 48px;
+  padding-bottom: 26px;
+  margin-top: 24px;
+}
+
+.th-footer__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  margin-bottom: 32px;
+
+  @include th-md {
+    grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  }
+}
+
+.th-footer__heading {
+  font-size: 0.92rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--th-text);
+}
+
+.th-footer__desc {
+  font-size: 0.86rem;
+  color: var(--th-muted);
+  max-width: 290px;
+  margin-top: 10px;
+}
+
+.th-footer__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--th-muted);
+}
+
+.th-footer__link {
+  transition: color 160ms ease;
+
+  &:hover {
+    color: var(--th-text);
+  }
+}
+
+.th-footer__bottom {
+  padding-top: 20px;
+  border-top: 1px solid var(--th-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 0.82rem;
+  color: var(--th-muted);
+}
+
+.th-payment-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.th-payment-badge {
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--th-border);
+  background-color: var(--th-bg);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--th-text);
+}

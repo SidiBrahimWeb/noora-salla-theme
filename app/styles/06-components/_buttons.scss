@@ -1,0 +1,95 @@
+@use '../02-tools/mixins' as *;
+
+.th-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: var(--th-radius-btn);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.1;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  transition: all 180ms var(--th-ease);
+
+  @include th-focus-ring;
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+.th-btn--primary {
+  background-color: var(--th-primary);
+  color: var(--th-primary-contrast);
+  border-color: var(--th-primary);
+
+  &:hover:not(:disabled) {
+    background-color: var(--th-accent);
+    border-color: var(--th-accent);
+    box-shadow: var(--th-shadow-sm);
+  }
+}
+
+.th-btn--accent {
+  background-color: var(--th-accent);
+  color: #ffffff;
+  border-color: var(--th-accent);
+
+  &:hover:not(:disabled) {
+    filter: brightness(1.08);
+    box-shadow: var(--th-shadow-sm);
+  }
+}
+
+.th-btn--outline {
+  background-color: transparent;
+  color: var(--th-text);
+  border-color: var(--th-border);
+
+  &:hover:not(:disabled) {
+    border-color: var(--th-text);
+    background-color: var(--th-surface);
+  }
+}
+
+.th-btn--outline-light {
+  background-color: transparent;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.45);
+
+  &:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.14);
+    border-color: #ffffff;
+  }
+}
+
+.th-btn--soft {
+  background-color: var(--th-surface-alt);
+  color: var(--th-text);
+
+  &:hover:not(:disabled) {
+    background-color: var(--th-primary);
+    color: var(--th-primary-contrast);
+  }
+}
+
+.th-btn--sm {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+}
+
+.th-btn--pill {
+  border-radius: var(--th-radius-pill);
+}
+
+.th-btn--full {
+  width: 100%;
+}

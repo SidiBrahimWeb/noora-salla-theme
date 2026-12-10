@@ -1,0 +1,62 @@
+/* ==========================================================================
+   05-OBJECTS: LAYOUT PRIMITIVES
+   ========================================================================== */
+
+.th-container {
+  width: 100%;
+  max-width: var(--th-container);
+  margin-inline: auto;
+  padding-inline: 18px;
+}
+
+.th-section {
+  padding-block: 52px;
+}
+
+.th-section--compact {
+  padding-block: 24px;
+}
+
+.th-section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.th-section__head--centered {
+  justify-content: center;
+  text-align: center;
+}
+
+.th-section__eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--th-accent);
+  margin-bottom: 4px;
+}
+
+.th-section__title {
+  font-family: var(--th-font-heading);
+  font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--th-text);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.th-section__subtitle {
+  font-size: 0.9rem;
+  color: var(--th-muted);
+  margin-top: 4px;
+}
+
+.th-hero-stage {
+  padding-top: 20px;
+  padding-bottom: 12px;
+}

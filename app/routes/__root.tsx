@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, type CSSProperties } from 'react';
 import { Scripts, Outlet } from '@tanstack/react-router';
 import { TwilightProvider } from '@salla.sa/twilight-theme-engine';
 import {
@@ -11,37 +11,21 @@ import { TanStackRouterDevtools } from '@tanstack/react-router-devtools';
 import themeTranslations from 'virtual:twilight/theme-translations';
 import devSchema from 'virtual:twilight/schema';
 import { ThemeLayout } from '../components/layout/ThemeLayout';
-import {
-  colorSchemeMeta,
-  settingsColorScheme,
-  shopperSchemeScript,
-  shopperToggleEnabled,
-} from '../lib/colorScheme';
-import { HOME_ROUTE_ID, PRODUCT_ROUTE_ID } from '../lib/routeIds';
 import { withStoreOrganizationName, type AdaptedHeadResult } from '../lib/seoHead';
 import appCssUrl from '../styles/app.css?url';
-import homeCriticalCss from '../styles/critical.scss?inline';
-import productCriticalCss from '../styles/critical-product.scss?inline';
 
-// Dev-only: reads the theme's local twilight.json (settings + components),
-// fills defaults, and lets you edit them live. Imported from the engine's `/dev`
-// subpath under an import.meta.env.DEV gate so it is tree-shaken from prod builds.
 const DevSettingsWidget = import.meta.env.DEV
   ? lazy(() =>
-      import('@salla.sa/twilight-theme-engine/dev').then((m) => ({ default: m.DevSettingsWidget }))
+      import('@salla.sa/twilight-theme-engine/dev').then((m) => ({
+        default: m.DevSettingsWidget,
+      })),
     )
   : null;
 
 type RootHeadFn = (ctx: never) => AdaptedHeadResult;
 
-/**
- * Engine `rootHead` is not a public export; capture it from a throwaway root
- * (`createTwilightRootRoute` injects `head: rootHead` on `options.head`) and
- * wrap it so Organization JSON-LD uses `store.name`, not `store.meta.title`.
- */
 const createRoot = createTwilightRootRoute();
-const engineHead = (createRoot({}) as unknown as { options: { head?: RootHeadFn } }).options
-  .head;
+const engineHead = (createRoot({}) as unknown as { options: { head?: RootHeadFn } }).options.head;
 
 function storeNameForOrganization(): string | undefined {
   try {
@@ -62,20 +46,6 @@ export const Route = createRoot({
     : {}),
 });
 
-// Server-only strings: the client bundle skips them; hydration adopts the inlined <style> by its href.
-const CRITICAL_CSS = {
-  [HOME_ROUTE_ID]: import.meta.env.SSR ? homeCriticalCss : '',
-  [PRODUCT_ROUTE_ID]: import.meta.env.SSR ? productCriticalCss : '',
-};
-
-/**
- * Dev only: a value set in the dev settings widget. The engine merges those into
- * the theme settings inside its provider, below this route, so `ctx.settings`
- * lacks them and the server would paint the store's value, then the client the
- * widget's. They sit on the global `virtual:twilight/schema` (imported above)
- * fills on both sides. Not a public engine API: if it moves, dev falls back to the
- * store's value (one flash), and production never reads it.
- */
 function devSettingOverrides(): Record<string, unknown> | undefined {
   if (!import.meta.env.DEV) return undefined;
   const state = (
@@ -86,16 +56,12 @@ function devSettingOverrides(): Record<string, unknown> | undefined {
   return state?.enabled ? state.settings : undefined;
 }
 
-/**
- * The theme settings this route reads (`dark_mode`, `dark_mode_toggle`), here so
- * the server renders them on <html> and the first paint is already in the right
- * colours. `settings` throws while the store context is empty; that page renders
- * light, as before.
- */
-function readThemeSettings(ctx: ReturnType<typeof getTwilightContext>): object | undefined {
-  let settings: object | undefined;
+function readThemeSettings(
+  ctx: ReturnType<typeof getTwilightContext>,
+): Record<string, unknown> | undefined {
+  let settings: Record<string, unknown> | undefined;
   try {
-    settings = ctx.settings.theme?.settings;
+    settings = ctx.settings.theme?.settings as Record<string, unknown> | undefined;
   } catch {
     settings = undefined;
   }
@@ -103,36 +69,51 @@ function readThemeSettings(ctx: ReturnType<typeof getTwilightContext>): object |
   return dev ? { ...settings, ...dev } : settings;
 }
 
+function resolvePreset(raw: unknown): 'modern' | 'luxury' | 'dark' {
+  const first = Array.isArray(raw) ? raw[0] : raw;
+  const val = typeof first === 'string' ? first : (first as { value?: string } | undefined)?.value;
+  if (val === 'luxury' || val === 'dark') return val;
+  return 'modern';
+}
+
 function RootComponent() {
   const ctx = getTwilightContext();
   const settings = readThemeSettings(ctx);
-  const scheme = settingsColorScheme(settings);
+  const preset = resolvePreset(settings?.theme_preset);
+
+  const cardRadiusRaw = Number(settings?.card_radius ?? 14);
+  const buttonRadiusRaw = Number(settings?.button_radius ?? 10);
+  const cardRadius = Number.isFinite(cardRadiusRaw)
+    ? Math.max(0, Math.min(28, cardRadiusRaw))
+    : 14;
+  const buttonRadius = Number.isFinite(buttonRadiusRaw)
+    ? Math.max(0, Math.min(30, buttonRadiusRaw))
+    : 10;
+
+  const rootStyle = {
+    '--th-radius-card': `${cardRadius}px`,
+    '--th-radius-btn': `${buttonRadius}px`,
+  } as CSSProperties;
+
   return (
-    <html lang={ctx.locale} dir={ctx.dir} data-color-scheme={scheme} suppressHydrationWarning>
+    <html
+      lang={ctx.locale}
+      dir={ctx.dir}
+      data-th-preset={preset}
+      data-color-scheme={preset === 'dark' ? 'dark' : 'light'}
+      style={rootStyle}
+      suppressHydrationWarning
+    >
       <head>
         <meta charSet="UTF-8" />
-        <meta name="color-scheme" content={colorSchemeMeta(scheme)} />
-        {/* The shopper's own choice from the header toggle, before the first paint. */}
-        {shopperToggleEnabled(settings) && (
-          <script
-            suppressHydrationWarning
-            dangerouslySetInnerHTML={{ __html: shopperSchemeScript() }}
-          />
-        )}
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        {/* Home and product paint from inline critical CSS; `bootClient` adds the full sheet once
-            their first screen has painted. Other routes: the full sheet blocks, as before. */}
-        <ThemeStylesheet href={appCssUrl} critical={CRITICAL_CSS} />
+        <ThemeStylesheet href={appCssUrl} />
         <ThemeHeadContent />
       </head>
       <body suppressHydrationWarning>
         <noscript>
           To get full functionality of this site you need to enable JavaScript.
-          <a href="https://www.enable-javascript.com/" rel="noreferrer" target="_blank">
-            To enable JavaScript on webpage
-          </a>
-          .
         </noscript>
         <TwilightProvider
           translations={themeTranslations}

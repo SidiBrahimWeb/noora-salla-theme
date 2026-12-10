@@ -1,0 +1,82 @@
+@use '../02-tools/mixins' as *;
+
+.th-slider-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.th-slider-arrow {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--th-border);
+  background-color: var(--th-surface);
+  color: var(--th-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 160ms ease;
+
+  @include th-focus-ring;
+
+  &:hover {
+    background-color: var(--th-primary);
+    color: var(--th-primary-contrast);
+    border-color: var(--th-primary);
+  }
+}
+
+.th-filter-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-bottom: 20px;
+  padding-bottom: 4px;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.th-filter-tab {
+  padding: 8px 16px;
+  border-radius: var(--th-radius-pill);
+  border: 1px solid var(--th-border);
+  background-color: var(--th-surface);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--th-muted);
+  white-space: nowrap;
+  transition: all 160ms ease;
+
+  @include th-focus-ring;
+}
+
+.th-filter-tab--active {
+  background-color: var(--th-primary);
+  color: var(--th-primary-contrast);
+  border-color: var(--th-primary);
+}
+
+.th-product-slider__track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-bottom: 10px;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.th-product-slider__empty {
+  padding: 36px;
+  color: var(--th-muted);
+  font-size: 0.9rem;
+}

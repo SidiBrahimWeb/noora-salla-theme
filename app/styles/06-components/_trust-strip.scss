@@ -1,0 +1,47 @@
+@use '../02-tools/mixins' as *;
+
+.th-hero-trust-strip {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+
+  @include th-md {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+.th-hero-trust-card {
+  background-color: var(--th-surface);
+  border: 1px solid var(--th-border);
+  border-radius: calc(var(--th-radius-card) - 4px);
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: var(--th-shadow-sm);
+}
+
+.th-hero-trust-card__icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background-color: var(--th-surface-alt);
+  color: var(--th-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.th-hero-trust-card__title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--th-text);
+  line-height: 1.25;
+}
+
+.th-hero-trust-card__sub {
+  font-size: 0.7rem;
+  color: var(--th-muted);
+  line-height: 1.3;
+}

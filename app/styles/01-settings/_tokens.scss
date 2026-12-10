@@ -1,0 +1,92 @@
+/* ==========================================================================
+   01-SETTINGS: NORA DESIGN TOKENS & SALLA CSS VARIABLE MAPPING
+   - Zero !important
+   - Maps --th-* tokens to Salla's --color-primary & --font-main
+   - Merchant-customizable via Salla Custom CSS Editor
+   ========================================================================== */
+
+:root {
+  /* Core Theme Palette mapped to Salla globals */
+  --th-primary: var(--color-primary, #111827);
+  --th-primary-contrast: var(--color-primary-reverse, #ffffff);
+  --th-accent: #2563eb;
+  --th-accent-soft: rgba(37, 99, 235, 0.1);
+  --th-bg: #f8f9fb;
+  --th-surface: #ffffff;
+  --th-surface-alt: #f1f3f7;
+  --th-text: #111827;
+  --th-muted: #6b7280;
+  --th-border: #e5e7eb;
+  --th-danger: #ff3b30;
+  --th-success: #10b981;
+
+  /* Mega Hero Departments Accent */
+  --th-hero-dept-bg: #ff3b30;
+  --th-hero-dept-text: #ffffff;
+
+  /* Product Detail Features Checkmark Tokens */
+  --th-check-bg: rgba(16, 185, 129, 0.14);
+  --th-check-color: #10b981;
+  --th-feature-border: #e5e7eb;
+
+  /* Typography mapped to Salla --font-main */
+  --th-font-body: var(--font-main, 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif);
+  --th-font-heading: var(--font-main, 'Cairo', 'IBM Plex Sans Arabic', system-ui, sans-serif);
+
+  /* Radii & Layout */
+  --th-radius-card: 14px;
+  --th-radius-btn: 10px;
+  --th-radius-pill: 999px;
+  --th-container: 1320px;
+  --th-header-h: 72px;
+
+  /* Elevation & Motion */
+  --th-shadow-sm: 0 2px 10px rgba(17, 24, 39, 0.04);
+  --th-shadow-md: 0 12px 30px rgba(17, 24, 39, 0.08);
+  --th-shadow-lg: 0 24px 56px rgba(17, 24, 39, 0.16);
+  --th-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Preset: Modern (Default) */
+[data-th-preset='modern'] {
+  --th-bg: #f8f9fb;
+  --th-surface: #ffffff;
+  --th-surface-alt: #f1f3f7;
+  --th-text: #111827;
+  --th-muted: #6b7280;
+  --th-border: #e5e7eb;
+  --th-primary: var(--color-primary, #111827);
+  --th-primary-contrast: #ffffff;
+  --th-accent: #2563eb;
+  --th-accent-soft: rgba(37, 99, 235, 0.1);
+}
+
+/* Preset: Quiet Luxury */
+[data-th-preset='luxury'] {
+  --th-bg: #faf9f6;
+  --th-surface: #ffffff;
+  --th-surface-alt: #f3f0ea;
+  --th-text: #141414;
+  --th-muted: #6b665e;
+  --th-border: #e8e4dc;
+  --th-primary: var(--color-primary, #141414);
+  --th-primary-contrast: #ffffff;
+  --th-accent: #9a7b56;
+  --th-accent-soft: rgba(154, 123, 86, 0.12);
+  --th-feature-border: #e8e4dc;
+}
+
+/* Preset: Dark Noir */
+[data-th-preset='dark'] {
+  --th-bg: #0d0e12;
+  --th-surface: #161820;
+  --th-surface-alt: #1f222d;
+  --th-text: #f3f4f6;
+  --th-muted: #9ca3af;
+  --th-border: #2a2e3b;
+  --th-primary: var(--color-primary, #c9a96e);
+  --th-primary-contrast: #0d0e12;
+  --th-accent: #c9a96e;
+  --th-accent-soft: rgba(201, 169, 110, 0.16);
+  --th-feature-border: #2a2e3b;
+}

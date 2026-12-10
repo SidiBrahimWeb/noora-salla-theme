@@ -1,0 +1,343 @@
+@use '../02-tools/mixins' as *;
+
+.th-hero-mega__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  align-items: stretch;
+
+  @include th-lg {
+    grid-template-columns: 245px 1fr;
+  }
+}
+
+/* All Departments Sidebar */
+.th-dept-menu {
+  background-color: var(--th-surface);
+  border: 1px solid var(--th-border);
+  border-radius: var(--th-radius-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--th-shadow-sm);
+}
+
+.th-dept-menu__header {
+  background-color: var(--th-hero-dept-bg);
+  color: var(--th-hero-dept-text);
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--th-font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.th-dept-menu__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.th-dept-menu__item {
+  border-bottom: 1px solid var(--th-border);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.th-dept-menu__link {
+  width: 100%;
+  padding: 9.5px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: var(--th-text);
+  text-align: start;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    padding-inline-start 150ms ease;
+
+  @include th-focus-ring;
+
+  &:hover {
+    background-color: var(--th-surface-alt);
+    color: var(--th-hero-dept-bg);
+    padding-inline-start: 20px;
+  }
+}
+
+.th-dept-menu__chevron {
+  color: var(--th-muted);
+  font-size: 0.85rem;
+}
+
+/* Content Stack */
+.th-hero-mega__content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.th-hero-mega__top {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  flex: 1;
+
+  @include th-lg {
+    grid-template-columns: 1.85fr 1fr;
+  }
+}
+
+/* Main Slider */
+.th-hero-mega__main {
+  position: relative;
+  border-radius: var(--th-radius-card);
+  overflow: hidden;
+  background: linear-gradient(135deg, #e0f2fe 0%, #c7e6ff 45%, #ddeafe 100%);
+  min-height: 360px;
+  display: flex;
+  align-items: center;
+  box-shadow: var(--th-shadow-sm);
+}
+
+.th-hero-mega__slide {
+  width: 100%;
+  height: 100%;
+  padding: 28px 28px 44px;
+  display: none;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 20px;
+
+  @include th-md {
+    grid-template-columns: 1.05fr 0.95fr;
+    padding: 32px 36px 46px;
+  }
+}
+
+.th-hero-mega__slide--active {
+  display: grid;
+  animation: thFadeIn 320ms var(--th-ease);
+}
+
+@keyframes thFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.th-hero-mega__tagline {
+  font-size: 0.92rem;
+  color: #334155;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.th-hero-mega__title {
+  font-family: var(--th-font-heading);
+  font-size: clamp(1.55rem, 2.8vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #0f172a;
+  margin-bottom: 14px;
+}
+
+.th-hero-mega__price-label {
+  font-size: 0.85rem;
+  color: #475569;
+}
+
+.th-hero-mega__price {
+  font-family: var(--th-font-heading);
+  font-size: clamp(1.9rem, 3.2vw, 2.65rem);
+  font-weight: 800;
+  color: #1d4ed8;
+  line-height: 1.1;
+  margin-bottom: 18px;
+}
+
+.th-hero-mega__img-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.th-hero-mega__img {
+  max-height: 270px;
+  width: auto;
+  object-fit: contain;
+  border-radius: 16px;
+  filter: drop-shadow(0 18px 26px rgba(15, 23, 42, 0.18));
+  transition: transform 400ms var(--th-ease);
+}
+
+.th-hero-mega__main:hover .th-hero-mega__img {
+  transform: scale(1.03);
+}
+
+.th-hero-mega__dots {
+  position: absolute;
+  bottom: 14px;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 7px;
+  z-index: 4;
+}
+
+[dir='rtl'] .th-hero-mega__dots {
+  transform: translateX(50%);
+}
+
+.th-hero-mega__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background-color: rgba(15, 23, 42, 0.25);
+  transition: all 200ms ease;
+
+  @include th-focus-ring;
+}
+
+.th-hero-mega__dot--active {
+  width: 24px;
+  background-color: #1d4ed8;
+}
+
+.th-hero-mega__nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.86);
+  color: #0f172a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--th-shadow-sm);
+
+  @include th-focus-ring;
+
+  &:hover {
+    background-color: #ffffff;
+  }
+}
+
+.th-hero-mega__nav-btn--prev {
+  inset-inline-start: 12px;
+}
+
+.th-hero-mega__nav-btn--next {
+  inset-inline-end: 12px;
+}
+
+/* Stacked Promo Cards */
+.th-hero-mega__promos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+
+  @include th-md {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @include th-lg {
+    grid-template-columns: 1fr;
+  }
+}
+
+.th-mega-promo {
+  position: relative;
+  border-radius: var(--th-radius-card);
+  overflow: hidden;
+  padding: 18px;
+  min-height: 174px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 55%, #5b21b6 100%);
+  box-shadow: var(--th-shadow-sm);
+}
+
+.th-mega-promo--alt {
+  background: linear-gradient(135deg, #2e1065 0%, #4c1d95 55%, #1d4ed8 100%);
+}
+
+.th-mega-promo__info {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  max-width: 58%;
+}
+
+.th-mega-promo__badge {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background-color: var(--th-hero-dept-bg);
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1.15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin-bottom: 4px;
+  box-shadow: 0 6px 14px rgba(255, 59, 48, 0.35);
+}
+
+.th-mega-promo__title {
+  font-family: var(--th-font-heading);
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #ffffff;
+}
+
+.th-mega-promo__cta {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #e0e7ff;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.th-mega-promo__img {
+  width: 108px;
+  height: 108px;
+  object-fit: cover;
+  border-radius: 12px;
+  flex-shrink: 0;
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  transition: transform 300ms var(--th-ease);
+}
+
+.th-mega-promo:hover .th-mega-promo__img {
+  transform: scale(1.06) rotate(-2deg);
+}

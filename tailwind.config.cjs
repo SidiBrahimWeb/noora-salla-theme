@@ -73,6 +73,15 @@ module.exports = {
         main: token('theme-main'),
         muted: token('theme-muted'),
         line: token('theme-line'),
+        'th-primary': 'var(--th-primary)',
+        'th-primary-contrast': 'var(--th-primary-contrast)',
+        'th-accent': 'var(--th-accent)',
+        'th-bg': 'var(--th-bg)',
+        'th-surface': 'var(--th-surface)',
+        'th-surface-alt': 'var(--th-surface-alt)',
+        'th-text': 'var(--th-text)',
+        'th-muted': 'var(--th-muted)',
+        'th-border': 'var(--th-border)',
       },
       // `bg-white` is the surface colour: white in light mode, dark in dark mode. It
       // covers the engine's markup too (about 130 `bg-white`s this config compiles).
