@@ -1,12 +1,19 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { HookSlot } from '@salla.sa/twilight-theme-engine/hooks';
+import { Link } from '@salla.sa/twilight-theme-engine/common';
+import { useStore } from '@salla.sa/twilight-theme-engine/hooks/useStore';
+import { product as productApi } from '@salla.sa/twilight-theme-engine/api/product';
+import { SallaComments } from '@salla.sa/twilight-components-react/comments';
 import {
   addItemToSallaCart,
   extractMoneyAmount,
   formatPrice,
   sanitizeCustomClass,
 } from '../../lib/salla-cart';
-import type { SallaProduct } from '../../lib/types';
+import { toInternalStorePath } from '../../lib/salla-url';
+import type { SallaProduct, SallaProductOption, SallaProductOptionValue } from '../../lib/types';
+import { NoraProductCard } from './NoraProductCard';
 import { ProductFeatures } from './ProductFeatures';
 
 export interface ProductPageViewProps {
@@ -14,62 +21,125 @@ export interface ProductPageViewProps {
   breadcrumbs?: Array<{ title: string; url?: string }>;
 }
 
-const BUNDLE_TIERS = [
-  { qty: 1, discount: 1, label: 'اشترِ 1', sub: 'السعر العادي', isSave: false },
-  { qty: 2, discount: 0.85, label: 'اشترِ 2', sub: 'وفر 15%', isSave: true },
-  { qty: 3, discount: 0.75, label: 'اشترِ 3', sub: 'وفر 25%', isSave: true },
-] as const;
-
 type PdpTab = 'desc' | 'specs' | 'reviews';
 
+function getSafeOptionValues(opt: SallaProductOption): SallaProductOptionValue[] {
+  return Array.isArray(opt.values) ? opt.values : [];
+}
+
+function getRatingInfo(rating: SallaProduct['rating']): { stars: number; count: number } | null {
+  if (!rating) return null;
+  const stars = Number(rating.stars);
+  const count = Number(rating.count ?? 0);
+  if (!Number.isFinite(stars) || stars <= 0) return null;
+  return { stars, count: Number.isFinite(count) ? count : 0 };
+}
+
 export function ProductPageView({ product, breadcrumbs }: ProductPageViewProps) {
+  const store = useStore();
+  const storeUrl = store?.url;
+  const storeUsername = store?.username;
+
   const gallery = useMemo(() => {
-    if (product.images && product.images.length > 0) {
-      return product.images.map((img) => ({ url: img.url, alt: img.alt || product.name }));
+    if (Array.isArray(product.images) && product.images.length > 0) {
+      return product.images
+        .filter((img) => Boolean(img?.url))
+        .map((img) => ({ url: img.url, alt: img.alt || product.name }));
     }
-    const single = typeof product.image === 'string' ? product.image : product.image?.url;
+    const single =
+      typeof product.image === 'string'
+        ? product.image
+        : product.image && typeof product.image === 'object'
+          ? product.image.url
+          : '';
     return single ? [{ url: single, alt: product.name }] : [];
   }, [product]);
 
+  const selectableOptions = useMemo(
+    () => (Array.isArray(product.options) ? product.options.filter((o) => getSafeOptionValues(o).length > 0) : []),
+    [product.options],
+  );
+
   const [activeImageIdx, setActiveImageIdx] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
   const [selectedOptions, setSelectedOptions] = useState<Record<string | number, string | number>>(
     () => {
       const initial: Record<string | number, string | number> = {};
-      for (const opt of product.options ?? []) {
-        const def = opt.values.find((v) => v.is_default) ?? opt.values[0];
+      for (const opt of selectableOptions) {
+        const vals = getSafeOptionValues(opt);
+        const def = vals.find((v) => v.is_default) ?? vals[0];
         if (def) initial[opt.id] = def.id;
       }
       return initial;
     },
   );
-  const [bundleQty, setBundleQty] = useState<1 | 2 | 3>(1);
+  const [quantity, setQuantity] = useState(1);
   const [activeTab, setActiveTab] = useState<PdpTab>('desc');
   const [adding, setAdding] = useState(false);
   const [added, setAdded] = useState(false);
 
+  // Close lightbox on Escape & navigate with arrow keys
+  useEffect(() => {
+    if (!lightboxOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setLightboxOpen(false);
+      } else if (e.key === 'ArrowRight' && gallery.length > 1) {
+        setActiveImageIdx((prev) => (prev + 1) % gallery.length);
+      } else if (e.key === 'ArrowLeft' && gallery.length > 1) {
+        setActiveImageIdx((prev) => (prev - 1 + gallery.length) % gallery.length);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightboxOpen, gallery.length]);
+
   const unitPrice = useMemo(() => {
     let base = extractMoneyAmount(product.sale_price ?? product.price);
-    for (const opt of product.options ?? []) {
+    for (const opt of selectableOptions) {
       const chosenId = selectedOptions[opt.id];
-      const chosen = opt.values.find((v) => v.id === chosenId);
+      const chosen = getSafeOptionValues(opt).find((v) => v.id === chosenId);
       if (chosen?.price) {
         base = extractMoneyAmount(chosen.price);
       } else if (chosen?.additional_price) {
-        base += chosen.additional_price;
+        base += Number(chosen.additional_price) || 0;
       }
     }
     return base;
-  }, [product, selectedOptions]);
+  }, [product.sale_price, product.price, selectableOptions, selectedOptions]);
 
   const regularUnitPrice = extractMoneyAmount(product.regular_price ?? product.price);
-  const activeTier = BUNDLE_TIERS.find((t) => t.qty === bundleQty) ?? BUNDLE_TIERS[0];
-  const totalPrice = Math.round(unitPrice * bundleQty * activeTier.discount);
-  const regularTotal = Math.round(regularUnitPrice * bundleQty);
-  const hasDiscount = regularTotal > totalPrice && totalPrice > 0;
+  const totalPrice = unitPrice * quantity;
+  const regularTotal = regularUnitPrice * quantity;
+  const hasDiscount = regularUnitPrice > unitPrice && unitPrice > 0;
+  const discountPct = hasDiscount
+    ? Math.round(((regularUnitPrice - unitPrice) / regularUnitPrice) * 100)
+    : 0;
   const installmentAmount = (totalPrice / 4).toFixed(2);
 
+  const isOutOfStock =
+    product.is_available === false ||
+    product.is_out_of_stock === true ||
+    product.status === 'out';
+
+  const ratingInfo = getRatingInfo(product.rating);
+
+  const brandName =
+    typeof product.brand === 'string'
+      ? product.brand
+      : product.brand && typeof product.brand === 'object'
+        ? product.brand.name
+        : undefined;
+
+  const categoryName =
+    typeof product.category === 'string'
+      ? product.category
+      : product.category && typeof product.category === 'object'
+        ? product.category.name
+        : undefined;
+
   const featuresList = useMemo(() => {
-    if (product.features && product.features.length > 0) return product.features;
+    if (Array.isArray(product.features) && product.features.length > 0) return product.features;
     return [
       'منتج أصلي 100% ومضمون الجودة',
       'شحن سريع وتغليف آمن لجميع المناطق',
@@ -78,20 +148,49 @@ export function ProductPageView({ product, breadcrumbs }: ProductPageViewProps) 
     ];
   }, [product.features]);
 
-  const categoryName =
-    typeof product.category === 'string' ? product.category : product.category?.name;
+  // Related products with automatic fallback to latest store products
+  const numericProductId = Number(product.id);
+  const { data: relatedRes, isPending: relatedPending } = useQuery({
+    ...productApi.queries.list({
+      source: 'related',
+      sourceValue: Number.isFinite(numericProductId) && numericProductId > 0 ? [numericProductId] : undefined,
+      perPage: 8,
+    }),
+    enabled: Number.isFinite(numericProductId) && numericProductId > 0,
+    staleTime: 60_000,
+    retry: 1,
+  });
 
-  const handleAddToCart = async (redirectCheckout = false) => {
+  const relatedRaw = (relatedRes?.items ?? []) as unknown as SallaProduct[];
+  const needLatestFallback = !relatedPending && relatedRaw.length === 0;
+
+  const { data: latestFallbackRes } = useQuery({
+    ...productApi.queries.list({ source: 'latest', perPage: 8 }),
+    enabled: needLatestFallback,
+    staleTime: 60_000,
+    retry: 1,
+  });
+
+  const relatedProducts = useMemo<SallaProduct[]>(() => {
+    const pool =
+      relatedRaw.length > 0
+        ? relatedRaw
+        : ((latestFallbackRes?.items ?? []) as unknown as SallaProduct[]);
+    return pool.filter((p) => String(p.id) !== String(product.id)).slice(0, 8);
+  }, [relatedRaw, latestFallbackRes?.items, product.id]);
+
+  const handleAddToCart = async (redirectCart = false) => {
+    if (isOutOfStock) return;
     setAdding(true);
     try {
       await addItemToSallaCart({
         id: product.id,
-        quantity: bundleQty,
+        quantity,
         options: Object.keys(selectedOptions).length > 0 ? selectedOptions : undefined,
       });
       setAdded(true);
-      if (redirectCheckout && typeof window !== 'undefined') {
-        window.location.assign('/cart');
+      if (redirectCart && typeof window !== 'undefined') {
+        window.location.assign(toInternalStorePath('/cart', storeUrl, storeUsername));
       } else if (typeof window !== 'undefined') {
         window.setTimeout(() => setAdded(false), 1800);
       }
@@ -101,6 +200,8 @@ export function ProductPageView({ product, breadcrumbs }: ProductPageViewProps) 
   };
 
   const mainImage = gallery[activeImageIdx] ?? gallery[0];
+  const hasHtmlDescription =
+    typeof product.description === 'string' && /<[a-z][\s\S]*>/i.test(product.description);
 
   return (
     <section className="th-pdp">
@@ -110,42 +211,79 @@ export function ProductPageView({ product, breadcrumbs }: ProductPageViewProps) 
         {/* Top Bar & Breadcrumbs */}
         <div className="th-pdp__top-bar">
           <nav className="th-breadcrumbs" aria-label="مسار التنقل">
-            <a href="/">الرئيسية</a>
+            <Link to="/">الرئيسية</Link>
             {breadcrumbs && breadcrumbs.length > 0 ? (
-              breadcrumbs.map((crumb, idx) => (
-                <span key={`${crumb.title}-${idx}`}>
-                  {' / '}
-                  {crumb.url ? <a href={crumb.url}>{crumb.title}</a> : <span>{crumb.title}</span>}
-                </span>
-              ))
+              breadcrumbs
+                .filter((b) => Boolean(b.title))
+                .map((crumb, idx) => (
+                  <span key={`${crumb.title}-${idx}`} className="th-breadcrumbs__item">
+                    <span aria-hidden="true">/</span>
+                    {crumb.url ? (
+                      <Link to={toInternalStorePath(crumb.url, storeUrl, storeUsername)}>
+                        {crumb.title}
+                      </Link>
+                    ) : (
+                      <span>{crumb.title}</span>
+                    )}
+                  </span>
+                ))
             ) : categoryName ? (
-              <>
+              <span className="th-breadcrumbs__item">
                 <span aria-hidden="true">/</span>
                 <span>{categoryName}</span>
-              </>
+              </span>
             ) : null}
             <span aria-hidden="true">/</span>
             <span className="th-breadcrumbs__current">{product.name}</span>
           </nav>
 
-          <a href="/" className="th-btn th-btn--outline th-btn--sm">
+          <Link to="/" className="th-btn th-btn--outline th-btn--sm">
             العودة للرئيسية
-          </a>
+          </Link>
         </div>
 
         {/* Main Product Grid */}
         <div className="th-pdp__grid">
           {/* Gallery */}
           <div className="th-pdp__gallery">
-            {mainImage && (
-              <img
-                src={mainImage.url}
-                alt={mainImage.alt}
-                className="th-pdp__main-img"
-                loading="eager"
-                fetchPriority="high"
-              />
-            )}
+            <div className="th-pdp__stage">
+              {mainImage ? (
+                <button
+                  type="button"
+                  className="th-pdp__zoom-trigger"
+                  onClick={() => setLightboxOpen(true)}
+                  aria-label="تكبير صورة المنتج"
+                >
+                  <img
+                    src={mainImage.url}
+                    alt={mainImage.alt}
+                    className="th-pdp__main-img"
+                    loading="eager"
+                    fetchPriority="high"
+                  />
+                  <span className="th-pdp__zoom-hint" aria-hidden="true">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                    >
+                      <circle cx="11" cy="11" r="7" />
+                      <path d="m21 21-4.35-4.35" />
+                      <path d="M11 8v6M8 11h6" />
+                    </svg>
+                  </span>
+                </button>
+              ) : (
+                <div className="th-pdp__placeholder" aria-hidden="true" />
+              )}
+
+              {hasDiscount && discountPct > 0 && (
+                <span className="th-pdp__discount-badge">خصم {discountPct}%</span>
+              )}
+            </div>
 
             {gallery.length > 1 && (
               <div className="th-pdp__thumbs" role="list" aria-label="صور المنتج">
@@ -178,103 +316,138 @@ export function ProductPageView({ product, breadcrumbs }: ProductPageViewProps) 
           {/* Sticky Buy Box */}
           <div className="th-pdp__buy-box">
             <div className="th-pdp__meta">
-              {product.rating?.stars ? (
-                <span>
-                  ★ {product.rating.stars.toFixed(1)} ({product.rating.count ?? 0} تقييم)
+              <div className="th-pdp__meta-badges">
+                <span
+                  className={sanitizeCustomClass(
+                    'th-pdp__stock-badge',
+                    isOutOfStock ? 'th-pdp__stock-badge--out' : 'th-pdp__stock-badge--in',
+                  )}
+                >
+                  {isOutOfStock ? 'نفدت الكمية' : 'متوفر للشحن الفوري'}
                 </span>
-              ) : (
-                <span />
-              )}
-              {product.sku && <span>SKU: {product.sku}</span>}
+                {brandName && <span className="th-pdp__brand-badge">{brandName}</span>}
+              </div>
+
+              <div className="th-pdp__meta-right">
+                {ratingInfo && (
+                  <span className="th-pdp__rating">
+                    ★ {ratingInfo.stars.toFixed(1)} ({ratingInfo.count} تقييم)
+                  </span>
+                )}
+                {product.sku && <span className="th-pdp__sku">SKU: {product.sku}</span>}
+              </div>
             </div>
 
             <h1 className="th-pdp__title">{product.name}</h1>
+
+            {product.subtitle && <p className="th-pdp__subtitle">{product.subtitle}</p>}
 
             <HookSlot name="product:single.price.before" context={{ product }} />
 
             <div className="th-price-row">
               <span className="th-pdp__price">{formatPrice(totalPrice)}</span>
               {hasDiscount && (
-                <span className="th-pdp__old-price">{formatPrice(regularTotal)}</span>
+                <>
+                  <span className="th-pdp__old-price">{formatPrice(regularTotal)}</span>
+                  {discountPct > 0 && (
+                    <span className="th-pdp__save-pill">وفر {discountPct}%</span>
+                  )}
+                </>
               )}
             </div>
 
             <HookSlot name="product:single.price.after" context={{ product }} />
 
-            {/* Dedicated Product Features Card with Checkmark Icon Badges */}
+            {/* Dedicated Product Features Card */}
             <ProductFeatures features={featuresList} />
 
             <HookSlot name="product:single.form.start" context={{ product }} />
 
-            {/* Product Options */}
-            {(product.options ?? []).map((opt) => (
-              <div key={opt.id}>
-                <div className="th-pdp__label">{opt.name}:</div>
-                <div className="th-swatches" role="group" aria-label={opt.name}>
-                  {opt.values.map((val) => {
-                    const isSelected = selectedOptions[opt.id] === val.id;
-                    return (
-                      <button
-                        key={val.id}
-                        type="button"
-                        className={sanitizeCustomClass(
-                          'th-swatch',
-                          isSelected && 'th-swatch--active',
-                        )}
-                        aria-pressed={isSelected}
-                        onClick={() =>
-                          setSelectedOptions((prev) => ({ ...prev, [opt.id]: val.id }))
-                        }
-                      >
-                        {val.name}
-                      </button>
-                    );
-                  })}
+            {/* Product Options / Variants */}
+            {selectableOptions.map((opt) => {
+              const vals = getSafeOptionValues(opt);
+              return (
+                <div key={String(opt.id)} className="th-pdp__option-group">
+                  <div className="th-pdp__label">{opt.name}:</div>
+                  <div className="th-swatches" role="group" aria-label={opt.name}>
+                    {vals.map((val) => {
+                      const isSelected = selectedOptions[opt.id] === val.id;
+                      return (
+                        <button
+                          key={String(val.id)}
+                          type="button"
+                          className={sanitizeCustomClass(
+                            'th-swatch',
+                            isSelected && 'th-swatch--active',
+                          )}
+                          aria-pressed={isSelected}
+                          onClick={() =>
+                            setSelectedOptions((prev) => ({ ...prev, [opt.id]: val.id }))
+                          }
+                        >
+                          {val.color && (
+                            <span
+                              className="th-swatch__dot"
+                              style={{ backgroundColor: val.color }}
+                              aria-hidden="true"
+                            />
+                          )}
+                          <span>{val.name}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
 
-            {/* Bundle Tiers */}
-            <div>
-              <div className="th-pdp__label">باقات التوفير:</div>
-              <div className="th-pdp-bundles" role="group" aria-label="باقات التوفير">
-                {BUNDLE_TIERS.map((tier) => (
-                  <button
-                    key={tier.qty}
-                    type="button"
-                    className={sanitizeCustomClass(
-                      'th-bundle-card',
-                      bundleQty === tier.qty && 'th-bundle-card--active',
-                    )}
-                    aria-pressed={bundleQty === tier.qty}
-                    onClick={() => setBundleQty(tier.qty)}
-                  >
-                    <span>{tier.label}</span>
-                    <span className={tier.isSave ? 'th-bundle-card__save' : 'th-bundle-card__sub'}>
-                      {tier.sub}
-                    </span>
-                  </button>
-                ))}
+            {/* Quantity Stepper */}
+            <div className="th-pdp__qty-row">
+              <span className="th-pdp__label">الكمية:</span>
+              <div className="th-qty-stepper" role="group" aria-label="اختيار الكمية">
+                <button
+                  type="button"
+                  className="th-qty-stepper__btn"
+                  onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                  disabled={quantity <= 1 || isOutOfStock}
+                  aria-label="تقليل الكمية"
+                >
+                  −
+                </button>
+                <span className="th-qty-stepper__val" aria-live="polite">
+                  {quantity}
+                </span>
+                <button
+                  type="button"
+                  className="th-qty-stepper__btn"
+                  onClick={() => setQuantity((q) => Math.min(99, q + 1))}
+                  disabled={isOutOfStock}
+                  aria-label="زيادة الكمية"
+                >
+                  +
+                </button>
               </div>
             </div>
 
             {/* Installment Container */}
-            <div className="th-installment-box">
-              <span>
-                قسّمها على 4 دفعات بدون فوائد بقيمة <strong>{installmentAmount} ر.س</strong>
-              </span>
-              <span className="th-installment-box__brand">تابي / تمارا</span>
-            </div>
+            {totalPrice > 0 && (
+              <div className="th-installment-box">
+                <span>
+                  قسّمها على 4 دفعات بدون فوائد بقيمة <strong>{installmentAmount} ر.س</strong>
+                </span>
+                <span className="th-installment-box__brand">تابي / تمارا</span>
+              </div>
+            )}
 
             {/* Actions */}
             <div className="th-pdp__actions">
               <button
                 type="button"
-                disabled={adding || product.is_available === false}
+                disabled={adding || isOutOfStock}
                 onClick={() => handleAddToCart(false)}
                 className="th-btn th-btn--primary th-pdp__cta-main"
               >
-                {product.is_available === false
+                {isOutOfStock
                   ? 'نفدت الكمية'
                   : adding
                     ? 'جاري الإضافة...'
@@ -284,9 +457,9 @@ export function ProductPageView({ product, breadcrumbs }: ProductPageViewProps) 
               </button>
               <button
                 type="button"
-                disabled={adding || product.is_available === false}
+                disabled={adding || isOutOfStock}
                 onClick={() => handleAddToCart(true)}
-                className="th-btn th-btn--accent"
+                className="th-btn th-btn--outline"
               >
                 اشترِ الآن
               </button>
@@ -323,7 +496,7 @@ export function ProductPageView({ product, breadcrumbs }: ProductPageViewProps) 
               )}
               onClick={() => setActiveTab('specs')}
             >
-              المواصفات التقنية
+              المواصفات
             </button>
             <button
               type="button"
@@ -335,19 +508,25 @@ export function ProductPageView({ product, breadcrumbs }: ProductPageViewProps) 
               )}
               onClick={() => setActiveTab('reviews')}
             >
-              التقييمات ({product.rating?.count ?? 0})
+              التقييمات ({ratingInfo?.count ?? 0})
             </button>
           </div>
 
           <div className="th-pdp-tabs__body" role="tabpanel">
-            {activeTab === 'desc' && (
-              <p>{product.description || product.subtitle || 'لا يوجد وصف إضافي لهذا المنتج.'}</p>
-            )}
+            {activeTab === 'desc' &&
+              (hasHtmlDescription && product.description ? (
+                <div
+                  className="th-pdp-desc-html"
+                  dangerouslySetInnerHTML={{ __html: product.description }}
+                />
+              ) : (
+                <p>{product.description || product.subtitle || 'لا يوجد وصف إضافي لهذا المنتج.'}</p>
+              ))}
 
             {activeTab === 'specs' && (
               <div>
-                {product.specifications && product.specifications.length > 0 ? (
-                  <ul>
+                {Array.isArray(product.specifications) && product.specifications.length > 0 ? (
+                  <ul className="th-pdp-specs-list">
                     {product.specifications.map((spec, idx) => (
                       <li key={`${spec.label}-${idx}`}>
                         <strong>{spec.label}:</strong> {spec.value}
@@ -355,28 +534,114 @@ export function ProductPageView({ product, breadcrumbs }: ProductPageViewProps) 
                     ))}
                   </ul>
                 ) : (
-                  <p>
-                    {product.sku ? `رمز المنتج: ${product.sku} • ` : ''}
-                    {categoryName ? `التصنيف: ${categoryName} • ` : ''}
-                    الضمان: شامل ومعتمد.
-                  </p>
+                  <ul className="th-pdp-specs-list">
+                    {product.sku && (
+                      <li>
+                        <strong>رمز المنتج (SKU):</strong> {product.sku}
+                      </li>
+                    )}
+                    {brandName && (
+                      <li>
+                        <strong>العلامة التجارية:</strong> {brandName}
+                      </li>
+                    )}
+                    {categoryName && (
+                      <li>
+                        <strong>التصنيف:</strong> {categoryName}
+                      </li>
+                    )}
+                    <li>
+                      <strong>الحالة:</strong> {isOutOfStock ? 'غير متوفر حالياً' : 'متوفر'}
+                    </li>
+                  </ul>
                 )}
               </div>
             )}
 
             {activeTab === 'reviews' && (
-              <p>
-                {product.rating?.stars
-                  ? `★★★★★ تقييم عام ${product.rating.stars.toFixed(1)} من 5 بناءً على ${product.rating.count ?? 0} تقييم موثّق.`
-                  : 'لا توجد تقييمات بعد لهذا المنتج.'}
-              </p>
+              <div className="th-pdp-reviews">
+                {ratingInfo && (
+                  <p className="th-pdp-reviews__summary">
+                    ★ تقييم عام <strong>{ratingInfo.stars.toFixed(1)}</strong> من 5 بناءً على{' '}
+                    {ratingInfo.count} تقييم.
+                  </p>
+                )}
+                {Number.isFinite(numericProductId) && numericProductId > 0 ? (
+                  <SallaComments itemId={numericProductId} type="product" />
+                ) : (
+                  <p>لا توجد تقييمات بعد لهذا المنتج.</p>
+                )}
+              </div>
             )}
           </div>
         </div>
 
         <HookSlot name="product:single.description.end" context={{ product }} />
+
+        {/* Related Products Section */}
+        {relatedProducts.length > 0 && (
+          <div className="th-pdp-related">
+            <div className="th-section__head">
+              <div className="th-section__head-group">
+                <span className="th-section__eyebrow">قد يعجبك أيضاً</span>
+                <h2 className="th-section__title">منتجات ذات صلة</h2>
+              </div>
+            </div>
+            <div className="th-product-slider__track">
+              {relatedProducts.map((item, idx) => (
+                <NoraProductCard key={String(item.id)} product={item} index={idx} />
+              ))}
+            </div>
+          </div>
+        )}
+
         <HookSlot name="product:single.end" context={{ product }} />
       </div>
+
+      {/* Lightbox Modal */}
+      {lightboxOpen && mainImage && (
+        <div
+          className="th-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label="معاينة صورة المنتج"
+          onClick={() => setLightboxOpen(false)}
+        >
+          <div className="th-lightbox__inner" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className="th-lightbox__close"
+              onClick={() => setLightboxOpen(false)}
+              aria-label="إغلاق المعاينة"
+            >
+              ✕
+            </button>
+            {gallery.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  className="th-lightbox__nav th-lightbox__nav--prev"
+                  onClick={() =>
+                    setActiveImageIdx((prev) => (prev - 1 + gallery.length) % gallery.length)
+                  }
+                  aria-label="الصورة السابقة"
+                >
+                  ‹
+                </button>
+                <button
+                  type="button"
+                  className="th-lightbox__nav th-lightbox__nav--next"
+                  onClick={() => setActiveImageIdx((prev) => (prev + 1) % gallery.length)}
+                  aria-label="الصورة التالية"
+                >
+                  ›
+                </button>
+              </>
+            )}
+            <img src={mainImage.url} alt={mainImage.alt} className="th-lightbox__img" />
+          </div>
+        </div>
+      )}
 
       {/* Sticky Mobile Add-to-Cart Bar */}
       <div className="th-pdp-sticky-mobile">
@@ -386,11 +651,11 @@ export function ProductPageView({ product, breadcrumbs }: ProductPageViewProps) 
         </div>
         <button
           type="button"
-          disabled={adding || product.is_available === false}
+          disabled={adding || isOutOfStock}
           onClick={() => handleAddToCart(false)}
           className="th-btn th-btn--primary th-btn--sm"
         >
-          {adding ? 'جاري الإضافة...' : 'أضف للسلة'}
+          {isOutOfStock ? 'نفدت الكمية' : adding ? 'جاري الإضافة...' : 'أضف للسلة'}
         </button>
       </div>
     </section>

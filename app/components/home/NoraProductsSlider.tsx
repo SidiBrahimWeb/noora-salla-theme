@@ -28,7 +28,7 @@ export interface NoraProductsSliderData extends CustomClassProps {
   title?: string;
   source?: PickerValue | PickerValue[];
   category?: PickerValue | PickerValue[];
-  products?: PickerValue | PickerValue[] | { source_value?: PickerValue[] } | SallaProduct[];
+  products?: PickerValue | PickerValue[] | { source?: string; source_value?: PickerValue[] } | SallaProduct[];
   limit?: number | string;
   show_tabs?: boolean;
   show_filter_tabs?: boolean;
@@ -72,7 +72,10 @@ function extractNumericIds(
   const ids: number[] = [];
   for (const item of list) {
     if (item == null) continue;
-    const obj = typeof item === 'object' ? (item as { id?: unknown; value?: unknown; key?: unknown }) : null;
+    const obj =
+      typeof item === 'object'
+        ? (item as { id?: unknown; value?: unknown; key?: unknown })
+        : null;
     const rawVal = obj ? (obj.id ?? obj.value ?? obj.key) : item;
     const num = Number(rawVal);
     if (Number.isFinite(num) && num > 0) {
@@ -83,17 +86,51 @@ function extractNumericIds(
 }
 
 function normalizeSourceKey(raw: PickerValue | PickerValue[]): NoraProductSourceKey {
-  const val = extractSingleValue(raw);
+  const val = extractSingleValue(raw)?.toLowerCase();
   switch (val) {
     case 'oldest':
+      return 'oldest';
     case 'sales':
+    case 'best_selling':
+    case 'most_sales':
+      return 'sales';
     case 'most_rated':
+    case 'top-rated':
+    case 'top_rated':
+      return 'most_rated';
     case 'category':
+    case 'categories':
+      return 'category';
     case 'selected':
-      return val;
+    case 'chosen_products':
+      return 'selected';
+    case 'latest':
+    case 'all':
     default:
       return 'latest';
   }
+}
+
+function isPrehydratedProductList(raw: unknown): raw is SallaProduct[] {
+  return (
+    Array.isArray(raw) &&
+    raw.length > 0 &&
+    typeof raw[0] === 'object' &&
+    raw[0] !== null &&
+    'id' in raw[0] &&
+    'name' in raw[0]
+  );
+}
+
+function extractItems(raw: unknown): SallaProduct[] {
+  if (!raw) return [];
+  if (Array.isArray(raw)) return raw as SallaProduct[];
+  if (typeof raw === 'object') {
+    const record = raw as { items?: unknown; data?: unknown };
+    if (Array.isArray(record.items)) return record.items as SallaProduct[];
+    if (Array.isArray(record.data)) return record.data as SallaProduct[];
+  }
+  return [];
 }
 
 export function NoraProductsSlider(props: NoraProductsSliderProps) {
@@ -121,25 +158,36 @@ export function NoraProductsSlider(props: NoraProductsSliderProps) {
     ? Math.max(4, Math.min(16, Math.round(parsedLimit)))
     : 8;
 
-  const merchantSource = normalizeSourceKey(rawSource);
+  const prehydratedProducts = useMemo<SallaProduct[]>(
+    () => (isPrehydratedProductList(rawProducts) ? rawProducts : []),
+    [rawProducts],
+  );
+
+  // Support both flat `source` dropdown and Salla nested `products.source`
+  const merchantSource = useMemo<NoraProductSourceKey>(() => {
+    const explicit = extractSingleValue(rawSource);
+    if (explicit) return normalizeSourceKey(explicit);
+    if (
+      rawProducts &&
+      typeof rawProducts === 'object' &&
+      !Array.isArray(rawProducts) &&
+      'source' in rawProducts &&
+      rawProducts.source
+    ) {
+      return normalizeSourceKey(rawProducts.source);
+    }
+    return 'latest';
+  }, [rawSource, rawProducts]);
+
   const categoryIds = useMemo(() => extractNumericIds(rawCategory), [rawCategory]);
   const selectedIds = useMemo(() => {
-    if (
-      Array.isArray(rawProducts) &&
-      rawProducts.length > 0 &&
-      typeof rawProducts[0] === 'object' &&
-      rawProducts[0] !== null &&
-      'name' in rawProducts[0] &&
-      'price' in rawProducts[0]
-    ) {
-      return [];
-    }
+    if (prehydratedProducts.length > 0) return [];
     return extractNumericIds(
       rawProducts as PickerValue | PickerValue[] | { source_value?: PickerValue[] },
     );
-  }, [rawProducts]);
+  }, [rawProducts, prehydratedProducts.length]);
 
-  // Determine effective query parameters based on quick-filter tab or merchant config
+  // 'all' uses the merchant's configured source (defaulting cleanly to 'latest')
   const effectiveMode: NoraProductSourceKey =
     activeTab === 'all' ? merchantSource : activeTab;
 
@@ -182,37 +230,71 @@ export function NoraProductsSlider(props: NoraProductsSliderProps) {
     }
   }, [effectiveMode, categoryIds, selectedIds, limit]);
 
-  const { data: result, isLoading, isFetching } = useQuery(
-    product.queries.list({
+  // Build clean list params without passing `sourceValue: undefined`
+  const listParams = useMemo(() => {
+    if (queryParams.sourceValue && queryParams.sourceValue.length > 0) {
+      return {
+        source: queryParams.source,
+        sourceValue: queryParams.sourceValue,
+        perPage: queryParams.perPage,
+      };
+    }
+    return {
       source: queryParams.source,
-      sourceValue: queryParams.sourceValue,
       perPage: queryParams.perPage,
-    }),
-  );
+    };
+  }, [queryParams.source, queryParams.sourceValue, queryParams.perPage]);
 
-  // Fallback to latest products if a specific tab/source returned empty
+  const {
+    data: result,
+    isPending: isPrimaryPending,
+    isFetching: isPrimaryFetching,
+    isError: isPrimaryError,
+  } = useQuery({
+    ...product.queries.list(listParams),
+    staleTime: 60_000,
+    retry: 1,
+  });
+
+  const primaryItems = useMemo(() => extractItems(result), [result]);
+
+  // Fallback to `latest` whenever a non-latest tab/source errors or returns 0 items
   const shouldFallbackLatest =
-    !isLoading &&
     queryParams.source !== 'latest' &&
-    (!result?.items || result.items.length === 0);
+    ((!isPrimaryPending && primaryItems.length === 0) || isPrimaryError);
 
-  const { data: fallbackResult } = useQuery({
+  const {
+    data: fallbackResult,
+    isPending: isFallbackPending,
+    isFetching: isFallbackFetching,
+  } = useQuery({
     ...product.queries.list({ source: 'latest', perPage: limit }),
     enabled: shouldFallbackLatest,
+    staleTime: 60_000,
+    retry: 1,
   });
+
+  const fallbackItems = useMemo(() => extractItems(fallbackResult), [fallbackResult]);
 
   const displayProducts = useMemo<SallaProduct[]>(() => {
     const rawItems =
-      result?.items && result.items.length > 0
-        ? result.items
-        : fallbackResult?.items ?? [];
+      primaryItems.length > 0
+        ? primaryItems
+        : fallbackItems.length > 0
+          ? fallbackItems
+          : prehydratedProducts;
 
-    const mapped = rawItems as unknown as SallaProduct[];
     if (queryParams.reverseOrder) {
-      return [...mapped].reverse().slice(0, limit);
+      return [...rawItems].reverse().slice(0, limit);
     }
-    return mapped.slice(0, limit);
-  }, [result?.items, fallbackResult?.items, queryParams.reverseOrder, limit]);
+    return rawItems.slice(0, limit);
+  }, [primaryItems, fallbackItems, prehydratedProducts, queryParams.reverseOrder, limit]);
+
+  const showSkeleton =
+    displayProducts.length === 0 &&
+    (isPrimaryPending || (shouldFallbackLatest && isFallbackPending));
+  const isRefreshing =
+    displayProducts.length > 0 && (isPrimaryFetching || isFallbackFetching);
 
   const scrollTrack = (direction: 'prev' | 'next') => {
     const el = trackRef.current;
@@ -240,7 +322,15 @@ export function NoraProductsSlider(props: NoraProductsSliderProps) {
               onClick={() => scrollTrack('prev')}
               aria-label="السابق"
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                aria-hidden="true"
+              >
                 <path d="m9 18 6-6-6-6" />
               </svg>
             </button>
@@ -250,7 +340,15 @@ export function NoraProductsSlider(props: NoraProductsSliderProps) {
               onClick={() => scrollTrack('next')}
               aria-label="التالي"
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                aria-hidden="true"
+              >
                 <path d="m15 18-6-6 6-6" />
               </svg>
             </button>
@@ -281,10 +379,10 @@ export function NoraProductsSlider(props: NoraProductsSliderProps) {
           ref={trackRef}
           className={sanitizeCustomClass(
             'th-product-slider__track',
-            isFetching && !isLoading && 'th-product-slider__track--refreshing',
+            isRefreshing && 'th-product-slider__track--refreshing',
           )}
         >
-          {isLoading ? (
+          {showSkeleton ? (
             Array.from({ length: 4 }).map((_, idx) => (
               <div key={`skeleton-${idx}`} className="th-product-skeleton" aria-hidden="true">
                 <div className="th-product-skeleton__media" />
@@ -298,7 +396,7 @@ export function NoraProductsSlider(props: NoraProductsSliderProps) {
             ))
           ) : displayProducts.length > 0 ? (
             displayProducts.map((item, index) => (
-              <NoraProductCard key={item.id} product={item} index={index} />
+              <NoraProductCard key={String(item.id)} product={item} index={index} />
             ))
           ) : (
             <div className="th-product-slider__empty">

@@ -1,9 +1,11 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { menu } from '@salla.sa/twilight-theme-engine/api/menu';
+import { Link } from '@salla.sa/twilight-theme-engine/common';
 import { useStore } from '@salla.sa/twilight-theme-engine/hooks/useStore';
 import { useTheme } from '@salla.sa/twilight-theme-engine/hooks/useTheme';
 import { sanitizeCustomClass } from '../../lib/salla-cart';
+import { toInternalStorePath } from '../../lib/salla-url';
 
 interface HeaderProps {
   cartCount: number;
@@ -44,7 +46,7 @@ export function Header({ cartCount, onOpenCart }: HeaderProps) {
       ? headerMenu.map((item) => ({
           id: item.id,
           title: item.title,
-          url: item.url || '/',
+          url: toInternalStorePath(item.url || '/', store?.url, store?.username),
         }))
       : [
           { title: 'الرئيسية', url: '/' },
@@ -62,14 +64,12 @@ export function Header({ cartCount, onOpenCart }: HeaderProps) {
     >
       <div className="th-container th-header__inner">
         <div className="th-header__brand">
-          <a href={store?.url || '/'} className="th-logo" aria-label={store?.name || 'الرئيسية'}>
+          <Link to="/" className="th-logo" aria-label={store?.name || 'الرئيسية'}>
             {store?.logo ? (
               <img
                 src={store.logo}
                 alt={store.name || 'شعار المتجر'}
-                className="th-logo__img"
-                width={120}
-                height={40}
+                className="th-logo__img th-header__logo-img"
               />
             ) : (
               <>
@@ -77,18 +77,18 @@ export function Header({ cartCount, onOpenCart }: HeaderProps) {
                 <span className="th-logo__dot" aria-hidden="true" />
               </>
             )}
-          </a>
+          </Link>
         </div>
 
         <nav className="th-nav" aria-label="التنقل الرئيسي">
           {navItems.slice(0, 6).map((item, idx) => (
-            <a
+            <Link
               key={item.id ?? `${item.url}-${idx}`}
-              href={item.url}
+              to={item.url}
               className="th-nav__link"
             >
               {item.title}
-            </a>
+            </Link>
           ))}
         </nav>
 

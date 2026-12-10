@@ -2,6 +2,7 @@
 
 .th-footer {
   background-color: var(--th-footer-bg);
+  color: var(--th-footer-text);
   border-top: 1px solid var(--th-border);
   padding-top: 56px;
   padding-bottom: 28px;
@@ -11,6 +12,10 @@
 .th-footer--sheet {
   margin-top: 0;
   padding-top: 24px;
+}
+
+.th-footer__logo {
+  color: var(--th-footer-text);
 }
 
 .th-footer__grid {
@@ -28,12 +33,12 @@
   font-size: 0.92rem;
   font-weight: 700;
   margin-bottom: 14px;
-  color: var(--th-text);
+  color: var(--th-footer-text);
 }
 
 .th-footer__desc {
   font-size: 0.87rem;
-  color: var(--th-muted);
+  color: color-mix(in srgb, var(--th-footer-text) 72%, transparent);
   max-width: 300px;
   margin-top: 12px;
   line-height: 1.7;
@@ -47,14 +52,14 @@
   flex-direction: column;
   gap: 10px;
   font-size: 0.86rem;
-  color: var(--th-muted);
+  color: color-mix(in srgb, var(--th-footer-text) 76%, transparent);
 }
 
 .th-footer__link {
   transition: color 160ms ease;
 
   &:hover {
-    color: var(--th-text);
+    color: var(--th-footer-text);
   }
 }
 
@@ -67,7 +72,7 @@
   justify-content: space-between;
   gap: 14px;
   font-size: 0.82rem;
-  color: var(--th-muted);
+  color: color-mix(in srgb, var(--th-footer-text) 72%, transparent);
 }
 
 .th-payment-badges {

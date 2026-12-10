@@ -146,6 +146,304 @@
       "placeholder": "2026-12-31T23:59:59Z",
       "value": "",
       "required": false
+    },
+    {
+      "id": "product_card_style",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-layout-grid-rearrange",
+      "label": "نمط بطاقة المنتج",
+      "description": "اختر تصميم بطاقات المنتجات المستخدمة في جميع أنحاء المتجر.",
+      "source": "Manual",
+      "required": false,
+      "value": "modern",
+      "selected": [
+        {
+          "label": "عصري متكامل (Modern)",
+          "value": "modern",
+          "key": "card-modern"
+        }
+      ],
+      "options": [
+        {
+          "label": "عصري متكامل (Modern)",
+          "value": "modern",
+          "key": "card-modern"
+        },
+        {
+          "label": "فخامة هادئة (Luxury Editorial)",
+          "value": "luxury",
+          "key": "card-luxury"
+        },
+        {
+          "label": "متجر شامل (Marketplace Compact)",
+          "value": "marketplace",
+          "key": "card-marketplace"
+        },
+        {
+          "label": "بطاقة عائمة (Soft Floating)",
+          "value": "floating",
+          "key": "card-floating"
+        }
+      ]
+    },
+    {
+      "id": "section_colors_title",
+      "type": "static",
+      "format": "title",
+      "label": "تخصيص الألوان (اختياري — يرث نمط المظهر عند تركه فارغاً)"
+    },
+    {
+      "id": "color_primary",
+      "type": "string",
+      "format": "color",
+      "icon": "sicon-palette",
+      "label": "اللون الأساسي للمتجر",
+      "description": "اتركه فارغاً لاستخدام لون المظهر الافتراضي.",
+      "value": "",
+      "required": false
+    },
+    {
+      "id": "color_accent",
+      "type": "string",
+      "format": "color",
+      "icon": "sicon-palette",
+      "label": "اللون الثانوي / لون التمييز",
+      "description": "يستخدم للروابط المميزة والعناصر الثانوية.",
+      "value": "",
+      "required": false
+    },
+    {
+      "id": "color_bg",
+      "type": "string",
+      "format": "color",
+      "icon": "sicon-palette",
+      "label": "لون خلفية الصفحات",
+      "value": "",
+      "required": false
+    },
+    {
+      "id": "color_surface",
+      "type": "string",
+      "format": "color",
+      "icon": "sicon-palette",
+      "label": "لون خلفية البطاقات والأقسام",
+      "value": "",
+      "required": false
+    },
+    {
+      "id": "color_text",
+      "type": "string",
+      "format": "color",
+      "icon": "sicon-palette",
+      "label": "لون النصوص الرئيسية والعناوين",
+      "value": "",
+      "required": false
+    },
+    {
+      "id": "color_text_muted",
+      "type": "string",
+      "format": "color",
+      "icon": "sicon-palette",
+      "label": "لون النصوص الفرعية",
+      "value": "",
+      "required": false
+    },
+    {
+      "id": "header_bg",
+      "type": "string",
+      "format": "color",
+      "icon": "sicon-palette",
+      "label": "لون خلفية الهيدر",
+      "value": "",
+      "required": false
+    },
+    {
+      "id": "header_text",
+      "type": "string",
+      "format": "color",
+      "icon": "sicon-palette",
+      "label": "لون نصوص وأيقونات الهيدر",
+      "value": "",
+      "required": false
+    },
+    {
+      "id": "footer_bg",
+      "type": "string",
+      "format": "color",
+      "icon": "sicon-palette",
+      "label": "لون خلفية الفوتر",
+      "value": "",
+      "required": false
+    },
+    {
+      "id": "footer_text",
+      "type": "string",
+      "format": "color",
+      "icon": "sicon-palette",
+      "label": "لون نصوص الفوتر",
+      "value": "",
+      "required": false
+    },
+    {
+      "id": "btn_bg",
+      "type": "string",
+      "format": "color",
+      "icon": "sicon-palette",
+      "label": "لون خلفية الأزرار الرئيسية",
+      "value": "",
+      "required": false
+    },
+    {
+      "id": "btn_text",
+      "type": "string",
+      "format": "color",
+      "icon": "sicon-palette",
+      "label": "لون نص الأزرار الرئيسية",
+      "value": "",
+      "required": false
+    },
+    {
+      "id": "badge_sale_bg",
+      "type": "string",
+      "format": "color",
+      "icon": "sicon-palette",
+      "label": "لون شارة الخصم والتخفيض",
+      "value": "",
+      "required": false
+    },
+    {
+      "id": "section_typography_title",
+      "type": "static",
+      "format": "title",
+      "label": "الخطوط وأحجام النصوص"
+    },
+    {
+      "id": "font_family",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-type",
+      "label": "خط المتجر",
+      "description": "اختر خطاً عربياً من Google Fonts أو استخدم خط سلة الافتراضي.",
+      "source": "Manual",
+      "required": false,
+      "value": "inherit",
+      "selected": [
+        {
+          "label": "خط سلة الافتراضي",
+          "value": "inherit",
+          "key": "font-inherit"
+        }
+      ],
+      "options": [
+        {
+          "label": "خط سلة الافتراضي",
+          "value": "inherit",
+          "key": "font-inherit"
+        },
+        {
+          "label": "IBM Plex Sans Arabic",
+          "value": "IBM Plex Sans Arabic",
+          "key": "font-ibm-plex"
+        },
+        {
+          "label": "Tajawal",
+          "value": "Tajawal",
+          "key": "font-tajawal"
+        },
+        {
+          "label": "Cairo",
+          "value": "Cairo",
+          "key": "font-cairo"
+        },
+        {
+          "label": "Almarai",
+          "value": "Almarai",
+          "key": "font-almarai"
+        },
+        {
+          "label": "Noto Kufi Arabic",
+          "value": "Noto Kufi Arabic",
+          "key": "font-noto-kufi"
+        }
+      ]
+    },
+    {
+      "id": "font_size_base",
+      "type": "number",
+      "format": "number",
+      "icon": "sicon-type",
+      "label": "حجم الخط الأساسي (px)",
+      "description": "حجم النص الأساسي في المتجر من 13 إلى 19 بكسل.",
+      "value": 15,
+      "min": 13,
+      "max": 19,
+      "required": false
+    },
+    {
+      "id": "heading_size_scale",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-type",
+      "label": "حجم العناوين",
+      "description": "تناسب حجم العناوين الرئيسية وعناوين الأقسام.",
+      "source": "Manual",
+      "required": false,
+      "value": "normal",
+      "selected": [
+        {
+          "label": "متوازن",
+          "value": "normal",
+          "key": "heading-normal"
+        }
+      ],
+      "options": [
+        {
+          "label": "صغير",
+          "value": "compact",
+          "key": "heading-compact"
+        },
+        {
+          "label": "متوازن",
+          "value": "normal",
+          "key": "heading-normal"
+        },
+        {
+          "label": "بارز",
+          "value": "large",
+          "key": "heading-large"
+        }
+      ]
+    },
+    {
+      "id": "section_logo_title",
+      "type": "static",
+      "format": "title",
+      "label": "حجم الشعار المتجاوب"
+    },
+    {
+      "id": "logo_height_desktop",
+      "type": "number",
+      "format": "number",
+      "icon": "sicon-image",
+      "label": "ارتفاع الشعار في الشاشات الكبيرة — الكمبيوتر (px)",
+      "description": "ارتفاع شعار المتجر في الهيدر على الشاشات الكبيرة (24 إلى 110 بكسل).",
+      "value": 44,
+      "min": 24,
+      "max": 110,
+      "required": false
+    },
+    {
+      "id": "logo_height_mobile",
+      "type": "number",
+      "format": "number",
+      "icon": "sicon-image",
+      "label": "ارتفاع الشعار في الشاشات الصغيرة — الجوال (px)",
+      "description": "ارتفاع شعار المتجر في الهيدر على الجوال (20 إلى 76 بكسل).",
+      "value": 32,
+      "min": 20,
+      "max": 76,
+      "required": false
     }
   ],
   "components": [
@@ -184,10 +482,125 @@
           ]
         },
         {
+          "id": "banner_mode",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "وضع عرض البنر بجانب القائمة الجانبية",
+          "source": "Manual",
+          "value": "image_with_text",
+          "selected": [
+            {
+              "label": "بنر مع عنوان وزر (Overlay)",
+              "value": "image_with_text",
+              "key": "mode-image-with-text"
+            }
+          ],
+          "options": [
+            {
+              "label": "صورة بنر كاملة فقط",
+              "value": "image_only",
+              "key": "mode-image-only"
+            },
+            {
+              "label": "بنر مع عنوان وزر (Overlay)",
+              "value": "image_with_text",
+              "key": "mode-image-with-text"
+            },
+            {
+              "label": "سلايدر بنرات متحرك",
+              "value": "slider",
+              "key": "mode-slider"
+            },
+            {
+              "label": "بنر رئيسي + بطاقتي عروض جانبية",
+              "value": "banner_with_promos",
+              "key": "mode-banner-with-promos"
+            }
+          ]
+        },
+        {
+          "id": "banner_image",
+          "type": "string",
+          "format": "image",
+          "label": "صورة البنر الرئيسية — ديسكتوب"
+        },
+        {
+          "id": "banner_mobile_image",
+          "type": "string",
+          "format": "image",
+          "label": "صورة البنر للجوال — اختياري"
+        },
+        {
+          "id": "banner_link",
+          "type": "string",
+          "format": "text",
+          "label": "رابط البنر عند الضغط",
+          "value": "/products"
+        },
+        {
+          "id": "banner_fit",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "ملاءمة صورة البنر",
+          "source": "Manual",
+          "value": "cover",
+          "selected": [
+            {
+              "label": "ملء الإطار (Cover)",
+              "value": "cover",
+              "key": "fit-cover"
+            }
+          ],
+          "options": [
+            {
+              "label": "ملء الإطار (Cover)",
+              "value": "cover",
+              "key": "fit-cover"
+            },
+            {
+              "label": "عرض الصورة كاملة بدون قص (Contain)",
+              "value": "contain",
+              "key": "fit-contain"
+            }
+          ]
+        },
+        {
+          "id": "banner_height",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "ارتفاع البنر",
+          "source": "Manual",
+          "value": "medium",
+          "selected": [
+            {
+              "label": "متوسط",
+              "value": "medium",
+              "key": "height-medium"
+            }
+          ],
+          "options": [
+            {
+              "label": "مدمج",
+              "value": "compact",
+              "key": "height-compact"
+            },
+            {
+              "label": "متوسط",
+              "value": "medium",
+              "key": "height-medium"
+            },
+            {
+              "label": "مرتفع",
+              "value": "tall",
+              "key": "height-tall"
+            }
+          ]
+        },
+        {
           "id": "slides",
           "type": "collection",
           "label": "شرائح السلايدر الرئيسي",
-          "minLength": 1,
+          "minLength": 0,
           "maxLength": 8,
           "fields": [
             {
@@ -232,7 +645,13 @@
               "id": "image",
               "type": "string",
               "format": "image",
-              "label": "صورة الشريحة"
+              "label": "صورة الشريحة — ديسكتوب"
+            },
+            {
+              "id": "mobile_image",
+              "type": "string",
+              "format": "image",
+              "label": "صورة الشريحة — جوال (اختياري)"
             }
           ]
         },

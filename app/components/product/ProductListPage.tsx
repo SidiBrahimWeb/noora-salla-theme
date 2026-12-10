@@ -20,7 +20,8 @@ import { useReorderButtons } from '@salla.sa/twilight-theme-engine/home';
 import { product, parseNextPageToken } from '@salla.sa/twilight-theme-engine/api/product';
 import type { ProductListLoaderData } from '@salla.sa/twilight-theme-engine/routes/product-listing';
 import type { Product } from '@salla.sa/twilight-theme-engine/types';
-import { ProductCard } from './ProductCard';
+import { NoraProductCard } from './NoraProductCard';
+import type { SallaProduct } from '../../lib/types';
 import { BrandHeader } from './BrandHeader';
 import { CategoryTestimonials } from './CategoryTestimonials';
 import { useAppliedFilters } from '@salla.sa/twilight-theme-engine/routes/product-listing';
@@ -341,9 +342,9 @@ function CatalogGrid({
             >
               {(items) =>
                 items.map((prod, idx) => (
-                  <ProductCard
+                  <NoraProductCard
                     key={prod.id}
-                    product={prod}
+                    product={prod as unknown as SallaProduct}
                     index={idx}
                     layout={view === 'list' ? 'horizontal' : 'vertical'}
                   />

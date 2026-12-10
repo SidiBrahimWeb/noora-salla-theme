@@ -9,3 +9,7 @@ h4 {
   font-family: var(--th-font-heading);
   color: var(--th-text);
 }
+
+.th-section__title {
+  font-size: calc(clamp(1.35rem, 2.3vw, 1.85rem) * var(--th-heading-scale, 1));
+}

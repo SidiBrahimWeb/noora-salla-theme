@@ -32,9 +32,9 @@
 }
 
 .th-btn--primary {
-  background-color: var(--th-primary);
-  color: var(--th-primary-contrast);
-  border-color: var(--th-primary);
+  background-color: var(--th-btn-bg);
+  color: var(--th-btn-text);
+  border-color: var(--th-btn-bg);
 
   &:hover:not(:disabled) {
     filter: brightness(1.08);
@@ -43,9 +43,9 @@
 }
 
 .th-btn--accent {
-  background-color: var(--th-primary);
-  color: var(--th-primary-contrast);
-  border-color: var(--th-primary);
+  background-color: var(--th-accent);
+  color: var(--th-btn-text);
+  border-color: var(--th-accent);
 
   &:hover:not(:disabled) {
     filter: brightness(1.08);
@@ -91,8 +91,8 @@
   color: var(--th-text);
 
   &:hover:not(:disabled) {
-    background-color: var(--th-primary);
-    color: var(--th-primary-contrast);
+    background-color: var(--th-btn-bg);
+    color: var(--th-btn-text);
   }
 }
 

@@ -1,4 +1,7 @@
 import { useState } from 'react';
+import { Link } from '@salla.sa/twilight-theme-engine/common';
+import { useStore } from '@salla.sa/twilight-theme-engine/hooks/useStore';
+import { useTheme } from '@salla.sa/twilight-theme-engine/hooks/useTheme';
 import {
   addItemToSallaCart,
   extractMoneyAmount,
@@ -6,24 +9,47 @@ import {
   sanitizeCustomClass,
   toggleSallaWishlist,
 } from '../../lib/salla-cart';
-import type { ProductCardProps, SallaProductOptionValue } from '../../lib/types';
+import { toInternalProductPath } from '../../lib/salla-url';
+import type {
+  NoraThemeSettings,
+  ProductCardProps,
+  ProductCardStyle,
+  SallaProductOptionValue,
+} from '../../lib/types';
 
 function resolveImage(product: ProductCardProps['product']): string {
   if (typeof product.image === 'string') return product.image;
-  if (product.image?.url) return product.image.url;
-  if (product.images && product.images.length > 0) return product.images[0].url;
+  if (product.image && typeof product.image === 'object' && product.image.url) {
+    return product.image.url;
+  }
+  if (Array.isArray(product.images) && product.images.length > 0 && product.images[0]?.url) {
+    return product.images[0].url;
+  }
   return '';
 }
 
-function resolveProductUrl(product: ProductCardProps['product']): string {
-  if (product.url) return product.url;
-  const slug = product.slug || 'product';
-  return `/${slug}/p${product.id}`;
+function resolveCardStyle(raw: unknown): ProductCardStyle {
+  const first = Array.isArray(raw) ? raw[0] : raw;
+  const val =
+    typeof first === 'string'
+      ? first
+      : (first as { value?: string } | undefined)?.value;
+  if (val === 'luxury' || val === 'marketplace' || val === 'floating') {
+    return val;
+  }
+  return 'modern';
 }
 
 export function NoraProductCard({ product, custom_class }: ProductCardProps) {
-  const firstOption = product.options?.[0];
-  const optionValues: SallaProductOptionValue[] = firstOption?.values ?? [];
+  const store = useStore();
+  const { settings: rawSettings } = useTheme();
+  const settings = rawSettings as NoraThemeSettings | undefined;
+  const cardStyle = resolveCardStyle(settings?.product_card_style);
+
+  const firstOption = Array.isArray(product.options) ? product.options[0] : undefined;
+  const optionValues: SallaProductOptionValue[] = Array.isArray(firstOption?.values)
+    ? firstOption.values
+    : [];
   const defaultIdx = Math.max(
     0,
     optionValues.findIndex((v) => v.is_default),
@@ -37,7 +63,7 @@ export function NoraProductCard({ product, custom_class }: ProductCardProps) {
   const selectedValue = optionValues[selectedIdx];
   const basePrice = extractMoneyAmount(product.sale_price ?? product.price);
   const optionPrice = selectedValue?.price ? extractMoneyAmount(selectedValue.price) : null;
-  const activePrice = optionPrice ?? basePrice + (selectedValue?.additional_price ?? 0);
+  const activePrice = optionPrice ?? basePrice + (Number(selectedValue?.additional_price) || 0);
 
   const regularPrice = extractMoneyAmount(product.regular_price ?? product.price);
   const hasDiscount = regularPrice > activePrice && activePrice > 0;
@@ -45,11 +71,24 @@ export function NoraProductCard({ product, custom_class }: ProductCardProps) {
     ? Math.round(((regularPrice - activePrice) / regularPrice) * 100)
     : 0;
   const badgeText =
-    product.promotion_title || product.badge || (discountPct > 0 ? `خصم ${discountPct}%` : '');
-  const productUrl = resolveProductUrl(product);
+    product.promotion_title ||
+    product.badge ||
+    (discountPct > 0 ? (cardStyle === 'marketplace' ? `-${discountPct}%` : `خصم ${discountPct}%`) : '');
+
+  const isOutOfStock =
+    product.is_available === false ||
+    product.is_out_of_stock === true ||
+    product.status === 'out';
+
+  const ratingStars = Number(product.rating?.stars);
+  const hasRating = Number.isFinite(ratingStars) && ratingStars > 0;
+  const ratingCount = Number(product.rating?.count ?? 0);
+
+  const productPath = toInternalProductPath(product, store?.url, store?.username);
   const imageUrl = resolveImage(product);
 
   const handleQuickAdd = async () => {
+    if (isOutOfStock) return;
     setAdding(true);
     try {
       const optionsPayload =
@@ -73,10 +112,20 @@ export function NoraProductCard({ product, custom_class }: ProductCardProps) {
     await toggleSallaWishlist(product.id);
   };
 
+  const ctaLabel = isOutOfStock
+    ? 'نفدت الكمية'
+    : adding
+      ? 'جاري الإضافة...'
+      : addedFeedback
+        ? '✓ تمت الإضافة'
+        : 'أضف للسلة';
+
   return (
-    <article className={sanitizeCustomClass('th-product-card', custom_class)}>
+    <article
+      className={sanitizeCustomClass('th-product-card', `th-card--${cardStyle}`, custom_class)}
+    >
       <div className="th-product-card__media">
-        <a href={productUrl} className="th-product-card__media-link" aria-label={product.name}>
+        <Link to={productPath} className="th-product-card__media-link" aria-label={product.name}>
           {imageUrl ? (
             <img
               src={imageUrl}
@@ -87,9 +136,18 @@ export function NoraProductCard({ product, custom_class }: ProductCardProps) {
           ) : (
             <div className="th-product-card__placeholder" aria-hidden="true" />
           )}
-        </a>
+        </Link>
 
-        {badgeText && <span className="th-product-card__badge">{badgeText}</span>}
+        {badgeText && (
+          <span
+            className={sanitizeCustomClass(
+              'th-product-card__badge',
+              hasDiscount && 'th-product-card__badge--sale',
+            )}
+          >
+            {badgeText}
+          </span>
+        )}
 
         <button
           type="button"
@@ -113,27 +171,77 @@ export function NoraProductCard({ product, custom_class }: ProductCardProps) {
             <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
           </svg>
         </button>
+
+        {/* Floating Quick Action Bar (shown in `floating` card style) */}
+        {cardStyle === 'floating' && (
+          <div className="th-product-card__float-bar">
+            <button
+              type="button"
+              disabled={adding || isOutOfStock}
+              onClick={handleQuickAdd}
+              className="th-btn th-btn--primary th-btn--sm th-product-card__float-cta"
+            >
+              {ctaLabel}
+            </button>
+            <Link
+              to={productPath}
+              className="th-product-card__quick-view"
+              aria-label={`عرض تفاصيل ${product.name}`}
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                aria-hidden="true"
+              >
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </Link>
+          </div>
+        )}
       </div>
 
       <div className="th-product-card__body">
-        {product.rating?.stars ? (
-          <div className="th-product-card__rating">
-            <span aria-hidden="true">★</span> {product.rating.stars.toFixed(1)}{' '}
-            {typeof product.rating.count === 'number' && (
-              <span className="th-product-card__reviews">({product.rating.count})</span>
+        {cardStyle === 'marketplace' && (
+          <div className="th-product-card__micro-row">
+            <span
+              className={sanitizeCustomClass(
+                'th-product-card__micro-badge',
+                isOutOfStock && 'th-product-card__micro-badge--out',
+              )}
+            >
+              {isOutOfStock ? 'نفدت الكمية' : 'شحن سريع'}
+            </span>
+            {hasRating && (
+              <span className="th-product-card__rating">
+                <span aria-hidden="true">★</span> {ratingStars.toFixed(1)}
+              </span>
             )}
           </div>
-        ) : null}
+        )}
+
+        {cardStyle !== 'marketplace' && hasRating && (
+          <div className="th-product-card__rating">
+            <span aria-hidden="true">★</span> {ratingStars.toFixed(1)}{' '}
+            {Number.isFinite(ratingCount) && ratingCount > 0 && (
+              <span className="th-product-card__reviews">({ratingCount})</span>
+            )}
+          </div>
+        )}
 
         <h3 className="th-product-card__title">
-          <a href={productUrl}>{product.name}</a>
+          <Link to={productPath}>{product.name}</Link>
         </h3>
 
-        {optionValues.length > 0 && (
+        {optionValues.length > 0 && cardStyle !== 'luxury' && (
           <div className="th-swatches" role="group" aria-label={firstOption?.name || 'الخيارات'}>
             {optionValues.slice(0, 4).map((val, idx) => (
               <button
-                key={val.id}
+                key={String(val.id)}
                 type="button"
                 className={sanitizeCustomClass(
                   'th-swatch',
@@ -154,20 +262,52 @@ export function NoraProductCard({ product, custom_class }: ProductCardProps) {
             {hasDiscount && <span className="th-old-price">{formatPrice(regularPrice)}</span>}
           </div>
 
-          <button
-            type="button"
-            disabled={adding || product.is_available === false}
-            onClick={handleQuickAdd}
-            className="th-btn th-btn--primary th-btn--sm th-btn--full"
-          >
-            {product.is_available === false
-              ? 'نفدت الكمية'
-              : adding
-                ? 'جاري الإضافة...'
-                : addedFeedback
-                  ? '✓ تمت الإضافة'
-                  : 'أضف للسلة'}
-          </button>
+          {cardStyle === 'marketplace' ? (
+            <button
+              type="button"
+              disabled={adding || isOutOfStock}
+              onClick={handleQuickAdd}
+              className="th-product-card__compact-add"
+              aria-label={ctaLabel}
+              title={ctaLabel}
+            >
+              {addedFeedback ? (
+                <span aria-hidden="true">✓</span>
+              ) : (
+                <svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.1"
+                  aria-hidden="true"
+                >
+                  <path d="M6 7h12l-1 13H7L6 7z" />
+                  <path d="M9 7V5a3 3 0 0 1 6 0v2" />
+                  <path d="M12 11v5M9.5 13.5h5" />
+                </svg>
+              )}
+            </button>
+          ) : cardStyle === 'luxury' ? (
+            <button
+              type="button"
+              disabled={adding || isOutOfStock}
+              onClick={handleQuickAdd}
+              className="th-product-card__hairline-btn"
+            >
+              {ctaLabel}
+            </button>
+          ) : cardStyle === 'floating' ? null : (
+            <button
+              type="button"
+              disabled={adding || isOutOfStock}
+              onClick={handleQuickAdd}
+              className="th-btn th-btn--primary th-btn--sm th-btn--full"
+            >
+              {ctaLabel}
+            </button>
+          )}
         </div>
       </div>
     </article>

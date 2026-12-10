@@ -1,4 +1,6 @@
+import { Link } from '@salla.sa/twilight-theme-engine/common';
 import { useStore } from '@salla.sa/twilight-theme-engine/hooks/useStore';
+import { toInternalStorePath } from '../../lib/salla-url';
 
 const PAYMENT_METHODS = ['مدى', 'فيزا', 'ماستركارد', 'أبل باي', 'تابي', 'تمارا'];
 
@@ -49,10 +51,10 @@ export function Footer({ inSheet }: FooterProps = {}) {
       <div className="th-container">
         <div className="th-footer__grid">
           <div>
-            <a href={store?.url || '/'} className="th-logo">
+            <Link to="/" className="th-logo th-footer__logo">
               <span>{storeName}</span>
               <span className="th-logo__dot" aria-hidden="true" />
-            </a>
+            </Link>
             <p className="th-footer__desc">
               {store?.description ||
                 'متجر إلكتروني متكامل يوفر تجربة تسوق سريعة وموثوقة مع خيارات دفع وشحن متعددة.'}
@@ -65,9 +67,12 @@ export function Footer({ inSheet }: FooterProps = {}) {
               <ul className="th-footer__list">
                 {col.links.map((link, lIdx) => (
                   <li key={`${link.url}-${lIdx}`}>
-                    <a href={link.url} className="th-footer__link">
+                    <Link
+                      to={toInternalStorePath(link.url, store?.url, store?.username)}
+                      className="th-footer__link"
+                    >
                       {link.title}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>

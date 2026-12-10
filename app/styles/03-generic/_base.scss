@@ -15,6 +15,7 @@ html {
 
 body {
   font-family: var(--th-font-body);
+  font-size: var(--th-font-base, 15px);
   background-color: var(--th-bg);
   color: var(--th-text);
   line-height: 1.65;
@@ -23,6 +24,13 @@ body {
   transition:
     background-color 280ms var(--th-ease),
     color 280ms var(--th-ease);
+}
+
+.th-app-shell {
+  font-family: var(--th-font-body);
+  font-size: var(--th-font-base, 15px);
+  background-color: var(--th-bg);
+  color: var(--th-text);
 }
 
 img {

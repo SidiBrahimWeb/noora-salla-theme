@@ -2,7 +2,7 @@
    01-SETTINGS: NORA COHESIVE DESIGN TOKENS & SALLA CSS VARIABLE MAPPING
    - Zero !important
    - Anchored on Salla's --color-primary & --font-main
-   - Zero clashing hardcoded reds or generic bright blues
+   - All merchant color/typography/logo overrides inherit presets when unset
    ========================================================================== */
 
 :root {
@@ -17,15 +17,22 @@
   --th-bg: #f7f8fa;
   --th-surface: #ffffff;
   --th-surface-alt: #f1f3f6;
-  --th-footer-bg: #f3f4f6;
   --th-header-bg: rgba(255, 255, 255, 0.88);
+  --th-header-text: var(--th-text);
+  --th-footer-bg: #f3f4f6;
+  --th-footer-text: var(--th-text);
   --th-text: #0f172a;
   --th-muted: #64748b;
   --th-border: #e5e7eb;
   --th-danger: #be123c;
   --th-success: #059669;
 
-  /* Mega Hero Departments Accent (subtle surface + primary tint, never harsh red) */
+  /* Buttons & Sale Badges */
+  --th-btn-bg: var(--th-primary);
+  --th-btn-text: var(--th-primary-contrast);
+  --th-badge-sale-bg: #be123c;
+
+  /* Mega Hero Departments Accent */
   --th-hero-dept-bg: var(--th-surface-alt);
   --th-hero-dept-text: var(--th-text);
 
@@ -34,9 +41,16 @@
   --th-check-color: var(--th-primary);
   --th-feature-border: var(--th-border);
 
-  /* Typography mapped to Salla --font-main */
-  --th-font-body: var(--font-main, 'IBM Plex Sans Arabic', 'Tajawal', system-ui, -apple-system, sans-serif);
-  --th-font-heading: var(--font-main, 'IBM Plex Sans Arabic', 'Tajawal', system-ui, sans-serif);
+  /* Typography mapped to Salla --font-main or merchant Google Font */
+  --th-font-family: var(--font-main, 'IBM Plex Sans Arabic', 'Tajawal', system-ui, -apple-system, sans-serif);
+  --th-font-body: var(--th-font-family);
+  --th-font-heading: var(--th-font-family);
+  --th-font-base: 15px;
+  --th-heading-scale: 1;
+
+  /* Responsive Logo Heights */
+  --th-logo-h-desktop: 44px;
+  --th-logo-h-mobile: 32px;
 
   /* Radii & Layout */
   --th-radius-card: 14px;
