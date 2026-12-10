@@ -567,7 +567,7 @@ export function ProductPageView({ product, breadcrumbs }: ProductPageViewProps) 
                   </p>
                 )}
                 {Number.isFinite(numericProductId) && numericProductId > 0 ? (
-                  <SallaComments itemId={numericProductId} type="product" />
+                  <SallaComments itemId={numericProductId} type={"product" as import("react").ComponentProps<typeof SallaComments>["type"]} />
                 ) : (
                   <p>لا توجد تقييمات بعد لهذا المنتج.</p>
                 )}
