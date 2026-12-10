@@ -496,7 +496,6 @@ export function HeroMega(props: HeroMegaProps) {
             isActive && 'th-hero-mega__slide--active',
           )}
           aria-hidden={!isActive}
-          tabIndex={isActive ? 0 : -1}
           aria-label={`بنر ${idx + 1}`}
         >
           <picture className="th-hero-mega__picture">
@@ -539,7 +538,6 @@ export function HeroMega(props: HeroMegaProps) {
           <Link
             to={slideHref}
             className="th-btn th-btn--primary th-btn--pill"
-            tabIndex={isActive ? 0 : -1}
           >
             {slide.cta_text || 'تسوق الآن'}
           </Link>
