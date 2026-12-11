@@ -36,6 +36,14 @@ import { HeroDigital } from './components/home/HeroDigital';
 import { NoraProductsSlider } from './components/home/NoraProductsSlider';
 import { NoraTrustStrip } from './components/home/NoraTrustStrip';
 import { NoraFaq } from './components/home/NoraFaq';
+import { NoraCategoriesGrid } from './components/home/NoraCategoriesGrid';
+import { NoraPromoBanners } from './components/home/NoraPromoBanners';
+import { NoraFeaturedProduct } from './components/home/NoraFeaturedProduct';
+import { NoraCountdownDeal } from './components/home/NoraCountdownDeal';
+import { NoraTestimonials } from './components/home/NoraTestimonials';
+import { NoraBrandsStrip } from './components/home/NoraBrandsStrip';
+import { NoraEditorialStory } from './components/home/NoraEditorialStory';
+import { NoraVideoBanner } from './components/home/NoraVideoBanner';
 import { NoraProductCard } from './components/product/NoraProductCard';
 import { registerThemeHooks } from './hooks';
 import { ProductListSkeleton } from './components/product/ProductListSkeleton';
@@ -91,6 +99,22 @@ registerHomeComponents({
   'home.nora-trust-strip': NoraTrustStrip as any,
   'nora-faq': NoraFaq as any,
   'home.nora-faq': NoraFaq as any,
+  'nora-categories-grid': NoraCategoriesGrid as any,
+  'home.nora-categories-grid': NoraCategoriesGrid as any,
+  'nora-promo-banners': NoraPromoBanners as any,
+  'home.nora-promo-banners': NoraPromoBanners as any,
+  'nora-featured-product': NoraFeaturedProduct as any,
+  'home.nora-featured-product': NoraFeaturedProduct as any,
+  'nora-countdown-deal': NoraCountdownDeal as any,
+  'home.nora-countdown-deal': NoraCountdownDeal as any,
+  'nora-testimonials': NoraTestimonials as any,
+  'home.nora-testimonials': NoraTestimonials as any,
+  'nora-brands-strip': NoraBrandsStrip as any,
+  'home.nora-brands-strip': NoraBrandsStrip as any,
+  'nora-editorial-story': NoraEditorialStory as any,
+  'home.nora-editorial-story': NoraEditorialStory as any,
+  'nora-video-banner': NoraVideoBanner as any,
+  'home.nora-video-banner': NoraVideoBanner as any,
 });
 
 registerHomeComponentConfig({

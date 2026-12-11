@@ -34,6 +34,14 @@
 @use '06-components/pdp';
 @use '06-components/cart-drawer';
 @use '06-components/floating-tools';
+@use '06-components/categories-grid';
+@use '06-components/promo-banners';
+@use '06-components/featured-spotlight';
+@use '06-components/countdown-deal';
+@use '06-components/testimonials';
+@use '06-components/brands-strip';
+@use '06-components/editorial-story';
+@use '06-components/video-banner';
 
 /* 07. Utilities */
 @use '07-utilities/helpers';

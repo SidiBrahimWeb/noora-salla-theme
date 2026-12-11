@@ -1,0 +1,123 @@
+@use '../02-tools/mixins' as *;
+
+.th-promo-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.th-promo-grid--2-cols {
+  @include th-md {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.th-promo-grid--3-cols {
+  @include th-md {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.th-promo-grid--bento-asymmetric {
+  @include th-lg {
+    grid-template-columns: 1.5fr 1fr;
+    grid-template-rows: repeat(2, minmax(220px, 1fr));
+
+    .th-promo-card--featured {
+      grid-row: span 2;
+      min-height: 460px;
+    }
+  }
+}
+
+.th-promo-card {
+  position: relative;
+  min-height: 240px;
+  border-radius: var(--th-radius-card);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 24px;
+  color: #ffffff;
+  background-color: var(--th-primary);
+  box-shadow: var(--th-shadow-sm);
+  transition:
+    transform 240ms var(--th-ease),
+    box-shadow 240ms var(--th-ease);
+
+  @include th-focus-ring;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--th-shadow-md);
+
+    .th-promo-card__img {
+      transform: scale(1.04);
+    }
+  }
+}
+
+.th-promo-card--gradient {
+  background: linear-gradient(135deg, var(--th-primary), color-mix(in srgb, var(--th-accent) 70%, #0f172a));
+}
+
+.th-promo-card__media {
+  position: absolute;
+  inset: 0;
+}
+
+.th-promo-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 420ms var(--th-ease);
+}
+
+.th-promo-card__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.08) 0%, rgba(15, 23, 42, 0.72) 100%);
+}
+
+.th-promo-card__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 440px;
+}
+
+.th-promo-card__badge {
+  padding: 4px 12px;
+  border-radius: var(--th-radius-pill);
+  background-color: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(6px);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.th-promo-card__title {
+  margin: 0;
+  font-size: clamp(1.15rem, 2vw, 1.55rem);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.th-promo-card__subtitle {
+  margin: 0;
+  font-size: 0.88rem;
+  opacity: 0.9;
+}
+
+.th-promo-card__cta {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.65);
+  padding-bottom: 2px;
+}

@@ -1,14 +1,15 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { menu } from '@salla.sa/twilight-theme-engine/api/menu';
+import { product as productApi } from '@salla.sa/twilight-theme-engine/api/product';
 import { Link } from '@salla.sa/twilight-theme-engine/common';
 import { useStore } from '@salla.sa/twilight-theme-engine/hooks/useStore';
 import { useTheme } from '@salla.sa/twilight-theme-engine/hooks/useTheme';
-import { useLocation } from '@salla.sa/twilight-theme-engine/providers';
-import { sanitizeCustomClass } from '../../lib/salla-cart';
-import { toInternalStorePath } from '../../lib/salla-url';
+import { useLocation, useNavigate } from '@salla.sa/twilight-theme-engine/providers';
+import { formatPrice, sanitizeCustomClass } from '../../lib/salla-cart';
+import { toInternalProductPath, toInternalStorePath } from '../../lib/salla-url';
 import { extractImageUrl } from '../../lib/theme-settings';
-import type { NoraThemeSettings } from '../../lib/types';
+import type { NoraThemeSettings, SallaProduct } from '../../lib/types';
 
 interface HeaderProps {
   cartCount: number;
@@ -24,6 +25,13 @@ function isHomePathname(pathname: string): boolean {
   return clean === '/' || clean === '/ar' || clean === '/en';
 }
 
+function resolveThumb(prod: SallaProduct): string {
+  if (typeof prod.image === 'string') return prod.image;
+  if (prod.image && typeof prod.image === 'object' && prod.image.url) return prod.image.url;
+  if (Array.isArray(prod.images) && prod.images[0]?.url) return prod.images[0].url;
+  return '';
+}
+
 export function Header({
   cartCount,
   enableCartDrawer,
@@ -36,6 +44,7 @@ export function Header({
   const { settings: rawSettings } = useTheme();
   const settings = rawSettings as NoraThemeSettings | undefined;
   const location = useLocation();
+  const navigate = useNavigate();
 
   const isSticky = settings?.header_is_sticky !== false;
   const centerLogo = settings?.header_center_logo === true;
@@ -47,6 +56,9 @@ export function Header({
   const [scrolled, setScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [debouncedQuery, setDebouncedQuery] = useState('');
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const searchWrapRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -59,11 +71,77 @@ export function Header({
     };
   }, []);
 
+  // Debounce search query by 300ms for live instant search
+  useEffect(() => {
+    const trimmed = searchQuery.trim();
+    if (trimmed.length < 2) {
+      setDebouncedQuery('');
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      setDebouncedQuery(trimmed);
+    }, 300);
+    return () => window.clearTimeout(timer);
+  }, [searchQuery]);
+
+  // Auto-focus search input when overlay opens & close on Escape or outside click
+  useEffect(() => {
+    if (!searchOpen) return;
+    const focusTimer = window.setTimeout(() => {
+      searchInputRef.current?.focus();
+    }, 40);
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSearchOpen(false);
+    };
+    const onClickOutside = (e: MouseEvent) => {
+      if (searchWrapRef.current && !searchWrapRef.current.contains(e.target as Node)) {
+        setSearchOpen(false);
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    document.addEventListener('mousedown', onClickOutside);
+    return () => {
+      window.clearTimeout(focusTimer);
+      window.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('mousedown', onClickOutside);
+    };
+  }, [searchOpen]);
+
+  // Live instant search query using Salla engine's store- & locale-aware product API
+  const { data: searchRes, isFetching: searchLoading } = useQuery({
+    ...productApi.queries.list({
+      source: 'search',
+      keyword: debouncedQuery,
+      perPage: 6,
+    }),
+    enabled: searchOpen && debouncedQuery.length >= 2,
+    staleTime: 30_000,
+    retry: 0,
+  });
+
+  const instantResults = (searchRes?.items ?? []) as unknown as SallaProduct[];
+  const trimmedQuery = searchQuery.trim();
+  const searchRoutePath = trimmedQuery
+    ? `/search?q=${encodeURIComponent(trimmedQuery)}`
+    : '/search';
+
   const handleSearchSubmit = (e: FormEvent) => {
     e.preventDefault();
     const q = searchQuery.trim();
-    if (!q || typeof window === 'undefined') return;
-    window.location.assign(`/search?q=${encodeURIComponent(q)}`);
+    if (!q) {
+      searchInputRef.current?.focus();
+      return;
+    }
+    setSearchOpen(false);
+    navigate(`/search?q=${encodeURIComponent(q)}`);
+  };
+
+  const handleClearSearch = () => {
+    setSearchQuery('');
+    setDebouncedQuery('');
+    searchInputRef.current?.focus();
   };
 
   const navItems: Array<{ id?: string | number; title: string; url: string }> =
@@ -240,33 +318,136 @@ export function Header({
         </div>
       </div>
 
+      {/* Dual-mode Search Overlay (Desktop Dropdown + Mobile Modal Overlay) */}
       <div
         id="th-header-search"
+        ref={searchWrapRef}
         className={sanitizeCustomClass('th-search-bar', searchOpen && 'th-search-bar--open')}
+        role="search"
+        aria-label="البحث عن المنتجات"
       >
-        <form className="th-container th-search-bar__inner" onSubmit={handleSearchSubmit}>
-          <label htmlFor="th-search-input" className="th-sr-only">
-            ابحث عن منتج
-          </label>
-          <input
-            id="th-search-input"
-            type="search"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="th-search-bar__input"
-            placeholder="ابحث عن منتج داخل المتجر..."
-          />
-          <button type="submit" className="th-btn th-btn--primary th-btn--sm">
-            بحث
-          </button>
-          <button
-            type="button"
-            className="th-btn th-btn--soft th-btn--sm"
-            onClick={() => setSearchOpen(false)}
-          >
-            إغلاق
-          </button>
-        </form>
+        <div className="th-container th-search-bar__wrap">
+          <form className="th-search-bar__inner" onSubmit={handleSearchSubmit}>
+            <label htmlFor="th-search-input" className="th-sr-only">
+              ابحث عن منتج
+            </label>
+            <div className="th-search-bar__field">
+              <button
+                type="submit"
+                className="th-search-bar__submit-icon"
+                aria-label="تنفيذ البحث"
+              >
+                <svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.1"
+                  aria-hidden="true"
+                >
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m20 20-3.5-3.5" />
+                </svg>
+              </button>
+
+              <input
+                ref={searchInputRef}
+                id="th-search-input"
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="th-search-bar__input"
+                placeholder="ابحث عن منتج، ماركة، أو قسم..."
+                autoComplete="off"
+              />
+
+              {searchQuery.length > 0 && (
+                <button
+                  type="button"
+                  className="th-search-bar__clear"
+                  onClick={handleClearSearch}
+                  aria-label="مسح نص البحث"
+                >
+                  ×
+                </button>
+              )}
+            </div>
+
+            <button type="submit" className="th-btn th-btn--primary th-btn--sm">
+              بحث
+            </button>
+            <button
+              type="button"
+              className="th-btn th-btn--soft th-btn--sm"
+              onClick={() => setSearchOpen(false)}
+              aria-label="إغلاق نافذة البحث"
+            >
+              إغلاق
+            </button>
+          </form>
+
+          {/* Live Instant Search Results Dropdown */}
+          {debouncedQuery.length >= 2 && (
+            <div className="th-search-results" role="region" aria-live="polite">
+              {searchLoading ? (
+                <div className="th-search-results__state">جاري البحث عن &quot;{debouncedQuery}&quot;...</div>
+              ) : instantResults.length === 0 ? (
+                <div className="th-search-results__state">
+                  لا توجد نتائج مطابقة لـ &quot;{debouncedQuery}&quot;.
+                </div>
+              ) : (
+                <>
+                  <ul className="th-search-results__list">
+                    {instantResults.map((prod) => {
+                      const thumb = resolveThumb(prod);
+                      const prodPath = toInternalProductPath(prod, store?.url, store?.username);
+                      const price = prod.sale_price ?? prod.price;
+                      return (
+                        <li key={String(prod.id)}>
+                          <Link
+                            to={prodPath}
+                            className="th-search-results__item"
+                            onClick={() => setSearchOpen(false)}
+                          >
+                            {thumb ? (
+                              <img
+                                src={thumb}
+                                alt={prod.name}
+                                className="th-search-results__thumb"
+                                width={48}
+                                height={48}
+                                loading="lazy"
+                              />
+                            ) : (
+                              <div className="th-search-results__thumb-ph" aria-hidden="true" />
+                            )}
+                            <div className="th-search-results__info">
+                              <span className="th-search-results__title">{prod.name}</span>
+                              <strong className="th-search-results__price">
+                                {formatPrice(price)}
+                              </strong>
+                            </div>
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+
+                  <div className="th-search-results__footer">
+                    <Link
+                      to={searchRoutePath}
+                      className="th-btn th-btn--outline th-btn--sm th-btn--full"
+                      onClick={() => setSearchOpen(false)}
+                    >
+                      عرض جميع النتائج لـ &quot;{trimmedQuery}&quot;
+                    </Link>
+                  </div>
+                </>
+              )}
+            </div>
+          )}
+        </div>
       </div>
     </header>
   );

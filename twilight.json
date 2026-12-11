@@ -1848,6 +1848,813 @@
           "value": ""
         }
       ]
+    },
+    {
+      "key": "nora-categories-grid",
+      "title": "شبكة ودوائر التصنيفات المميزة",
+      "path": "home.nora-categories-grid",
+      "icon": "sicon-layout-grid-rearrange",
+      "fields": [
+        {
+          "id": "eyebrow",
+          "type": "string",
+          "format": "text",
+          "label": "العنوان المصغر",
+          "value": "تصفح حسب القسم"
+        },
+        {
+          "id": "title",
+          "type": "string",
+          "format": "text",
+          "label": "عنوان القسم",
+          "value": "تسوق حسب التصنيفات"
+        },
+        {
+          "id": "source",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "مصدر التصنيفات",
+          "source": "Manual",
+          "value": "auto",
+          "selected": [
+            {
+              "label": "تلقائي من تصنيفات المتجر",
+              "value": "auto",
+              "key": "auto"
+            }
+          ],
+          "options": [
+            {
+              "label": "تلقائي من تصنيفات المتجر",
+              "value": "auto",
+              "key": "auto"
+            },
+            {
+              "label": "إدخال يدوي مخصص",
+              "value": "manual",
+              "key": "manual"
+            }
+          ]
+        },
+        {
+          "id": "layout",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "نمط العرض",
+          "source": "Manual",
+          "value": "circles",
+          "selected": [
+            {
+              "label": "دوائر أنيقة",
+              "value": "circles",
+              "key": "circles"
+            }
+          ],
+          "options": [
+            {
+              "label": "دوائر أنيقة",
+              "value": "circles",
+              "key": "circles"
+            },
+            {
+              "label": "بطاقات مربعة بصورة",
+              "value": "cards",
+              "key": "cards"
+            },
+            {
+              "label": "شرائط أفقية مدمجة",
+              "value": "pills",
+              "key": "pills"
+            }
+          ]
+        },
+        {
+          "id": "items",
+          "type": "collection",
+          "label": "التصنيفات اليدوية (عند اختيار الإدخال اليدوي)",
+          "minLength": 0,
+          "maxLength": 16,
+          "fields": [
+            {
+              "id": "image",
+              "type": "string",
+              "format": "image",
+              "label": "صورة التصنيف"
+            },
+            {
+              "id": "title",
+              "type": "string",
+              "format": "text",
+              "label": "اسم التصنيف"
+            },
+            {
+              "id": "subtitle",
+              "type": "string",
+              "format": "text",
+              "label": "وصف مختصر أو عدد المنتجات"
+            },
+            {
+              "id": "link",
+              "type": "string",
+              "format": "text",
+              "label": "رابط التصنيف",
+              "value": "/products"
+            }
+          ]
+        },
+        {
+          "id": "hide_on_mobile",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إخفاء هذا القسم في الشاشات الصغيرة (الجوال)",
+          "value": false,
+          "selected": false
+        },
+        {
+          "id": "custom_class",
+          "type": "string",
+          "format": "text",
+          "label": "كلاس CSS إضافي (للمطورين)",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "key": "nora-promo-banners",
+      "title": "شبكة البنرات الترويجية المتعددة",
+      "path": "home.nora-promo-banners",
+      "icon": "sicon-image",
+      "fields": [
+        {
+          "id": "eyebrow",
+          "type": "string",
+          "format": "text",
+          "label": "العنوان المصغر (اختياري)",
+          "value": ""
+        },
+        {
+          "id": "title",
+          "type": "string",
+          "format": "text",
+          "label": "عنوان القسم (اختياري)",
+          "value": ""
+        },
+        {
+          "id": "layout",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "تخطيط الشبكة",
+          "source": "Manual",
+          "value": "2-cols",
+          "selected": [
+            {
+              "label": "بنرين متجاورين (50/50)",
+              "value": "2-cols",
+              "key": "2-cols"
+            }
+          ],
+          "options": [
+            {
+              "label": "بنرين متجاورين (50/50)",
+              "value": "2-cols",
+              "key": "2-cols"
+            },
+            {
+              "label": "3 بنرات متساوية",
+              "value": "3-cols",
+              "key": "3-cols"
+            },
+            {
+              "label": "تخطيط Bento (بنر كبير 60% + بنرين 40%)",
+              "value": "bento-asymmetric",
+              "key": "bento-asymmetric"
+            }
+          ]
+        },
+        {
+          "id": "banners",
+          "type": "collection",
+          "label": "البنرات الترويجية",
+          "minLength": 1,
+          "maxLength": 6,
+          "fields": [
+            {
+              "id": "image",
+              "type": "string",
+              "format": "image",
+              "label": "صورة البنر (كمبيوتر)"
+            },
+            {
+              "id": "mobile_image",
+              "type": "string",
+              "format": "image",
+              "label": "صورة البنر (جوال - اختياري)"
+            },
+            {
+              "id": "badge",
+              "type": "string",
+              "format": "text",
+              "label": "شارة صغيرة"
+            },
+            {
+              "id": "title",
+              "type": "string",
+              "format": "text",
+              "label": "العنوان"
+            },
+            {
+              "id": "subtitle",
+              "type": "string",
+              "format": "text",
+              "label": "الوصف المختصر"
+            },
+            {
+              "id": "cta_text",
+              "type": "string",
+              "format": "text",
+              "label": "نص الزر",
+              "value": "تسوق الآن"
+            },
+            {
+              "id": "link",
+              "type": "string",
+              "format": "text",
+              "label": "الرابط",
+              "value": "/offers"
+            }
+          ]
+        },
+        {
+          "id": "hide_on_mobile",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إخفاء هذا القسم في الشاشات الصغيرة (الجوال)",
+          "value": false,
+          "selected": false
+        },
+        {
+          "id": "custom_class",
+          "type": "string",
+          "format": "text",
+          "label": "كلاس CSS إضافي (للمطورين)",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "key": "nora-featured-product",
+      "title": "تسليط الضوء على منتج مميز",
+      "path": "home.nora-featured-product",
+      "icon": "sicon-star",
+      "fields": [
+        {
+          "id": "product",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "اختر المنتج المميز",
+          "source": "products",
+          "required": false
+        },
+        {
+          "id": "badge",
+          "type": "string",
+          "format": "text",
+          "label": "شارة العرض",
+          "value": "اختيارنا المميز"
+        },
+        {
+          "id": "headline",
+          "type": "string",
+          "format": "text",
+          "label": "عنوان تسويقي مخصص (اختياري)",
+          "value": ""
+        },
+        {
+          "id": "description",
+          "type": "string",
+          "format": "textarea",
+          "label": "وصف تسويقي قصير",
+          "value": ""
+        },
+        {
+          "id": "highlights",
+          "type": "collection",
+          "label": "أبرز المميزات (نقاط)",
+          "minLength": 0,
+          "maxLength": 6,
+          "fields": [
+            {
+              "id": "text",
+              "type": "string",
+              "format": "text",
+              "label": "الميزة"
+            }
+          ]
+        },
+        {
+          "id": "end_date",
+          "type": "string",
+          "format": "text",
+          "label": "تاريخ انتهاء العرض (ISO اختياري)",
+          "placeholder": "2026-12-31T23:59:59Z",
+          "value": ""
+        },
+        {
+          "id": "cta_text",
+          "type": "string",
+          "format": "text",
+          "label": "نص زر الإضافة للسلة",
+          "value": "أضف للسلة الآن"
+        },
+        {
+          "id": "hide_on_mobile",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إخفاء هذا القسم في الشاشات الصغيرة (الجوال)",
+          "value": false,
+          "selected": false
+        },
+        {
+          "id": "custom_class",
+          "type": "string",
+          "format": "text",
+          "label": "كلاس CSS إضافي (للمطورين)",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "key": "nora-countdown-deal",
+      "title": "شريط وعرض الصفقة المحدودة بعدّاد تنازلي",
+      "path": "home.nora-countdown-deal",
+      "icon": "sicon-clock",
+      "fields": [
+        {
+          "id": "image",
+          "type": "string",
+          "format": "image",
+          "label": "صورة الخلفية (اختياري)"
+        },
+        {
+          "id": "bg_color",
+          "type": "string",
+          "format": "color",
+          "label": "لون الخلفية",
+          "value": "#111827"
+        },
+        {
+          "id": "badge",
+          "type": "string",
+          "format": "text",
+          "label": "شارة العرض",
+          "value": "عرض لفترة محدودة"
+        },
+        {
+          "id": "title",
+          "type": "string",
+          "format": "text",
+          "label": "العنوان الرئيسي",
+          "value": "تخفيضات نهاية الموسم حتى 40%"
+        },
+        {
+          "id": "description",
+          "type": "string",
+          "format": "textarea",
+          "label": "الوصف",
+          "value": "لا تفوت الفرصة — استخدم كود الخصم قبل انتهاء الوقت."
+        },
+        {
+          "id": "end_date",
+          "type": "string",
+          "format": "text",
+          "label": "تاريخ انتهاء العرض (ISO)",
+          "placeholder": "2026-12-31T23:59:59Z",
+          "value": "2026-12-31T23:59:59Z"
+        },
+        {
+          "id": "coupon_code",
+          "type": "string",
+          "format": "text",
+          "label": "كود الخصم القابل للنسخ",
+          "value": "FLASH20"
+        },
+        {
+          "id": "cta_text",
+          "type": "string",
+          "format": "text",
+          "label": "نص الزر",
+          "value": "تسوق العروض الآن"
+        },
+        {
+          "id": "cta_link",
+          "type": "string",
+          "format": "text",
+          "label": "رابط الزر",
+          "value": "/offers"
+        },
+        {
+          "id": "hide_on_mobile",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إخفاء هذا القسم في الشاشات الصغيرة (الجوال)",
+          "value": false,
+          "selected": false
+        },
+        {
+          "id": "custom_class",
+          "type": "string",
+          "format": "text",
+          "label": "كلاس CSS إضافي (للمطورين)",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "key": "nora-testimonials",
+      "title": "آراء وتقييمات العملاء",
+      "path": "home.nora-testimonials",
+      "icon": "sicon-chat",
+      "fields": [
+        {
+          "id": "eyebrow",
+          "type": "string",
+          "format": "text",
+          "label": "العنوان المصغر",
+          "value": "ثقة عملائنا"
+        },
+        {
+          "id": "title",
+          "type": "string",
+          "format": "text",
+          "label": "عنوان القسم",
+          "value": "ماذا يقول عملاؤنا؟"
+        },
+        {
+          "id": "layout",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "نمط العرض",
+          "source": "Manual",
+          "value": "grid",
+          "selected": [
+            {
+              "label": "شبكة بطاقات",
+              "value": "grid",
+              "key": "grid"
+            }
+          ],
+          "options": [
+            {
+              "label": "شبكة بطاقات",
+              "value": "grid",
+              "key": "grid"
+            },
+            {
+              "label": "سلايدر تفاعلي",
+              "value": "slider",
+              "key": "slider"
+            }
+          ]
+        },
+        {
+          "id": "reviews",
+          "type": "collection",
+          "label": "تقييمات العملاء",
+          "minLength": 1,
+          "maxLength": 12,
+          "fields": [
+            {
+              "id": "author_name",
+              "type": "string",
+              "format": "text",
+              "label": "اسم العميل"
+            },
+            {
+              "id": "author_role",
+              "type": "string",
+              "format": "text",
+              "label": "صفة العميل أو المدينة"
+            },
+            {
+              "id": "rating",
+              "type": "number",
+              "format": "number",
+              "label": "التقييم (من 1 إلى 5)",
+              "value": 5,
+              "min": 1,
+              "max": 5
+            },
+            {
+              "id": "comment",
+              "type": "string",
+              "format": "textarea",
+              "label": "نص التقييم"
+            },
+            {
+              "id": "product_name",
+              "type": "string",
+              "format": "text",
+              "label": "اسم المنتج (اختياري)"
+            },
+            {
+              "id": "avatar",
+              "type": "string",
+              "format": "image",
+              "label": "صورة العميل (اختياري)"
+            }
+          ]
+        },
+        {
+          "id": "hide_on_mobile",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إخفاء هذا القسم في الشاشات الصغيرة (الجوال)",
+          "value": false,
+          "selected": false
+        },
+        {
+          "id": "custom_class",
+          "type": "string",
+          "format": "text",
+          "label": "كلاس CSS إضافي (للمطورين)",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "key": "nora-brands-strip",
+      "title": "شريط الماركات والشركاء",
+      "path": "home.nora-brands-strip",
+      "icon": "sicon-award",
+      "fields": [
+        {
+          "id": "eyebrow",
+          "type": "string",
+          "format": "text",
+          "label": "العنوان المصغر",
+          "value": "شركاء النجاح"
+        },
+        {
+          "id": "title",
+          "type": "string",
+          "format": "text",
+          "label": "عنوان القسم",
+          "value": "أبرز الماركات العالمية"
+        },
+        {
+          "id": "display_mode",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "طريقة العرض",
+          "source": "Manual",
+          "value": "grid",
+          "selected": [
+            {
+              "label": "شبكة متجاوبة",
+              "value": "grid",
+              "key": "grid"
+            }
+          ],
+          "options": [
+            {
+              "label": "شبكة متجاوبة",
+              "value": "grid",
+              "key": "grid"
+            },
+            {
+              "label": "شريط متحرك (Marquee)",
+              "value": "marquee",
+              "key": "marquee"
+            }
+          ]
+        },
+        {
+          "id": "brands",
+          "type": "collection",
+          "label": "شعارات الماركات",
+          "minLength": 1,
+          "maxLength": 20,
+          "fields": [
+            {
+              "id": "logo",
+              "type": "string",
+              "format": "image",
+              "label": "شعار الماركة"
+            },
+            {
+              "id": "name",
+              "type": "string",
+              "format": "text",
+              "label": "اسم الماركة"
+            },
+            {
+              "id": "link",
+              "type": "string",
+              "format": "text",
+              "label": "رابط الماركة",
+              "value": "/brands"
+            }
+          ]
+        },
+        {
+          "id": "hide_on_mobile",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إخفاء هذا القسم في الشاشات الصغيرة (الجوال)",
+          "value": false,
+          "selected": false
+        },
+        {
+          "id": "custom_class",
+          "type": "string",
+          "format": "text",
+          "label": "كلاس CSS إضافي (للمطورين)",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "key": "nora-editorial-story",
+      "title": "قسم قصة المتجر وصورة مع نص",
+      "path": "home.nora-editorial-story",
+      "icon": "sicon-book",
+      "fields": [
+        {
+          "id": "image",
+          "type": "string",
+          "format": "image",
+          "label": "صورة القسم"
+        },
+        {
+          "id": "image_position",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "موقع الصورة",
+          "source": "Manual",
+          "value": "right",
+          "selected": [
+            {
+              "label": "يمين النص",
+              "value": "right",
+              "key": "right"
+            }
+          ],
+          "options": [
+            {
+              "label": "يمين النص",
+              "value": "right",
+              "key": "right"
+            },
+            {
+              "label": "يسار النص",
+              "value": "left",
+              "key": "left"
+            }
+          ]
+        },
+        {
+          "id": "badge",
+          "type": "string",
+          "format": "text",
+          "label": "شارة صغيرة",
+          "value": "قصتنا"
+        },
+        {
+          "id": "title",
+          "type": "string",
+          "format": "text",
+          "label": "العنوان الرئيسي",
+          "value": "جودة استثنائية صُممت لتدوم"
+        },
+        {
+          "id": "body",
+          "type": "string",
+          "format": "textarea",
+          "label": "النص التعريفي",
+          "value": "نختار بعناية أفضل المنتجات لنقدم لك تجربة تسوق تجمع بين الفخامة والاعتمادية وخدمة ما بعد البيع."
+        },
+        {
+          "id": "metrics",
+          "type": "collection",
+          "label": "الأرقام والإحصائيات (حتى 4 مؤشرات)",
+          "minLength": 0,
+          "maxLength": 4,
+          "fields": [
+            {
+              "id": "value",
+              "type": "string",
+              "format": "text",
+              "label": "الرقم (مثال: +50,000)"
+            },
+            {
+              "id": "label",
+              "type": "string",
+              "format": "text",
+              "label": "الوصف (مثال: عميل سعيد)"
+            }
+          ]
+        },
+        {
+          "id": "cta_text",
+          "type": "string",
+          "format": "text",
+          "label": "نص الزر",
+          "value": "اكتشف المزيد"
+        },
+        {
+          "id": "cta_link",
+          "type": "string",
+          "format": "text",
+          "label": "رابط الزر",
+          "value": "/products"
+        },
+        {
+          "id": "hide_on_mobile",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إخفاء هذا القسم في الشاشات الصغيرة (الجوال)",
+          "value": false,
+          "selected": false
+        },
+        {
+          "id": "custom_class",
+          "type": "string",
+          "format": "text",
+          "label": "كلاس CSS إضافي (للمطورين)",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "key": "nora-video-banner",
+      "title": "قسم الفيديو الترويجي أو العرض التفاعلي",
+      "path": "home.nora-video-banner",
+      "icon": "sicon-video-camera",
+      "fields": [
+        {
+          "id": "video_url",
+          "type": "string",
+          "format": "url",
+          "label": "رابط الفيديو (MP4 مباشر أو YouTube أو Vimeo)",
+          "value": ""
+        },
+        {
+          "id": "poster_image",
+          "type": "string",
+          "format": "image",
+          "label": "صورة الغلاف (Poster)"
+        },
+        {
+          "id": "badge",
+          "type": "string",
+          "format": "text",
+          "label": "شارة صغيرة",
+          "value": "شاهد التجربة"
+        },
+        {
+          "id": "title",
+          "type": "string",
+          "format": "text",
+          "label": "العنوان الرئيسي",
+          "value": "اكتشف تفاصيل التشكيلة الجديدة"
+        },
+        {
+          "id": "subtitle",
+          "type": "string",
+          "format": "text",
+          "label": "الوصف المختصر",
+          "value": "جولة سريعة لأبرز القطع المختارة لهذا الموسم."
+        },
+        {
+          "id": "cta_text",
+          "type": "string",
+          "format": "text",
+          "label": "نص الزر",
+          "value": "تسوق التشكيلة"
+        },
+        {
+          "id": "cta_link",
+          "type": "string",
+          "format": "text",
+          "label": "رابط الزر",
+          "value": "/products"
+        },
+        {
+          "id": "hide_on_mobile",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إخفاء هذا القسم في الشاشات الصغيرة (الجوال)",
+          "value": false,
+          "selected": false
+        },
+        {
+          "id": "custom_class",
+          "type": "string",
+          "format": "text",
+          "label": "كلاس CSS إضافي (للمطورين)",
+          "value": ""
+        }
+      ]
     }
   ]
 }

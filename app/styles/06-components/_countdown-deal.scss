@@ -1,0 +1,136 @@
+@use '../02-tools/mixins' as *;
+
+.th-countdown-banner {
+  position: relative;
+  border-radius: var(--th-radius-card);
+  overflow: hidden;
+  background-color: var(--th-deal-bg, #111827);
+  color: #ffffff;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  @include th-lg {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 44px 48px;
+  }
+}
+
+.th-countdown-banner__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.35;
+}
+
+.th-countdown-banner__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(15, 23, 42, 0.72), rgba(15, 23, 42, 0.35));
+}
+
+.th-countdown-banner__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 560px;
+}
+
+.th-countdown-banner__badge {
+  padding: 4px 12px;
+  border-radius: var(--th-radius-pill);
+  background-color: rgba(255, 255, 255, 0.18);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.th-countdown-banner__title {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.6vw, 2rem);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.th-countdown-banner__desc {
+  margin: 0;
+  font-size: 0.92rem;
+  opacity: 0.9;
+}
+
+.th-countdown-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.th-countdown-banner__coupon {
+  padding: 11px 18px;
+  border-radius: var(--th-radius-btn);
+  border: 1px dashed rgba(255, 255, 255, 0.55);
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 700;
+  transition: background-color 160ms ease;
+
+  @include th-focus-ring;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.22);
+  }
+}
+
+.th-countdown-boxes {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.th-countdown-box {
+  min-width: 68px;
+  padding: 12px 10px;
+  border-radius: var(--th-radius-btn);
+  background-color: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  strong {
+    font-size: 1.35rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+  }
+
+  span {
+    font-size: 0.72rem;
+    opacity: 0.85;
+  }
+}
+
+.th-countdown-boxes--compact .th-countdown-box {
+  min-width: 58px;
+  padding: 8px;
+  background-color: var(--th-surface-alt);
+  border-color: var(--th-border);
+  color: var(--th-text);
+
+  strong {
+    font-size: 1.1rem;
+  }
+}
