@@ -80,6 +80,11 @@
   transition: transform 360ms var(--th-ease);
 }
 
+.th-pdp__main-img--contain {
+  object-fit: contain;
+  padding: 14px;
+}
+
 .th-pdp__zoom-trigger:hover .th-pdp__main-img {
   transform: scale(1.03);
 }
@@ -384,6 +389,33 @@
   flex: 1;
 }
 
+.th-pdp-payments {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--th-border);
+}
+
+.th-pdp-payments__label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--th-muted);
+}
+
+.th-qty-stepper--sm {
+  .th-qty-stepper__btn {
+    width: 32px;
+    height: 32px;
+    font-size: 0.95rem;
+  }
+
+  .th-qty-stepper__val {
+    min-width: 30px;
+    font-size: 0.85rem;
+  }
+}
+
 .th-pdp-tabs {
   margin-top: 28px;
   background-color: var(--th-surface);
@@ -541,23 +573,122 @@
   inset-inline-end: 20px;
 }
 
+/* Sticky Desktop/Tablet Mini Bar on Scroll */
+.th-pdp-mini-bar {
+  display: none;
+
+  @include th-md {
+    display: block;
+    position: fixed;
+    bottom: 0;
+    inset-inline: 0;
+    z-index: 68;
+    background-color: var(--th-surface);
+    border-top: 1px solid var(--th-border);
+    box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.1);
+    padding-block: 10px;
+    transform: translateY(105%);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      transform 240ms var(--th-ease),
+      opacity 220ms ease;
+  }
+}
+
+.th-pdp-mini-bar--visible {
+  @include th-md {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.th-pdp-mini-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.th-pdp-mini-bar__product {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.th-pdp-mini-bar__thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  object-fit: cover;
+  background-color: var(--th-surface-alt);
+  flex-shrink: 0;
+}
+
+.th-pdp-mini-bar__info {
+  min-width: 0;
+}
+
+.th-pdp-mini-bar__title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--th-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 340px;
+}
+
+.th-pdp-mini-bar__price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 0.86rem;
+  color: var(--th-primary);
+}
+
+.th-pdp-mini-bar__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* Sticky Mobile Add-to-Cart + Quantity Bar */
 .th-pdp-sticky-mobile {
   position: fixed;
   bottom: 0;
   inset-inline: 0;
-  z-index: 65;
+  z-index: 66;
   background-color: var(--th-surface);
   border-top: 1px solid var(--th-border);
-  padding: 10px 16px;
+  padding: 10px 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.08);
 
   @include th-md {
     display: none;
   }
+}
+
+.th-pdp-sticky-mobile--above-nav {
+  bottom: var(--th-mobile-nav-h, 64px);
+}
+
+.th-pdp-sticky-mobile__meta {
+  min-width: 0;
+}
+
+.th-pdp-sticky-mobile__controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .th-pdp-sticky-mobile__label {

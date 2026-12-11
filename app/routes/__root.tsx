@@ -80,6 +80,8 @@ function RootComponent() {
   const ctx = getTwilightContext();
   const settings = readThemeSettings(ctx);
   const preset = resolvePreset(settings?.theme_preset);
+  const forceDark = settings?.force_dark_mode === true;
+  const effectivePreset = forceDark ? 'dark' : preset;
 
   const cardRadiusRaw = Number(settings?.card_radius ?? 14);
   const buttonRadiusRaw = Number(settings?.button_radius ?? 10);
@@ -99,8 +101,8 @@ function RootComponent() {
     <html
       lang={ctx.locale}
       dir={ctx.dir}
-      data-th-preset={preset}
-      data-color-scheme={preset === 'dark' ? 'dark' : 'light'}
+      data-th-preset={effectivePreset}
+      data-color-scheme={effectivePreset === 'dark' ? 'dark' : 'light'}
       style={rootStyle}
       suppressHydrationWarning
     >

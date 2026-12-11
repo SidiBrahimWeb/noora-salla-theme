@@ -1,8 +1,10 @@
 @use '../02-tools/mixins' as *;
 
 .th-announcement {
-  background-color: var(--th-primary);
-  color: var(--th-primary-contrast);
+  position: relative;
+  z-index: 62;
+  background-color: var(--th-announcement-bg, var(--th-primary));
+  color: var(--th-announcement-text, var(--th-primary-contrast));
   font-size: 0.81rem;
   font-weight: 500;
   padding-block: 9px;
@@ -10,11 +12,13 @@
 }
 
 .th-announcement__inner {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
   gap: 8px 16px;
+  padding-inline-end: 28px;
 }
 
 .th-announcement__timer {
@@ -46,5 +50,31 @@
 
   &:hover {
     background-color: rgba(255, 255, 255, 0.22);
+  }
+}
+
+.th-announcement__close {
+  position: absolute;
+  inset-inline-end: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  color: inherit;
+  opacity: 0.76;
+  transition:
+    opacity 160ms ease,
+    background-color 160ms ease;
+
+  @include th-focus-ring;
+
+  &:hover {
+    opacity: 1;
+    background-color: rgba(255, 255, 255, 0.16);
   }
 }

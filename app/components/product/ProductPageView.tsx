@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { HookSlot } from '@salla.sa/twilight-theme-engine/hooks';
 import { Link } from '@salla.sa/twilight-theme-engine/common';
 import { useStore } from '@salla.sa/twilight-theme-engine/hooks/useStore';
+import { useTheme } from '@salla.sa/twilight-theme-engine/hooks/useTheme';
 import { product as productApi } from '@salla.sa/twilight-theme-engine/api/product';
 import { SallaComments } from '@salla.sa/twilight-components-react/comments';
 import {
@@ -12,9 +13,17 @@ import {
   sanitizeCustomClass,
 } from '../../lib/salla-cart';
 import { toInternalStorePath } from '../../lib/salla-url';
-import type { SallaProduct, SallaProductOption, SallaProductOptionValue } from '../../lib/types';
+import { extractDropdownValue } from '../../lib/theme-settings';
+import type {
+  NoraThemeSettings,
+  SallaProduct,
+  SallaProductOption,
+  SallaProductOptionValue,
+} from '../../lib/types';
 import { NoraProductCard } from './NoraProductCard';
 import { ProductFeatures } from './ProductFeatures';
+
+const PDP_PAYMENT_METHODS = ['مدى', 'فيزا', 'ماستركارد', 'أبل باي', 'تابي', 'تمارا'];
 
 export interface ProductPageViewProps {
   product: SallaProduct;
@@ -37,8 +46,19 @@ function getRatingInfo(rating: SallaProduct['rating']): { stars: number; count: 
 
 export function ProductPageView({ product, breadcrumbs }: ProductPageViewProps) {
   const store = useStore();
+  const { settings: rawSettings } = useTheme();
+  const settings = rawSettings as NoraThemeSettings | undefined;
   const storeUrl = store?.url;
   const storeUsername = store?.username;
+
+  const enableBreadcrumbs = settings?.enable_breadcrumbs !== false;
+  const imageFit = extractDropdownValue(settings?.pdp_image_fit) === 'contain' ? 'contain' : 'cover';
+  const showStock = settings?.pdp_show_stock !== false;
+  const showBrand = settings?.pdp_show_brand !== false;
+  const showPayments = settings?.pdp_show_payments !== false;
+  const stickyMobileCta = settings?.pdp_sticky_mobile_cta !== false;
+  const stickyMiniBar = settings?.pdp_sticky_mini_bar !== false;
+  const hasMobileAppBar = settings?.enable_mobile_app_bar !== false;
 
   const gallery = useMemo(() => {
     if (Array.isArray(product.images) && product.images.length > 0) {
@@ -77,6 +97,21 @@ export function ProductPageView({ product, breadcrumbs }: ProductPageViewProps) 
   const [activeTab, setActiveTab] = useState<PdpTab>('desc');
   const [adding, setAdding] = useState(false);
   const [added, setAdded] = useState(false);
+  const [showMiniBar, setShowMiniBar] = useState(false);
+
+  // Track scroll for sticky mini bar (SSR-safe: only read window.scrollY in useEffect)
+  useEffect(() => {
+    if (!stickyMiniBar) {
+      setShowMiniBar(false);
+      return;
+    }
+    const onScroll = () => {
+      setShowMiniBar(window.scrollY > 520);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [stickyMiniBar]);
 
   // Close lightbox on Escape & navigate with arrow keys
   useEffect(() => {
@@ -209,38 +244,40 @@ export function ProductPageView({ product, breadcrumbs }: ProductPageViewProps) 
         <HookSlot name="product:single.start" context={{ product }} />
 
         {/* Top Bar & Breadcrumbs */}
-        <div className="th-pdp__top-bar">
-          <nav className="th-breadcrumbs" aria-label="مسار التنقل">
-            <Link to="/">الرئيسية</Link>
-            {breadcrumbs && breadcrumbs.length > 0 ? (
-              breadcrumbs
-                .filter((b) => Boolean(b.title))
-                .map((crumb, idx) => (
-                  <span key={`${crumb.title}-${idx}`} className="th-breadcrumbs__item">
-                    <span aria-hidden="true">/</span>
-                    {crumb.url ? (
-                      <Link to={toInternalStorePath(crumb.url, storeUrl, storeUsername)}>
-                        {crumb.title}
-                      </Link>
-                    ) : (
-                      <span>{crumb.title}</span>
-                    )}
-                  </span>
-                ))
-            ) : categoryName ? (
-              <span className="th-breadcrumbs__item">
-                <span aria-hidden="true">/</span>
-                <span>{categoryName}</span>
-              </span>
-            ) : null}
-            <span aria-hidden="true">/</span>
-            <span className="th-breadcrumbs__current">{product.name}</span>
-          </nav>
+        {enableBreadcrumbs && (
+          <div className="th-pdp__top-bar">
+            <nav className="th-breadcrumbs" aria-label="مسار التنقل">
+              <Link to="/">الرئيسية</Link>
+              {breadcrumbs && breadcrumbs.length > 0 ? (
+                breadcrumbs
+                  .filter((b) => Boolean(b.title))
+                  .map((crumb, idx) => (
+                    <span key={`${crumb.title}-${idx}`} className="th-breadcrumbs__item">
+                      <span aria-hidden="true">/</span>
+                      {crumb.url ? (
+                        <Link to={toInternalStorePath(crumb.url, storeUrl, storeUsername)}>
+                          {crumb.title}
+                        </Link>
+                      ) : (
+                        <span>{crumb.title}</span>
+                      )}
+                    </span>
+                  ))
+              ) : categoryName ? (
+                <span className="th-breadcrumbs__item">
+                  <span aria-hidden="true">/</span>
+                  <span>{categoryName}</span>
+                </span>
+              ) : null}
+              <span aria-hidden="true">/</span>
+              <span className="th-breadcrumbs__current">{product.name}</span>
+            </nav>
 
-          <Link to="/" className="th-btn th-btn--outline th-btn--sm">
-            العودة للرئيسية
-          </Link>
-        </div>
+            <Link to="/" className="th-btn th-btn--outline th-btn--sm">
+              العودة للرئيسية
+            </Link>
+          </div>
+        )}
 
         {/* Main Product Grid */}
         <div className="th-pdp__grid">
@@ -257,7 +294,10 @@ export function ProductPageView({ product, breadcrumbs }: ProductPageViewProps) 
                   <img
                     src={mainImage.url}
                     alt={mainImage.alt}
-                    className="th-pdp__main-img"
+                    className={sanitizeCustomClass(
+                      'th-pdp__main-img',
+                      imageFit === 'contain' && 'th-pdp__main-img--contain',
+                    )}
                     loading="eager"
                     fetchPriority="high"
                   />
@@ -317,15 +357,17 @@ export function ProductPageView({ product, breadcrumbs }: ProductPageViewProps) 
           <div className="th-pdp__buy-box">
             <div className="th-pdp__meta">
               <div className="th-pdp__meta-badges">
-                <span
-                  className={sanitizeCustomClass(
-                    'th-pdp__stock-badge',
-                    isOutOfStock ? 'th-pdp__stock-badge--out' : 'th-pdp__stock-badge--in',
-                  )}
-                >
-                  {isOutOfStock ? 'نفدت الكمية' : 'متوفر للشحن الفوري'}
-                </span>
-                {brandName && <span className="th-pdp__brand-badge">{brandName}</span>}
+                {showStock && (
+                  <span
+                    className={sanitizeCustomClass(
+                      'th-pdp__stock-badge',
+                      isOutOfStock ? 'th-pdp__stock-badge--out' : 'th-pdp__stock-badge--in',
+                    )}
+                  >
+                    {isOutOfStock ? 'نفدت الكمية' : 'متوفر للشحن الفوري'}
+                  </span>
+                )}
+                {showBrand && brandName && <span className="th-pdp__brand-badge">{brandName}</span>}
               </div>
 
               <div className="th-pdp__meta-right">
@@ -464,6 +506,19 @@ export function ProductPageView({ product, breadcrumbs }: ProductPageViewProps) 
                 اشترِ الآن
               </button>
             </div>
+
+            {showPayments && (
+              <div className="th-pdp-payments" aria-label="وسائل الدفع المتاحة">
+                <span className="th-pdp-payments__label">وسائل الدفع المتاحة:</span>
+                <div className="th-payment-badges">
+                  {PDP_PAYMENT_METHODS.map((method) => (
+                    <span key={method} className="th-payment-badge">
+                      {method}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
 
             <HookSlot name="product:single.form.end" context={{ product }} />
           </div>
@@ -643,21 +698,124 @@ export function ProductPageView({ product, breadcrumbs }: ProductPageViewProps) 
         </div>
       )}
 
-      {/* Sticky Mobile Add-to-Cart Bar */}
-      <div className="th-pdp-sticky-mobile">
-        <div>
-          <div className="th-pdp-sticky-mobile__label">الإجمالي</div>
-          <strong>{formatPrice(totalPrice)}</strong>
-        </div>
-        <button
-          type="button"
-          disabled={adding || isOutOfStock}
-          onClick={() => handleAddToCart(false)}
-          className="th-btn th-btn--primary th-btn--sm"
+      {/* Sticky Mini Bar (Desktop/Tablet on scroll) */}
+      {stickyMiniBar && (
+        <div
+          className={sanitizeCustomClass(
+            'th-pdp-mini-bar',
+            showMiniBar && 'th-pdp-mini-bar--visible',
+          )}
+          aria-hidden={!showMiniBar}
         >
-          {isOutOfStock ? 'نفدت الكمية' : adding ? 'جاري الإضافة...' : 'أضف للسلة'}
-        </button>
-      </div>
+          <div className="th-container th-pdp-mini-bar__inner">
+            <div className="th-pdp-mini-bar__product">
+              {mainImage && (
+                <img
+                  src={mainImage.url}
+                  alt={mainImage.alt}
+                  className="th-pdp-mini-bar__thumb"
+                  width={44}
+                  height={44}
+                  loading="lazy"
+                />
+              )}
+              <div className="th-pdp-mini-bar__info">
+                <div className="th-pdp-mini-bar__title">{product.name}</div>
+                <div className="th-pdp-mini-bar__price">
+                  <strong>{formatPrice(totalPrice)}</strong>
+                  {hasDiscount && (
+                    <span className="th-old-price">{formatPrice(regularTotal)}</span>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            <div className="th-pdp-mini-bar__actions">
+              <div className="th-qty-stepper th-qty-stepper--sm" role="group" aria-label="الكمية">
+                <button
+                  type="button"
+                  className="th-qty-stepper__btn"
+                  onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                  disabled={quantity <= 1 || isOutOfStock}
+                  aria-label="تقليل الكمية"
+                >
+                  −
+                </button>
+                <span className="th-qty-stepper__val">{quantity}</span>
+                <button
+                  type="button"
+                  className="th-qty-stepper__btn"
+                  onClick={() => setQuantity((q) => Math.min(99, q + 1))}
+                  disabled={isOutOfStock}
+                  aria-label="زيادة الكمية"
+                >
+                  +
+                </button>
+              </div>
+              <button
+                type="button"
+                disabled={adding || isOutOfStock}
+                onClick={() => handleAddToCart(false)}
+                className="th-btn th-btn--primary th-btn--sm"
+              >
+                {isOutOfStock
+                  ? 'نفدت الكمية'
+                  : adding
+                    ? 'جاري الإضافة...'
+                    : added
+                      ? '✓ تمت الإضافة'
+                      : 'أضف للسلة'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Sticky Mobile Add-to-Cart + Quantity Bar */}
+      {stickyMobileCta && (
+        <div
+          className={sanitizeCustomClass(
+            'th-pdp-sticky-mobile',
+            hasMobileAppBar && 'th-pdp-sticky-mobile--above-nav',
+          )}
+        >
+          <div className="th-pdp-sticky-mobile__meta">
+            <div className="th-pdp-sticky-mobile__label">الإجمالي</div>
+            <strong>{formatPrice(totalPrice)}</strong>
+          </div>
+          <div className="th-pdp-sticky-mobile__controls">
+            <div className="th-qty-stepper th-qty-stepper--sm" role="group" aria-label="الكمية">
+              <button
+                type="button"
+                className="th-qty-stepper__btn"
+                onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                disabled={quantity <= 1 || isOutOfStock}
+                aria-label="تقليل الكمية"
+              >
+                −
+              </button>
+              <span className="th-qty-stepper__val">{quantity}</span>
+              <button
+                type="button"
+                className="th-qty-stepper__btn"
+                onClick={() => setQuantity((q) => Math.min(99, q + 1))}
+                disabled={isOutOfStock}
+                aria-label="زيادة الكمية"
+              >
+                +
+              </button>
+            </div>
+            <button
+              type="button"
+              disabled={adding || isOutOfStock}
+              onClick={() => handleAddToCart(false)}
+              className="th-btn th-btn--primary th-btn--sm"
+            >
+              {isOutOfStock ? 'نفدت الكمية' : adding ? 'جاري الإضافة...' : 'أضف للسلة'}
+            </button>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

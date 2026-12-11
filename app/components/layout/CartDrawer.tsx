@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from '@salla.sa/twilight-theme-engine/common';
 import { useTheme } from '@salla.sa/twilight-theme-engine/hooks/useTheme';
 import {
   extractMoneyAmount,
@@ -173,13 +174,13 @@ export function CartDrawer({ isOpen, cart, onClose }: CartDrawerProps) {
             <span>المجموع الفرعي</span>
             <span>{formatPrice(subtotal, cart.currency)}</span>
           </div>
-          <a
-            href="/cart"
+          <Link
+            to="/cart"
             className="th-btn th-btn--primary th-btn--full"
             onClick={onClose}
           >
             إتمام الطلب الآن
-          </a>
+          </Link>
         </div>
       </aside>
     </>

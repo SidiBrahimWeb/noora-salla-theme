@@ -17,9 +17,11 @@ export function AnnouncementBar() {
   const text = settings?.announcement_text || '';
   const coupon = settings?.announcement_coupon || '';
   const endDateStr = settings?.announcement_end_date || '';
+  const closable = settings?.announcement_closable !== false;
 
   const [remainingSeconds, setRemainingSeconds] = useState<number | null>(null);
   const [copied, setCopied] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
 
   useEffect(() => {
     if (!enabled || !endDateStr) {
@@ -45,7 +47,7 @@ export function AnnouncementBar() {
     };
   }, [enabled, endDateStr]);
 
-  if (!enabled || (!text && !coupon)) {
+  if (!enabled || dismissed || (!text && !coupon)) {
     return null;
   }
 
@@ -79,6 +81,17 @@ export function AnnouncementBar() {
             aria-label={`نسخ كود الخصم ${coupon}`}
           >
             {copied ? `✓ تم نسخ ${coupon}` : `كود الخصم: ${coupon}`}
+          </button>
+        )}
+
+        {closable && (
+          <button
+            type="button"
+            className="th-announcement__close"
+            onClick={() => setDismissed(true)}
+            aria-label="إغلاق الشريط الإعلاني"
+          >
+            ✕
           </button>
         )}
       </div>

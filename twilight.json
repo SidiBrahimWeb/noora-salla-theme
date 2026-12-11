@@ -25,10 +25,10 @@
   ],
   "settings": [
     {
-      "id": "section_appearance_title",
+      "id": "section_general_identity",
       "type": "static",
       "format": "title",
-      "label": "المظهر العام والبطاقات"
+      "label": "1. الخيارات العامة والهوية"
     },
     {
       "id": "theme_preset",
@@ -89,17 +89,17 @@
           "key": "modern"
         },
         {
-          "label": "فخامة هادئة (Luxury Editorial)",
+          "label": "فخامة هادئة (Luxury)",
           "value": "luxury",
           "key": "luxury"
         },
         {
-          "label": "متجر شامل (Marketplace Compact)",
+          "label": "متجر شامل (Marketplace)",
           "value": "marketplace",
           "key": "marketplace"
         },
         {
-          "label": "بطاقة عائمة (Soft Floating)",
+          "label": "بطاقة عائمة (Floating)",
           "value": "floating",
           "key": "floating"
         }
@@ -110,7 +110,7 @@
       "type": "number",
       "format": "number",
       "icon": "sicon-rounded-square",
-      "label": "استدارة البطاقات (بكسل)",
+      "label": "استدارة زوايا البطاقات (بكسل)",
       "description": "درجة استدارة زوايا البطاقات من 0 إلى 28 بكسل.",
       "value": 14,
       "min": 0,
@@ -122,7 +122,7 @@
       "type": "number",
       "format": "number",
       "icon": "sicon-rounded-square",
-      "label": "استدارة الأزرار (بكسل)",
+      "label": "استدارة زوايا الأزرار (بكسل)",
       "description": "درجة استدارة زوايا الأزرار من 0 إلى 30 بكسل.",
       "value": 10,
       "min": 0,
@@ -130,10 +130,518 @@
       "required": false
     },
     {
-      "id": "section_colors_title",
+      "id": "enable_breadcrumbs",
+      "type": "boolean",
+      "format": "switch",
+      "icon": "sicon-route",
+      "label": "تفعيل مسار التنقل (Breadcrumbs) في الصفحات الداخلية",
+      "description": "يظهر مسار التنقل أعلى صفحات الأقسام والمنتجات لسهولة العودة.",
+      "value": true,
+      "selected": true,
+      "required": false
+    },
+    {
+      "id": "section_header_logo",
       "type": "static",
       "format": "title",
-      "label": "الألوان"
+      "label": "2. خيارات الهيدر والشعار"
+    },
+    {
+      "id": "logo_height_desktop",
+      "type": "number",
+      "format": "number",
+      "icon": "sicon-image",
+      "label": "ارتفاع الشعار في الكمبيوتر (بكسل)",
+      "description": "ارتفاع شعار المتجر على الشاشات الكبيرة من 24 إلى 110 بكسل.",
+      "value": 44,
+      "min": 24,
+      "max": 110,
+      "required": false
+    },
+    {
+      "id": "logo_height_mobile",
+      "type": "number",
+      "format": "number",
+      "icon": "sicon-image",
+      "label": "ارتفاع الشعار في الجوال (بكسل)",
+      "description": "ارتفاع شعار المتجر على الجوال من 20 إلى 76 بكسل.",
+      "value": 32,
+      "min": 20,
+      "max": 76,
+      "required": false
+    },
+    {
+      "id": "header_center_logo",
+      "type": "boolean",
+      "format": "switch",
+      "icon": "sicon-align-center",
+      "label": "توسيط الشعار في الهيدر",
+      "description": "وضع شعار المتجر في منتصف شريط التنقل العلوي.",
+      "value": false,
+      "selected": false,
+      "required": false
+    },
+    {
+      "id": "header_is_sticky",
+      "type": "boolean",
+      "format": "switch",
+      "icon": "sicon-pin",
+      "label": "تثبيت الهيدر أعلى الصفحة عند التمرير",
+      "description": "يبقي شريط التنقل العلوي ظاهراً أثناء تصفح الصفحة.",
+      "value": true,
+      "selected": true,
+      "required": false
+    },
+    {
+      "id": "header_transparent_hero",
+      "type": "boolean",
+      "format": "switch",
+      "icon": "sicon-eye",
+      "label": "دمج الهيدر مع العنصر الأول في الرئيسية (شفاف)",
+      "description": "يجعل الهيدر شفافاً فوق البنر الأول في الصفحة الرئيسية ثم يتحول لخلفية صلبة عند التمرير.",
+      "value": false,
+      "selected": false,
+      "required": false
+    },
+    {
+      "id": "header_alt_logo",
+      "type": "string",
+      "format": "image",
+      "icon": "sicon-image",
+      "label": "شعار بديل (يُستخدم مع الهيدر الشفاف أو الوضع الداكن)",
+      "description": "ارفع نسخة فاتحة من الشعار لتظهر بوضوح فوق الخلفيات الداكنة أو الهيدر الشفاف.",
+      "value": "",
+      "required": false
+    },
+    {
+      "id": "section_announcement_bar",
+      "type": "static",
+      "format": "title",
+      "label": "3. الشريط الإعلاني الترويجي أعلى المتجر"
+    },
+    {
+      "id": "announcement_enabled",
+      "type": "boolean",
+      "format": "switch",
+      "icon": "sicon-megaphone",
+      "label": "تفعيل الشريط الإعلاني العلوي",
+      "description": "إظهار شريط العروض وكود الخصم أعلى الهيدر.",
+      "value": true,
+      "selected": true,
+      "required": false
+    },
+    {
+      "id": "announcement_text",
+      "type": "string",
+      "format": "text",
+      "icon": "sicon-type",
+      "label": "نص الإعلان الترويجي",
+      "description": "الرسالة الترويجية التي تظهر في الشريط العلوي.",
+      "value": "عروض نهاية الموسم — شحن مجاني للطلبات فوق 300 ر.س",
+      "required": false
+    },
+    {
+      "id": "announcement_coupon",
+      "type": "string",
+      "format": "text",
+      "icon": "sicon-ticket",
+      "label": "كود الخصم القابل للنسخ (اختياري)",
+      "description": "اتركه فارغاً لإخفاء زر نسخ الكوبون.",
+      "value": "NORA20",
+      "required": false
+    },
+    {
+      "id": "announcement_end_date",
+      "type": "string",
+      "format": "text",
+      "icon": "sicon-clock",
+      "label": "تاريخ انتهاء العرض (ISO) لإظهار العد التنازلي",
+      "description": "اختياري: أدخل تاريخ انتهاء مثل 2026-12-31T23:59:59Z لإظهار العد التنازلي.",
+      "placeholder": "2026-12-31T23:59:59Z",
+      "value": "",
+      "required": false
+    },
+    {
+      "id": "announcement_bg",
+      "type": "string",
+      "format": "color",
+      "icon": "sicon-palette",
+      "label": "لون خلفية الإعلان",
+      "description": "لون خلفية الشريط الإعلاني أعلى المتجر.",
+      "value": "#111827",
+      "required": false
+    },
+    {
+      "id": "announcement_text_color",
+      "type": "string",
+      "format": "color",
+      "icon": "sicon-palette",
+      "label": "لون نص الإعلان",
+      "description": "لون النص والأيقونات داخل الشريط الإعلاني.",
+      "value": "#FFFFFF",
+      "required": false
+    },
+    {
+      "id": "announcement_closable",
+      "type": "boolean",
+      "format": "switch",
+      "icon": "sicon-cancel",
+      "label": "تمكين العميل من إغلاق الشريط الإعلاني",
+      "description": "يعرض زر إغلاق صغير يسمح للزائر بإخفاء الشريط الإعلاني.",
+      "value": true,
+      "selected": true,
+      "required": false
+    },
+    {
+      "id": "section_product_card",
+      "type": "static",
+      "format": "title",
+      "label": "4. خيارات بطاقة المنتج"
+    },
+    {
+      "id": "grid_columns_desktop",
+      "type": "number",
+      "format": "number",
+      "icon": "sicon-layout-grid-rearrange",
+      "label": "عدد المنتجات في الصف الواحد (كمبيوتر)",
+      "description": "اختر عدد الأعمدة في شبكات المنتجات من 2 إلى 6.",
+      "value": 4,
+      "min": 2,
+      "max": 6,
+      "required": false
+    },
+    {
+      "id": "card_image_ratio",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-image",
+      "label": "أبعاد صور المنتجات",
+      "description": "نسبة العرض إلى الارتفاع لصورة المنتج داخل البطاقة.",
+      "source": "Manual",
+      "required": false,
+      "value": "4/5",
+      "selected": [
+        {
+          "label": "عمودي 4:5",
+          "value": "4/5",
+          "key": "4/5"
+        }
+      ],
+      "options": [
+        {
+          "label": "مربع 1:1",
+          "value": "1/1",
+          "key": "1/1"
+        },
+        {
+          "label": "عمودي 4:5",
+          "value": "4/5",
+          "key": "4/5"
+        },
+        {
+          "label": "طولي 3:4",
+          "value": "3/4",
+          "key": "3/4"
+        }
+      ]
+    },
+    {
+      "id": "card_hover_zoom",
+      "type": "boolean",
+      "format": "switch",
+      "icon": "sicon-zoom-in",
+      "label": "تكبير ناعم لصورة المنتج عند التمرير",
+      "description": "تأثير تقريب سلس لصورة المنتج عند وضع المؤشر فوق البطاقة.",
+      "value": true,
+      "selected": true,
+      "required": false
+    },
+    {
+      "id": "card_buttons_mode",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-shopping-bag",
+      "label": "طريقة عرض أزرار بطاقة المنتج",
+      "description": "تحكم في مكان وشكل زر الإضافة للسلة داخل البطاقة.",
+      "source": "Manual",
+      "required": false,
+      "value": "always_below",
+      "selected": [
+        {
+          "label": "عرض ثابت أسفل الصورة",
+          "value": "always_below",
+          "key": "always_below"
+        }
+      ],
+      "options": [
+        {
+          "label": "عرض ثابت أسفل الصورة",
+          "value": "always_below",
+          "key": "always_below"
+        },
+        {
+          "label": "عرض الأزرار على الصورة عند التمرير",
+          "value": "hover_image",
+          "key": "hover_image"
+        },
+        {
+          "label": "زر إضافة سريع مدمج",
+          "value": "compact_icon",
+          "key": "compact_icon"
+        }
+      ]
+    },
+    {
+      "id": "card_show_rating",
+      "type": "boolean",
+      "format": "switch",
+      "icon": "sicon-star",
+      "label": "عرض تقييم النجوم على بطاقة المنتج",
+      "description": "إظهار متوسط التقييم وعدد المراجعات على البطاقة عند توفره.",
+      "value": true,
+      "selected": true,
+      "required": false
+    },
+    {
+      "id": "card_show_discount_badge",
+      "type": "boolean",
+      "format": "switch",
+      "icon": "sicon-discount",
+      "label": "عرض شارة نسبة الخصم",
+      "description": "إظهار شارة التخفيض أعلى صورة المنتج المخفض.",
+      "value": true,
+      "selected": true,
+      "required": false
+    },
+    {
+      "id": "card_mobile_compact",
+      "type": "boolean",
+      "format": "switch",
+      "icon": "sicon-mobile",
+      "label": "عرض منتجين في الصف وتصغير البطاقات في الجوال",
+      "description": "يحسّن تجربة التصفح على الجوال بعرض منتجين متجاورين بمسافات مدمجة.",
+      "value": true,
+      "selected": true,
+      "required": false
+    },
+    {
+      "id": "section_cart_mobile_app",
+      "type": "static",
+      "format": "title",
+      "label": "5. السلة الجانبية ووضع التطبيق في الجوال"
+    },
+    {
+      "id": "enable_cart_drawer",
+      "type": "boolean",
+      "format": "switch",
+      "icon": "sicon-shopping-bag",
+      "label": "تفعيل السلة الجانبية المنبثقة عند الإضافة أو الضغط على السلة",
+      "description": "يفتح سلة جانبية سريعة لمعاينة الطلب وتعديل الكميات دون مغادرة الصفحة.",
+      "value": true,
+      "selected": true,
+      "required": false
+    },
+    {
+      "id": "free_shipping_threshold",
+      "type": "number",
+      "format": "number",
+      "icon": "sicon-shipping-fast",
+      "label": "الحد الأدنى للشحن المجاني",
+      "description": "يظهر كشريط تقدم تفاعلي داخل السلة الجانبية لتحفيز العميل على زيادة قيمة الطلب.",
+      "value": 300,
+      "min": 0,
+      "max": 5000,
+      "required": false
+    },
+    {
+      "id": "enable_mobile_app_bar",
+      "type": "boolean",
+      "format": "switch",
+      "icon": "sicon-mobile",
+      "label": "تفعيل وضع التطبيق في الجوال",
+      "description": "شريط تنقل سفلي ثابت على الجوال: الرئيسية، الأقسام، السلة، المفضلة، حسابي.",
+      "value": true,
+      "selected": true,
+      "required": false
+    },
+    {
+      "id": "section_pdp_options",
+      "type": "static",
+      "format": "title",
+      "label": "6. خيارات صفحة المنتج"
+    },
+    {
+      "id": "pdp_image_fit",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-image",
+      "label": "طريقة عرض صور المنتج",
+      "description": "اختر بين ملء الإطار بالكامل أو إظهار الصورة كاملة بدون قص.",
+      "source": "Manual",
+      "required": false,
+      "value": "cover",
+      "selected": [
+        {
+          "label": "تغطية الإطار",
+          "value": "cover",
+          "key": "cover"
+        }
+      ],
+      "options": [
+        {
+          "label": "تغطية الإطار",
+          "value": "cover",
+          "key": "cover"
+        },
+        {
+          "label": "إظهار الصورة كاملة بدون قص",
+          "value": "contain",
+          "key": "contain"
+        }
+      ]
+    },
+    {
+      "id": "pdp_show_stock",
+      "type": "boolean",
+      "format": "switch",
+      "icon": "sicon-check-circle",
+      "label": "إظهار حالة توفر المنتج (متوفر / نفدت الكمية)",
+      "description": "يعرض شارة واضحة لحالة توفر المخزون أعلى اسم المنتج.",
+      "value": true,
+      "selected": true,
+      "required": false
+    },
+    {
+      "id": "pdp_show_brand",
+      "type": "boolean",
+      "format": "switch",
+      "icon": "sicon-award",
+      "label": "إظهار قسم الماركة التجارية",
+      "description": "يعرض اسم الماركة التجارية للمنتج عند توفره.",
+      "value": true,
+      "selected": true,
+      "required": false
+    },
+    {
+      "id": "pdp_show_payments",
+      "type": "boolean",
+      "format": "switch",
+      "icon": "sicon-credit-card",
+      "label": "عرض وسائل الدفع المتاحة في صفحة المنتج",
+      "description": "يعرض شارات وسائل الدفع والتقسيط المتوفرة لرفع ثقة المشتري.",
+      "value": true,
+      "selected": true,
+      "required": false
+    },
+    {
+      "id": "pdp_sticky_mobile_cta",
+      "type": "boolean",
+      "format": "switch",
+      "icon": "sicon-mobile",
+      "label": "تثبيت زر الإضافة للسلة والكمية أسفل شاشة الجوال",
+      "description": "يبقي زر الشراء والتحكم بالكمية في متناول اليد أثناء تصفح صفحة المنتج على الجوال.",
+      "value": true,
+      "selected": true,
+      "required": false
+    },
+    {
+      "id": "pdp_sticky_mini_bar",
+      "type": "boolean",
+      "format": "switch",
+      "icon": "sicon-pin",
+      "label": "إظهار شريط المنتج المصغر عند التمرير لأسفل الصفحة",
+      "description": "شريط عائم مدمج يعرض صورة المنتج وسعره وزر الإضافة السريعة عند التمرير.",
+      "value": true,
+      "selected": true,
+      "required": false
+    },
+    {
+      "id": "section_footer_options",
+      "type": "static",
+      "format": "title",
+      "label": "7. خيارات الفوتر"
+    },
+    {
+      "id": "footer_show_logo",
+      "type": "boolean",
+      "format": "switch",
+      "icon": "sicon-image",
+      "label": "عرض شعار المتجر في الفوتر",
+      "description": "إظهار شعار المتجر في العمود التعريفي داخل الفوتر.",
+      "value": true,
+      "selected": true,
+      "required": false
+    },
+    {
+      "id": "footer_collapsible_mobile",
+      "type": "boolean",
+      "format": "switch",
+      "icon": "sicon-menu",
+      "label": "عرض قوائم الفوتر كقوائم قابلة للطي (Accordion) في الجوال",
+      "description": "يختصر ارتفاع الفوتر على شاشات الجوال عبر قوائم قابلة للفتح والطي.",
+      "value": true,
+      "selected": true,
+      "required": false
+    },
+    {
+      "id": "footer_show_newsletter",
+      "type": "boolean",
+      "format": "switch",
+      "icon": "sicon-mail",
+      "label": "عرض نموذج الاشتراك في النشرة البريدية",
+      "description": "يتيح للعملاء الاشتراك بالبريد الإلكتروني لاستقبال العروض الجديدة.",
+      "value": true,
+      "selected": true,
+      "required": false
+    },
+    {
+      "id": "footer_newsletter_title",
+      "type": "string",
+      "format": "text",
+      "icon": "sicon-type",
+      "label": "عنوان النشرة البريدية",
+      "description": "النص الترحيبي الظاهر أعلى حقل الاشتراك في النشرة البريدية.",
+      "value": "اشترك في نشرتنا البريدية ليصلك كل جديد",
+      "required": false
+    },
+    {
+      "id": "footer_show_payments",
+      "type": "boolean",
+      "format": "switch",
+      "icon": "sicon-credit-card",
+      "label": "عرض أيقونات وسائل الدفع أسفل الفوتر",
+      "description": "إظهار شارات مدى وفيزا وأبل باي وتابي وتمارا في أسفل الفوتر.",
+      "value": true,
+      "selected": true,
+      "required": false
+    },
+    {
+      "id": "section_colors_dark",
+      "type": "static",
+      "format": "title",
+      "label": "8. الألوان والوضع الداكن"
+    },
+    {
+      "id": "enable_dark_mode_toggle",
+      "type": "boolean",
+      "format": "switch",
+      "icon": "sicon-moon",
+      "label": "إظهار زر التبديل بين الوضع الفاتح والداكن للعملاء في الهيدر",
+      "description": "يتيح للزوار التبديل الفوري بين المظهر الفاتح والداكن مع حفظ اختيارهم.",
+      "value": true,
+      "selected": true,
+      "required": false
+    },
+    {
+      "id": "force_dark_mode",
+      "type": "boolean",
+      "format": "switch",
+      "icon": "sicon-moon",
+      "label": "تثبيت الوضع الداكن افتراضياً للمتجر",
+      "description": "يفعّل الوضع الداكن تلقائياً كوضع افتراضي لجميع الزوار.",
+      "value": false,
+      "selected": false,
+      "required": false
     },
     {
       "id": "color_primary",
@@ -266,10 +774,10 @@
       "required": false
     },
     {
-      "id": "section_typography_title",
+      "id": "section_typography",
       "type": "static",
       "format": "title",
-      "label": "الخطوط والأحجام"
+      "label": "9. الخطوط والأحجام"
     },
     {
       "id": "font_family",
@@ -352,7 +860,7 @@
       ],
       "options": [
         {
-          "label": "صغير",
+          "label": "مدمج",
           "value": "compact",
           "key": "compact"
         },
@@ -369,103 +877,82 @@
       ]
     },
     {
-      "id": "section_header_logo_title",
+      "id": "section_floating_tools",
       "type": "static",
       "format": "title",
-      "label": "الهيدر والشعار"
+      "label": "10. الأدوات العائمة لتحويل المبيعات"
     },
     {
-      "id": "header_is_sticky",
+      "id": "enable_back_to_top",
       "type": "boolean",
       "format": "switch",
-      "icon": "sicon-pin",
-      "label": "تثبيت الهيدر عند التمرير",
-      "description": "يبقي شريط التنقل العلوي ظاهراً أثناء تصفح الصفحة.",
+      "icon": "sicon-arrow-up",
+      "label": "تفعيل زر الرجوع للأعلى",
+      "description": "يظهر زر عائم للعودة السريعة إلى أعلى الصفحة عند التمرير.",
       "value": true,
       "selected": true,
       "required": false
     },
     {
-      "id": "logo_height_desktop",
-      "type": "number",
-      "format": "number",
-      "icon": "sicon-image",
-      "label": "ارتفاع الشعار — الكمبيوتر (بكسل)",
-      "description": "ارتفاع شعار المتجر على الشاشات الكبيرة من 24 إلى 110 بكسل.",
-      "value": 44,
-      "min": 24,
-      "max": 110,
-      "required": false
+      "id": "back_to_top_position",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-move",
+      "label": "مكان زر الرجوع للأعلى",
+      "description": "حدد جهة ظهور زر الرجوع للأعلى على الشاشة.",
+      "source": "Manual",
+      "required": false,
+      "value": "left",
+      "selected": [
+        {
+          "label": "يسار الشاشة",
+          "value": "left",
+          "key": "left"
+        }
+      ],
+      "options": [
+        {
+          "label": "يسار الشاشة",
+          "value": "left",
+          "key": "left"
+        },
+        {
+          "label": "يمين الشاشة",
+          "value": "right",
+          "key": "right"
+        }
+      ]
     },
     {
-      "id": "logo_height_mobile",
-      "type": "number",
-      "format": "number",
-      "icon": "sicon-image",
-      "label": "ارتفاع الشعار — الجوال (بكسل)",
-      "description": "ارتفاع شعار المتجر على الجوال من 20 إلى 76 بكسل.",
-      "value": 32,
-      "min": 20,
-      "max": 76,
-      "required": false
-    },
-    {
-      "id": "section_announcement_shipping_title",
-      "type": "static",
-      "format": "title",
-      "label": "الشريط الإعلاني والشحن المجاني"
-    },
-    {
-      "id": "announcement_enabled",
+      "id": "enable_whatsapp_btn",
       "type": "boolean",
       "format": "switch",
-      "icon": "sicon-megaphone",
-      "label": "تفعيل الشريط الإعلاني العلوي",
-      "description": "إظهار شريط العروض وكود الخصم أعلى الهيدر.",
-      "value": true,
-      "selected": true,
+      "icon": "sicon-whatsapp",
+      "label": "تفعيل زر تواصل واتساب العائم",
+      "description": "يعرض أيقونة واتساب عائمة للتواصل الفوري مع خدمة العملاء.",
+      "value": false,
+      "selected": false,
       "required": false
     },
     {
-      "id": "announcement_text",
+      "id": "whatsapp_number",
       "type": "string",
       "format": "text",
-      "icon": "sicon-type",
-      "label": "نص الشريط الإعلاني",
-      "description": "الرسالة الترويجية التي تظهر في الشريط العلوي.",
-      "value": "عروض نهاية الموسم — شحن مجاني للطلبات فوق 300 ر.س",
-      "required": false
-    },
-    {
-      "id": "announcement_coupon",
-      "type": "string",
-      "format": "text",
-      "icon": "sicon-ticket",
-      "label": "كود الخصم القابل للنسخ",
-      "description": "اتركه فارغاً لإخفاء زر نسخ الكوبون.",
-      "value": "NORA20",
-      "required": false
-    },
-    {
-      "id": "announcement_end_date",
-      "type": "string",
-      "format": "text",
-      "icon": "sicon-clock",
-      "label": "تاريخ انتهاء العرض (ISO)",
-      "description": "اختياري: أدخل تاريخ انتهاء مثل 2026-12-31T23:59:59Z لإظهار العد التنازلي.",
-      "placeholder": "2026-12-31T23:59:59Z",
+      "icon": "sicon-phone",
+      "label": "رقم الواتساب بصيغة دولية",
+      "description": "أدخل الرقم بدون علامة + أو أصفار بادئة (مثال: 966500000000).",
+      "placeholder": "966500000000",
       "value": "",
       "required": false
     },
     {
-      "id": "free_shipping_threshold",
-      "type": "number",
-      "format": "number",
-      "icon": "sicon-shipping-fast",
-      "label": "الحد الأدنى للشحن المجاني",
-      "description": "المبلغ المطلوب لتفعيل شريط التقدم نحو الشحن المجاني في السلة.",
-      "value": 300,
-      "min": 0,
+      "id": "whatsapp_message",
+      "type": "string",
+      "format": "text",
+      "icon": "sicon-chat",
+      "label": "رسالة الواتساب التلقائية",
+      "description": "الرسالة الافتراضية التي تُجهّز للعميل عند فتح محادثة واتساب.",
+      "value": "مرحباً، أود الاستفسار عن أحد المنتجات",
       "required": false
     }
   ],

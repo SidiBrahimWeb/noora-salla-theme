@@ -500,7 +500,8 @@ export function ProductListPage({
       className="container px-2.5 mb-10"
       data-source={isReorder ? 'reorder' : undefined}
     >
-      {theme?.settings?.product_index_show_breadcrumbs !== false && <Breadcrumb page={page} />}
+      {(theme?.settings as Record<string, unknown> | undefined)?.enable_breadcrumbs !== false &&
+        theme?.settings?.product_index_show_breadcrumbs !== false && <Breadcrumb page={page} />}
 
       {/* Twig `brands/single.twig` hooks around the brand header, for apps that target them */}
       {isBrand && <HookSlot name="brands:single.details.start" context={{ brand: source.entity }} />}

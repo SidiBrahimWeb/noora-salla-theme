@@ -4,18 +4,43 @@ import { menu } from '@salla.sa/twilight-theme-engine/api/menu';
 import { Link } from '@salla.sa/twilight-theme-engine/common';
 import { useStore } from '@salla.sa/twilight-theme-engine/hooks/useStore';
 import { useTheme } from '@salla.sa/twilight-theme-engine/hooks/useTheme';
+import { useLocation } from '@salla.sa/twilight-theme-engine/providers';
 import { sanitizeCustomClass } from '../../lib/salla-cart';
 import { toInternalStorePath } from '../../lib/salla-url';
+import { extractImageUrl } from '../../lib/theme-settings';
+import type { NoraThemeSettings } from '../../lib/types';
 
 interface HeaderProps {
   cartCount: number;
+  enableCartDrawer: boolean;
   onOpenCart: () => void;
+  isDark: boolean;
+  showDarkToggle: boolean;
+  onToggleDark: () => void;
 }
 
-export function Header({ cartCount, onOpenCart }: HeaderProps) {
+function isHomePathname(pathname: string): boolean {
+  const clean = pathname.replace(/\/+$/, '') || '/';
+  return clean === '/' || clean === '/ar' || clean === '/en';
+}
+
+export function Header({
+  cartCount,
+  enableCartDrawer,
+  onOpenCart,
+  isDark,
+  showDarkToggle,
+  onToggleDark,
+}: HeaderProps) {
   const store = useStore();
-  const { settings } = useTheme();
+  const { settings: rawSettings } = useTheme();
+  const settings = rawSettings as NoraThemeSettings | undefined;
+  const location = useLocation();
+
   const isSticky = settings?.header_is_sticky !== false;
+  const centerLogo = settings?.header_center_logo === true;
+  const transparentHero = settings?.header_transparent_hero === true;
+  const altLogoUrl = extractImageUrl(settings?.header_alt_logo);
 
   const { data: headerMenu } = useQuery(menu.queries.header());
 
@@ -54,21 +79,29 @@ export function Header({ cartCount, onOpenCart }: HeaderProps) {
           { title: 'العروض', url: '/offers' },
         ];
 
+  const isHome = isHomePathname(location.pathname || '/');
+  const isTransparentActive = transparentHero && isHome && !scrolled && !searchOpen;
+  const activeLogoSrc =
+    (isDark || isTransparentActive) && altLogoUrl ? altLogoUrl : store?.logo || '';
+
   return (
     <header
       className={sanitizeCustomClass(
         'th-header',
         isSticky && 'th-header--sticky',
         scrolled && 'th-header--scrolled',
+        centerLogo && 'th-header--center-logo',
+        transparentHero && isHome && 'th-header--hero-overlay',
+        isTransparentActive && 'th-header--transparent',
       )}
     >
       <div className="th-container th-header__inner">
         <div className="th-header__brand">
           <Link to="/" className="th-logo" aria-label={store?.name || 'الرئيسية'}>
-            {store?.logo ? (
+            {activeLogoSrc ? (
               <img
-                src={store.logo}
-                alt={store.name || 'شعار المتجر'}
+                src={activeLogoSrc}
+                alt={store?.name || 'شعار المتجر'}
                 className="th-logo__img th-header__logo-img"
               />
             ) : (
@@ -116,28 +149,94 @@ export function Header({ cartCount, onOpenCart }: HeaderProps) {
             <span className="th-search-trigger__label">بحث...</span>
           </button>
 
-          <button
-            type="button"
-            className="th-icon-btn th-cart-trigger"
-            onClick={onOpenCart}
-            aria-label={`فتح سلة التسوق (${cartCount})`}
-          >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.9"
-              aria-hidden="true"
+          {showDarkToggle && (
+            <button
+              type="button"
+              className="th-icon-btn th-theme-toggle"
+              onClick={onToggleDark}
+              aria-label={isDark ? 'التبديل إلى الوضع الفاتح' : 'التبديل إلى الوضع الداكن'}
+              aria-pressed={isDark}
+              title={isDark ? 'الوضع الفاتح' : 'الوضع الداكن'}
             >
-              <path d="M6 7h12l-1 13H7L6 7z" />
-              <path d="M9 7V5a3 3 0 0 1 6 0v2" />
-            </svg>
-            <span className="th-badge-count" aria-live="polite">
-              {cartCount}
-            </span>
-          </button>
+              {isDark ? (
+                <svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.9"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                </svg>
+              ) : (
+                <svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.9"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                </svg>
+              )}
+            </button>
+          )}
+
+          {enableCartDrawer ? (
+            <button
+              type="button"
+              className="th-icon-btn th-cart-trigger"
+              onClick={onOpenCart}
+              aria-label={`فتح سلة التسوق (${cartCount})`}
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.9"
+                aria-hidden="true"
+              >
+                <path d="M6 7h12l-1 13H7L6 7z" />
+                <path d="M9 7V5a3 3 0 0 1 6 0v2" />
+              </svg>
+              <span className="th-badge-count" aria-live="polite">
+                {cartCount}
+              </span>
+            </button>
+          ) : (
+            <Link
+              to="/cart"
+              className="th-icon-btn th-cart-trigger"
+              aria-label={`الذهاب إلى سلة التسوق (${cartCount})`}
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.9"
+                aria-hidden="true"
+              >
+                <path d="M6 7h12l-1 13H7L6 7z" />
+                <path d="M9 7V5a3 3 0 0 1 6 0v2" />
+              </svg>
+              <span className="th-badge-count" aria-live="polite">
+                {cartCount}
+              </span>
+            </Link>
+          )}
         </div>
       </div>
 

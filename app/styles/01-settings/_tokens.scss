@@ -32,6 +32,15 @@
   --th-btn-text: var(--th-primary-contrast);
   --th-badge-sale-bg: #be123c;
 
+  /* Announcement Bar */
+  --th-announcement-bg: var(--th-primary);
+  --th-announcement-text: var(--th-primary-contrast);
+
+  /* Product Grid & Card Aspect Ratio */
+  --th-grid-cols: 4;
+  --th-card-ratio: 4 / 5;
+  --th-mobile-nav-h: 64px;
+
   /* Mega Hero Departments Accent */
   --th-hero-dept-bg: var(--th-surface-alt);
   --th-hero-dept-text: var(--th-text);

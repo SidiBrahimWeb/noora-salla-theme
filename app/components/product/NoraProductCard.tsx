@@ -10,7 +10,9 @@ import {
   toggleSallaWishlist,
 } from '../../lib/salla-cart';
 import { toInternalProductPath } from '../../lib/salla-url';
+import { extractDropdownValue } from '../../lib/theme-settings';
 import type {
+  CardButtonsMode,
   NoraThemeSettings,
   ProductCardProps,
   ProductCardStyle,
@@ -29,15 +31,19 @@ function resolveImage(product: ProductCardProps['product']): string {
 }
 
 function resolveCardStyle(raw: unknown): ProductCardStyle {
-  const first = Array.isArray(raw) ? raw[0] : raw;
-  const val =
-    typeof first === 'string'
-      ? first
-      : (first as { value?: string } | undefined)?.value;
+  const val = extractDropdownValue(raw);
   if (val === 'luxury' || val === 'marketplace' || val === 'floating') {
     return val;
   }
   return 'modern';
+}
+
+function resolveButtonsMode(raw: unknown): CardButtonsMode {
+  const val = extractDropdownValue(raw);
+  if (val === 'hover_image' || val === 'compact_icon') {
+    return val;
+  }
+  return 'always_below';
 }
 
 export function NoraProductCard({ product, custom_class }: ProductCardProps) {
@@ -45,6 +51,11 @@ export function NoraProductCard({ product, custom_class }: ProductCardProps) {
   const { settings: rawSettings } = useTheme();
   const settings = rawSettings as NoraThemeSettings | undefined;
   const cardStyle = resolveCardStyle(settings?.product_card_style);
+  const buttonsMode = resolveButtonsMode(settings?.card_buttons_mode);
+  const hoverZoom = settings?.card_hover_zoom !== false;
+  const showRating = settings?.card_show_rating !== false;
+  const showDiscountBadge = settings?.card_show_discount_badge !== false;
+  const mobileCompact = settings?.card_mobile_compact !== false;
 
   const firstOption = Array.isArray(product.options) ? product.options[0] : undefined;
   const optionValues: SallaProductOptionValue[] = Array.isArray(firstOption?.values)
@@ -70,10 +81,13 @@ export function NoraProductCard({ product, custom_class }: ProductCardProps) {
   const discountPct = hasDiscount
     ? Math.round(((regularPrice - activePrice) / regularPrice) * 100)
     : 0;
-  const badgeText =
-    product.promotion_title ||
-    product.badge ||
-    (discountPct > 0 ? (cardStyle === 'marketplace' ? `-${discountPct}%` : `خصم ${discountPct}%`) : '');
+  const discountLabel =
+    showDiscountBadge && discountPct > 0
+      ? cardStyle === 'marketplace'
+        ? `-${discountPct}%`
+        : `خصم ${discountPct}%`
+      : '';
+  const badgeText = product.promotion_title || product.badge || discountLabel;
 
   const isOutOfStock =
     product.is_available === false ||
@@ -81,11 +95,15 @@ export function NoraProductCard({ product, custom_class }: ProductCardProps) {
     product.status === 'out';
 
   const ratingStars = Number(product.rating?.stars);
-  const hasRating = Number.isFinite(ratingStars) && ratingStars > 0;
+  const hasRating = showRating && Number.isFinite(ratingStars) && ratingStars > 0;
   const ratingCount = Number(product.rating?.count ?? 0);
 
   const productPath = toInternalProductPath(product, store?.url, store?.username);
   const imageUrl = resolveImage(product);
+
+  const useHoverOverlayBar = buttonsMode === 'hover_image' || cardStyle === 'floating';
+  const useCompactIcon =
+    !useHoverOverlayBar && (buttonsMode === 'compact_icon' || cardStyle === 'marketplace');
 
   const handleQuickAdd = async () => {
     if (isOutOfStock) return;
@@ -122,7 +140,15 @@ export function NoraProductCard({ product, custom_class }: ProductCardProps) {
 
   return (
     <article
-      className={sanitizeCustomClass('th-product-card', `th-card--${cardStyle}`, custom_class)}
+      className={sanitizeCustomClass(
+        'th-product-card',
+        `th-card--${cardStyle}`,
+        !hoverZoom && 'th-card--no-zoom',
+        useHoverOverlayBar && 'th-card--btn-hover',
+        useCompactIcon && 'th-card--btn-compact',
+        mobileCompact && 'th-card--mobile-compact',
+        custom_class,
+      )}
     >
       <div className="th-product-card__media">
         <Link to={productPath} className="th-product-card__media-link" aria-label={product.name}>
@@ -172,8 +198,8 @@ export function NoraProductCard({ product, custom_class }: ProductCardProps) {
           </svg>
         </button>
 
-        {/* Floating Quick Action Bar (shown in `floating` card style) */}
-        {cardStyle === 'floating' && (
+        {/* Hover / Floating Quick Action Bar */}
+        {useHoverOverlayBar && (
           <div className="th-product-card__float-bar">
             <button
               type="button"
@@ -262,7 +288,7 @@ export function NoraProductCard({ product, custom_class }: ProductCardProps) {
             {hasDiscount && <span className="th-old-price">{formatPrice(regularPrice)}</span>}
           </div>
 
-          {cardStyle === 'marketplace' ? (
+          {useCompactIcon ? (
             <button
               type="button"
               disabled={adding || isOutOfStock}
@@ -289,7 +315,7 @@ export function NoraProductCard({ product, custom_class }: ProductCardProps) {
                 </svg>
               )}
             </button>
-          ) : cardStyle === 'luxury' ? (
+          ) : useHoverOverlayBar ? null : cardStyle === 'luxury' ? (
             <button
               type="button"
               disabled={adding || isOutOfStock}
@@ -298,7 +324,7 @@ export function NoraProductCard({ product, custom_class }: ProductCardProps) {
             >
               {ctaLabel}
             </button>
-          ) : cardStyle === 'floating' ? null : (
+          ) : (
             <button
               type="button"
               disabled={adding || isOutOfStock}
