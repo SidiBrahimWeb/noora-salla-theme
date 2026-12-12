@@ -11,6 +11,7 @@ import {
 } from '../../lib/salla-cart';
 import { toInternalProductPath } from '../../lib/salla-url';
 import type { CustomClassProps, SallaProduct } from '../../lib/types';
+import { SectionWrapper } from './SectionWrapper';
 
 export interface NoraFeaturedProductData extends CustomClassProps {
   product?: unknown;
@@ -143,14 +144,7 @@ export function NoraFeaturedProduct(props: NoraFeaturedProductProps) {
   const parts = remaining !== null && remaining > 0 ? formatTimerParts(remaining) : null;
 
   return (
-    <section
-      className={sanitizeCustomClass(
-        'th-section th-featured-spotlight',
-        config.hide_on_mobile && 'th-hide-mobile',
-        config.custom_class,
-        config.className,
-      )}
-    >
+    <SectionWrapper fields={config} baseClassName="th-section th-featured-spotlight">
       <div className="th-container">
         <div className="th-spotlight-card">
           <div className="th-spotlight-card__gallery">
@@ -259,6 +253,6 @@ export function NoraFeaturedProduct(props: NoraFeaturedProductProps) {
           </div>
         </div>
       </div>
-    </section>
+    </SectionWrapper>
   );
 }

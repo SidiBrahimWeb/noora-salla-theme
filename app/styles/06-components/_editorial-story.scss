@@ -25,7 +25,8 @@
 }
 
 .th-editorial__media {
-  border-radius: var(--th-radius-card);
+  border-radius: var(--sec-radius, var(--th-radius-card));
+  border: 1px solid var(--sec-card-border, transparent);
   overflow: hidden;
   background-color: var(--th-surface-alt);
   aspect-ratio: 4 / 3;
@@ -56,7 +57,7 @@
   font-size: clamp(1.45rem, 2.6vw, 2.15rem);
   font-weight: 800;
   line-height: 1.25;
-  color: var(--th-text);
+  color: var(--sec-text, var(--th-text));
 }
 
 .th-editorial__body {
@@ -94,7 +95,7 @@
   strong {
     font-size: 1.25rem;
     font-weight: 800;
-    color: var(--th-primary);
+    color: var(--sec-accent, var(--th-primary));
   }
 
   span {

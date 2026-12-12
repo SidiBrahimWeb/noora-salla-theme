@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { sanitizeCustomClass } from '../../lib/salla-cart';
 import type { CustomClassProps } from '../../lib/types';
+import { resolveItemsLimit, SectionWrapper } from './SectionWrapper';
 
 export interface FaqItem {
   question: string;
@@ -34,28 +35,14 @@ const DEFAULT_FAQ: FaqItem[] = [
 
 export function NoraFaq(props: NoraFaqProps) {
   const config: NoraFaqData = props.data ?? props;
-  const {
-    eyebrow = 'إجابات سريعة',
-    title = 'الأسئلة الشائعة',
-    items,
-    hide_on_mobile = false,
-    custom_class,
-    className,
-  } = config;
+  const { eyebrow = 'إجابات سريعة', title = 'الأسئلة الشائعة', items } = config;
 
   const [openIndex, setOpenIndex] = useState<number | null>(0);
-  const faqList = items && items.length > 0 ? items : DEFAULT_FAQ;
+  const itemsLimit = resolveItemsLimit(config.items_limit, 8, 1, 12);
+  const faqList = (items && items.length > 0 ? items : DEFAULT_FAQ).slice(0, itemsLimit);
 
   return (
-    <section
-      className={sanitizeCustomClass(
-        'th-section',
-        'th-faq',
-        hide_on_mobile && 'th-hide-mobile',
-        custom_class,
-        className,
-      )}
-    >
+    <SectionWrapper fields={config} baseClassName="th-section th-faq">
       <div className="th-container">
         <div className="th-section__head th-section__head--centered">
           <div className="th-section__head-group th-section__head-group--centered">
@@ -104,6 +91,6 @@ export function NoraFaq(props: NoraFaqProps) {
           })}
         </div>
       </div>
-    </section>
+    </SectionWrapper>
   );
 }

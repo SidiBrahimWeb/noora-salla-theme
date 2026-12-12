@@ -20,8 +20,8 @@
 /* Elevated Categories Sidebar */
 .th-dept-menu {
   background-color: var(--th-surface);
-  border: 1px solid var(--th-border);
-  border-radius: var(--th-radius-card);
+  border: 1px solid var(--sec-card-border, var(--th-border));
+  border-radius: var(--sec-radius, var(--th-radius-card));
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -266,11 +266,11 @@
 /* Main Banner Container */
 .th-hero-mega__main {
   position: relative;
-  border-radius: var(--th-radius-card);
+  border-radius: var(--sec-radius, var(--th-radius-card));
   overflow: hidden;
-  border: 1px solid var(--th-border);
+  border: 1px solid var(--sec-card-border, var(--th-border));
   background:
-    radial-gradient(circle at 18% 20%, var(--th-accent-soft), transparent 52%),
+    radial-gradient(circle at 18% 20%, color-mix(in srgb, var(--sec-accent, var(--th-primary)) 12%, transparent), transparent 52%),
     linear-gradient(135deg, var(--th-surface) 0%, var(--th-surface-alt) 100%);
   min-height: 360px;
   display: flex;
@@ -410,8 +410,8 @@
   align-items: center;
   padding: 4px 12px;
   border-radius: var(--th-radius-pill);
-  background-color: var(--th-accent-soft);
-  color: var(--th-primary);
+  background-color: color-mix(in srgb, var(--sec-accent, var(--th-primary)) 12%, transparent);
+  color: var(--sec-accent, var(--th-primary));
   font-size: 0.78rem;
   font-weight: 700;
 }
@@ -421,7 +421,7 @@
   font-size: calc(clamp(1.6rem, 2.8vw, 2.4rem) * var(--th-heading-scale, 1));
   font-weight: 800;
   line-height: 1.22;
-  color: var(--th-text);
+  color: var(--sec-text, var(--th-text));
   margin: 0;
 }
 
@@ -510,7 +510,7 @@
 
 .th-hero-mega__dot--active {
   width: 24px;
-  background-color: var(--th-primary);
+  background-color: var(--sec-accent, var(--th-primary));
 }
 
 .th-hero-mega__nav-btn {
@@ -567,7 +567,7 @@
 
 .th-mega-promo {
   position: relative;
-  border-radius: var(--th-radius-card);
+  border-radius: var(--sec-radius, var(--th-radius-card));
   overflow: hidden;
   padding: 20px;
   min-height: 170px;
@@ -578,10 +578,10 @@
   color: var(--th-primary-contrast);
   background: linear-gradient(
     135deg,
-    color-mix(in srgb, var(--th-primary) 92%, #0f172a) 0%,
+    color-mix(in srgb, var(--sec-accent, var(--th-primary)) 92%, #0f172a) 0%,
     #0f172a 100%
   );
-  border: 1px solid var(--th-border);
+  border: 1px solid var(--sec-card-border, var(--th-border));
   box-shadow: var(--th-shadow-sm);
   transition: transform 220ms var(--th-ease);
 

@@ -2,10 +2,11 @@
 
 .th-video-banner {
   position: relative;
-  border-radius: var(--th-radius-card);
+  border-radius: var(--sec-radius, var(--th-radius-card));
+  border: 1px solid var(--sec-card-border, transparent);
   overflow: hidden;
   background-color: #0f172a;
-  color: #ffffff;
+  color: var(--sec-text, #ffffff);
   aspect-ratio: 16 / 9;
   min-height: 300px;
   max-height: 560px;
@@ -104,7 +105,7 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background-color: var(--th-primary);
+  background-color: var(--sec-accent, var(--th-primary));
   color: var(--th-primary-contrast);
   display: inline-flex;
   align-items: center;

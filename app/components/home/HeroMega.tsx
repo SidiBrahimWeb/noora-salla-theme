@@ -14,6 +14,7 @@ import type {
   TrustStripItem,
 } from '../../lib/types';
 import { NoraTrustStrip } from './NoraTrustStrip';
+import { SectionWrapper } from './SectionWrapper';
 
 type DropdownItem = string | { value?: string; key?: string; id?: string };
 type DropdownRaw = DropdownItem | DropdownItem[] | undefined;
@@ -212,12 +213,9 @@ export function HeroMega(props: HeroMegaProps) {
     autoplay_speed = 5,
     promos = [],
     trust_items,
-    hide_on_mobile = false,
     hide_sidebar_on_mobile = false,
     hide_promos_on_mobile = false,
     hide_trust_on_mobile = false,
-    custom_class,
-    className,
   } = config;
 
   const store = useStore();
@@ -617,15 +615,9 @@ export function HeroMega(props: HeroMegaProps) {
   const trackOffset = isRTL ? safeIndex * 100 : -safeIndex * 100;
 
   return (
-    <section
-      className={sanitizeCustomClass(
-        'th-hero-stage',
-        'th-hero-mega',
-        `th-hero-mega--mode-${bannerMode}`,
-        hide_on_mobile && 'th-hide-mobile',
-        custom_class,
-        className,
-      )}
+    <SectionWrapper
+      fields={config}
+      baseClassName={`th-hero-stage th-hero-mega th-hero-mega--mode-${bannerMode}`}
     >
       <div className="th-container">
         <div
@@ -985,6 +977,6 @@ export function HeroMega(props: HeroMegaProps) {
           </div>
         </div>
       </div>
-    </section>
+    </SectionWrapper>
   );
 }

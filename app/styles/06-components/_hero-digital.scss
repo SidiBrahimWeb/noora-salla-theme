@@ -2,12 +2,12 @@
 
 .th-hero-digital__box {
   position: relative;
-  border-radius: var(--th-radius-card);
-  border: 1px solid var(--th-border);
+  border-radius: var(--sec-radius, var(--th-radius-card));
+  border: 1px solid var(--sec-card-border, var(--th-border));
   background-color: var(--th-surface);
   background-image:
-    radial-gradient(circle at 18% 18%, var(--th-accent-soft), transparent 45%),
-    radial-gradient(color-mix(in srgb, var(--th-text) 10%, transparent) 1px, transparent 1px);
+    radial-gradient(circle at 18% 18%, color-mix(in srgb, var(--sec-accent, var(--th-primary)) 12%, transparent), transparent 45%),
+    radial-gradient(color-mix(in srgb, var(--sec-text, var(--th-text)) 10%, transparent) 1px, transparent 1px);
   background-size:
     100% 100%,
     22px 22px;
@@ -54,11 +54,12 @@
   font-size: clamp(1.85rem, 3.4vw, 2.75rem);
   font-weight: 800;
   line-height: 1.24;
+  color: var(--sec-text, var(--th-text));
   margin: 0;
 }
 
 .th-hero-digital__grad {
-  color: var(--th-primary);
+  color: var(--sec-accent, var(--th-primary));
 }
 
 .th-hero-digital__checks {
@@ -70,7 +71,7 @@
   gap: 10px 20px;
   font-size: 0.88rem;
   font-weight: 500;
-  color: var(--th-text);
+  color: var(--sec-text, var(--th-text));
 }
 
 .th-hero-digital__check-item {
@@ -83,8 +84,8 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background-color: var(--th-accent-soft);
-  color: var(--th-primary);
+  background-color: color-mix(in srgb, var(--sec-accent, var(--th-primary)) 12%, transparent);
+  color: var(--sec-accent, var(--th-primary));
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -105,8 +106,8 @@
 
 .th-hero-digital__preview {
   background-color: var(--th-surface);
-  border: 1px solid var(--th-border);
-  border-radius: var(--th-radius-card);
+  border: 1px solid var(--sec-card-border, var(--th-border));
+  border-radius: var(--sec-radius, var(--th-radius-card));
   padding: 18px;
   box-shadow: var(--th-shadow-md);
   display: flex;
@@ -134,6 +135,6 @@
 }
 
 .th-hero-digital__preview-price {
-  color: var(--th-primary);
+  color: var(--sec-accent, var(--th-primary));
   font-weight: 800;
 }

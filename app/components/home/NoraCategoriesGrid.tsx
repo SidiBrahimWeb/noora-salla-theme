@@ -6,6 +6,7 @@ import { sanitizeCustomClass } from '../../lib/salla-cart';
 import { toInternalStorePath } from '../../lib/salla-url';
 import { extractDropdownValue, extractImageUrl } from '../../lib/theme-settings';
 import type { CustomClassProps } from '../../lib/types';
+import { resolveItemsLimit, SectionWrapper } from './SectionWrapper';
 
 export interface CategoryShowcaseItem {
   image?: unknown;
@@ -64,24 +65,20 @@ export function NoraCategoriesGrid(props: NoraCategoriesGridProps) {
         }))
       : [];
 
-  const list =
+  const itemsLimit = resolveItemsLimit(config.items_limit, 10, 2, 16);
+
+  const list = (
     sourceChoice === 'manual' && manualItems.length > 0
       ? manualItems
       : autoItems.length > 0
         ? autoItems
         : manualItems.length > 0
           ? manualItems
-          : FALLBACK_CATEGORIES;
+          : FALLBACK_CATEGORIES
+  ).slice(0, itemsLimit);
 
   return (
-    <section
-      className={sanitizeCustomClass(
-        'th-section th-categories-showcase',
-        config.hide_on_mobile && 'th-hide-mobile',
-        config.custom_class,
-        config.className,
-      )}
-    >
+    <SectionWrapper fields={config} baseClassName="th-section th-categories-showcase">
       <div className="th-container">
         {(config.eyebrow || config.title) && (
           <div className="th-section__head">
@@ -121,6 +118,6 @@ export function NoraCategoriesGrid(props: NoraCategoriesGridProps) {
           ))}
         </div>
       </div>
-    </section>
+    </SectionWrapper>
   );
 }

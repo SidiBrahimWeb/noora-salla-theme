@@ -2,19 +2,19 @@
 
 .th-promo-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(var(--sec-cols-mobile, 1), minmax(0, 1fr));
   gap: 18px;
 }
 
 .th-promo-grid--2-cols {
   @include th-md {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--sec-cols-desktop, 2), minmax(0, 1fr));
   }
 }
 
 .th-promo-grid--3-cols {
   @include th-md {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--sec-cols-desktop, 3), minmax(0, 1fr));
   }
 }
 
@@ -33,13 +33,14 @@
 .th-promo-card {
   position: relative;
   min-height: 240px;
-  border-radius: var(--th-radius-card);
+  border-radius: var(--sec-radius, var(--th-radius-card));
+  border: 1px solid var(--sec-card-border, transparent);
   overflow: hidden;
   display: flex;
   align-items: flex-end;
   padding: 24px;
-  color: #ffffff;
-  background-color: var(--th-primary);
+  color: var(--sec-text, #ffffff);
+  background-color: var(--sec-accent, var(--th-primary));
   box-shadow: var(--th-shadow-sm);
   transition:
     transform 240ms var(--th-ease),
@@ -58,7 +59,11 @@
 }
 
 .th-promo-card--gradient {
-  background: linear-gradient(135deg, var(--th-primary), color-mix(in srgb, var(--th-accent) 70%, #0f172a));
+  background: linear-gradient(
+    135deg,
+    var(--sec-accent, var(--th-primary)),
+    color-mix(in srgb, var(--sec-accent, var(--th-accent)) 70%, #0f172a)
+  );
 }
 
 .th-promo-card__media {

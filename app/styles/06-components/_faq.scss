@@ -1,17 +1,21 @@
 @use '../02-tools/mixins' as *;
 
 .th-faq__list {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(var(--sec-cols-mobile, 1), minmax(0, 1fr));
   gap: 12px;
-  max-width: 820px;
+  max-width: 960px;
   margin-inline: auto;
+
+  @include th-md {
+    grid-template-columns: repeat(var(--sec-cols-desktop, 1), minmax(0, 1fr));
+  }
 }
 
 .th-faq__item {
   background-color: var(--th-surface);
-  border: 1px solid var(--th-border);
-  border-radius: var(--th-radius-card);
+  border: 1px solid var(--sec-card-border, var(--th-border));
+  border-radius: var(--sec-radius, var(--th-radius-card));
   overflow: hidden;
   transition:
     border-color 180ms ease,
@@ -19,7 +23,7 @@
 }
 
 .th-faq__item--open {
-  border-color: var(--th-accent-border);
+  border-color: var(--sec-accent, var(--th-accent-border));
   box-shadow: var(--th-shadow-sm);
 }
 
@@ -33,7 +37,7 @@
   font-weight: 700;
   font-size: 0.96rem;
   text-align: start;
-  color: var(--th-text);
+  color: var(--sec-text, var(--th-text));
 
   @include th-focus-ring;
 }
@@ -43,7 +47,7 @@
   height: 28px;
   border-radius: 50%;
   background-color: var(--th-surface-alt);
-  color: var(--th-text);
+  color: var(--sec-text, var(--th-text));
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -56,8 +60,8 @@
 
 .th-faq__item--open .th-faq__icon {
   transform: rotate(45deg);
-  background-color: var(--th-accent-soft);
-  color: var(--th-primary);
+  background-color: color-mix(in srgb, var(--sec-accent, var(--th-primary)) 12%, transparent);
+  color: var(--sec-accent, var(--th-primary));
 }
 
 .th-faq__a {

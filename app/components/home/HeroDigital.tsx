@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { addItemToSallaCart, sanitizeCustomClass } from '../../lib/salla-cart';
 import type { CustomClassProps } from '../../lib/types';
+import { SectionWrapper } from './SectionWrapper';
 
 export interface HeroDigitalData extends CustomClassProps {
   title?: string;
@@ -38,9 +39,6 @@ export function HeroDigital(props: HeroDigitalProps) {
     preview_title,
     preview_price,
     preview_product_id,
-    hide_on_mobile = false,
-    custom_class,
-    className,
   } = config;
 
   const [adding, setAdding] = useState(false);
@@ -63,15 +61,7 @@ export function HeroDigital(props: HeroDigitalProps) {
   };
 
   return (
-    <section
-      className={sanitizeCustomClass(
-        'th-hero-stage',
-        'th-hero-digital',
-        hide_on_mobile && 'th-hide-mobile',
-        custom_class,
-        className,
-      )}
-    >
+    <SectionWrapper fields={config} baseClassName="th-hero-stage th-hero-digital">
       <div className="th-container">
         <div
           className={sanitizeCustomClass(
@@ -156,6 +146,6 @@ export function HeroDigital(props: HeroDigitalProps) {
           )}
         </div>
       </div>
-    </section>
+    </SectionWrapper>
   );
 }

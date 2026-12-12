@@ -4,6 +4,7 @@ import { sanitizeCustomClass } from '../../lib/salla-cart';
 import { toInternalStorePath } from '../../lib/salla-url';
 import { extractDropdownValue, extractImageUrl } from '../../lib/theme-settings';
 import type { CustomClassProps } from '../../lib/types';
+import { SectionWrapper } from './SectionWrapper';
 
 export interface EditorialMetricItem {
   value?: string;
@@ -41,14 +42,7 @@ export function NoraEditorialStory(props: NoraEditorialStoryProps) {
   );
 
   return (
-    <section
-      className={sanitizeCustomClass(
-        'th-section th-editorial-section',
-        config.hide_on_mobile && 'th-hide-mobile',
-        config.custom_class,
-        config.className,
-      )}
-    >
+    <SectionWrapper fields={config} baseClassName="th-section th-editorial-section">
       <div className="th-container">
         <div
           className={sanitizeCustomClass(
@@ -106,6 +100,6 @@ export function NoraEditorialStory(props: NoraEditorialStoryProps) {
           </div>
         </div>
       </div>
-    </section>
+    </SectionWrapper>
   );
 }

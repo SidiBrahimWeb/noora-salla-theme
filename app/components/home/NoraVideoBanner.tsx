@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Link } from '@salla.sa/twilight-theme-engine/common';
 import { useStore } from '@salla.sa/twilight-theme-engine/hooks/useStore';
-import { sanitizeCustomClass } from '../../lib/salla-cart';
 import { toInternalStorePath } from '../../lib/salla-url';
 import { extractImageUrl } from '../../lib/theme-settings';
 import type { CustomClassProps } from '../../lib/types';
+import { SectionWrapper } from './SectionWrapper';
 
 export interface NoraVideoBannerData extends CustomClassProps {
   video_url?: string;
@@ -63,14 +63,7 @@ export function NoraVideoBanner(props: NoraVideoBannerProps) {
   );
 
   return (
-    <section
-      className={sanitizeCustomClass(
-        'th-section th-video-section',
-        config.hide_on_mobile && 'th-hide-mobile',
-        config.custom_class,
-        config.className,
-      )}
-    >
+    <SectionWrapper fields={config} baseClassName="th-section th-video-section">
       <div className="th-container">
         <div className="th-video-banner">
           {playing && video.kind === 'iframe' ? (
@@ -141,6 +134,6 @@ export function NoraVideoBanner(props: NoraVideoBannerProps) {
           )}
         </div>
       </div>
-    </section>
+    </SectionWrapper>
   );
 }

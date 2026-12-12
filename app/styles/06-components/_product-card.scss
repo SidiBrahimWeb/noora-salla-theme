@@ -4,8 +4,8 @@
   flex: 0 0 272px;
   scroll-snap-align: start;
   background-color: var(--th-surface);
-  border: 1px solid var(--th-border);
-  border-radius: var(--th-radius-card);
+  border: 1px solid var(--sec-card-border, var(--th-border));
+  border-radius: var(--sec-radius, var(--th-radius-card));
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -17,7 +17,7 @@
   &:hover {
     transform: translateY(-3px);
     box-shadow: var(--th-shadow-md);
-    border-color: var(--th-accent-border);
+    border-color: var(--sec-accent, var(--th-accent-border));
   }
 }
 

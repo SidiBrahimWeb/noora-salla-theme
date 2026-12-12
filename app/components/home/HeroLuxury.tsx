@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { addItemToSallaCart, sanitizeCustomClass } from '../../lib/salla-cart';
 import type { CustomClassProps } from '../../lib/types';
+import { SectionWrapper } from './SectionWrapper';
 
 export interface HeroLuxuryData extends CustomClassProps {
   badge?: string;
@@ -34,9 +35,6 @@ export function HeroLuxury(props: HeroLuxuryProps) {
     glass_title,
     glass_subtitle,
     glass_product_id,
-    hide_on_mobile = false,
-    custom_class,
-    className,
   } = config;
 
   const [adding, setAdding] = useState(false);
@@ -52,15 +50,7 @@ export function HeroLuxury(props: HeroLuxuryProps) {
   };
 
   return (
-    <section
-      className={sanitizeCustomClass(
-        'th-hero-stage',
-        'th-hero-luxury',
-        hide_on_mobile && 'th-hide-mobile',
-        custom_class,
-        className,
-      )}
-    >
+    <SectionWrapper fields={config} baseClassName="th-hero-stage th-hero-luxury">
       <div className="th-container">
         <div className="th-hero-luxury__box">
           <div className="th-hero-luxury__content">
@@ -124,6 +114,6 @@ export function HeroLuxury(props: HeroLuxuryProps) {
           </div>
         </div>
       </div>
-    </section>
+    </SectionWrapper>
   );
 }

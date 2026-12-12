@@ -2,7 +2,8 @@
 
 .th-hero-cinematic__wrap {
   position: relative;
-  border-radius: var(--th-radius-card);
+  border-radius: var(--sec-radius, var(--th-radius-card));
+  border: 1px solid var(--sec-card-border, transparent);
   overflow: hidden;
   min-height: 440px;
   display: flex;
@@ -10,11 +11,11 @@
   background:
     radial-gradient(
       circle at 80% 25%,
-      color-mix(in srgb, var(--th-primary) 34%, transparent),
+      color-mix(in srgb, var(--sec-accent, var(--th-primary)) 34%, transparent),
       transparent 55%
     ),
     linear-gradient(135deg, #0b0f17 0%, #151e2e 100%);
-  color: #ffffff;
+  color: var(--sec-text, #ffffff);
   box-shadow: var(--th-shadow-md);
 }
 
@@ -71,7 +72,7 @@
   font-size: clamp(1.95rem, 3.8vw, 3.1rem);
   font-weight: 800;
   line-height: 1.2;
-  color: #ffffff;
+  color: var(--sec-text, #ffffff);
   margin: 0;
 }
 

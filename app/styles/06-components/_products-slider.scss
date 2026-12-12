@@ -21,9 +21,9 @@
   @include th-focus-ring;
 
   &:hover {
-    background-color: var(--th-primary);
+    background-color: var(--sec-accent, var(--th-primary));
     color: var(--th-primary-contrast);
-    border-color: var(--th-primary);
+    border-color: var(--sec-accent, var(--th-primary));
   }
 }
 
@@ -55,20 +55,20 @@
   @include th-focus-ring;
 
   &:hover {
-    border-color: var(--th-primary);
-    color: var(--th-text);
+    border-color: var(--sec-accent, var(--th-primary));
+    color: var(--sec-text, var(--th-text));
   }
 }
 
 .th-filter-tab--active {
-  background-color: var(--th-primary);
+  background-color: var(--sec-accent, var(--th-primary));
   color: var(--th-primary-contrast);
-  border-color: var(--th-primary);
+  border-color: var(--sec-accent, var(--th-primary));
 }
 
 .th-product-slider__track {
   display: flex;
-  gap: 18px;
+  gap: 14px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
@@ -78,6 +78,22 @@
 
   &::-webkit-scrollbar {
     display: none;
+  }
+
+  > .th-product-card,
+  > .th-product-skeleton {
+    flex: 0 0 calc((100% - (var(--sec-cols-mobile, 2) - 1) * 14px) / var(--sec-cols-mobile, 2));
+    min-width: 150px;
+  }
+
+  @include th-md {
+    gap: 18px;
+
+    > .th-product-card,
+    > .th-product-skeleton {
+      flex: 0 0 calc((100% - (var(--sec-cols-desktop, 4) - 1) * 18px) / var(--sec-cols-desktop, 4));
+      min-width: 210px;
+    }
   }
 }
 
@@ -89,8 +105,8 @@
   width: 100%;
   padding: 40px 24px;
   text-align: center;
-  border-radius: var(--th-radius-card);
-  border: 1px dashed var(--th-border);
+  border-radius: var(--sec-radius, var(--th-radius-card));
+  border: 1px dashed var(--sec-card-border, var(--th-border));
   background-color: var(--th-surface);
   color: var(--th-muted);
   font-size: 0.9rem;
@@ -99,8 +115,8 @@
 /* Skeleton loading cards */
 .th-product-skeleton {
   flex: 0 0 272px;
-  border-radius: var(--th-radius-card);
-  border: 1px solid var(--th-border);
+  border-radius: var(--sec-radius, var(--th-radius-card));
+  border: 1px solid var(--sec-card-border, var(--th-border));
   background-color: var(--th-surface);
   overflow: hidden;
 }

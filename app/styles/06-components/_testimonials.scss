@@ -2,15 +2,15 @@
 
 .th-reviews-list--grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(var(--sec-cols-mobile, 1), minmax(0, 1fr));
   gap: 18px;
 
   @include th-md {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--sec-cols-desktop, 2), minmax(0, 1fr));
   }
 
   @include th-lg {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--sec-cols-desktop, 3), minmax(0, 1fr));
   }
 }
 
@@ -34,8 +34,8 @@
 
 .th-review-card {
   background-color: var(--th-surface);
-  border: 1px solid var(--th-border);
-  border-radius: var(--th-radius-card);
+  border: 1px solid var(--sec-card-border, var(--th-border));
+  border-radius: var(--sec-radius, var(--th-radius-card));
   padding: 22px;
   display: flex;
   flex-direction: column;
@@ -52,7 +52,7 @@
 .th-review-card__comment {
   margin: 0;
   font-size: 0.9rem;
-  color: var(--th-text);
+  color: var(--sec-text, var(--th-text));
   line-height: 1.7;
   flex: 1;
 }
@@ -85,8 +85,8 @@
 }
 
 .th-review-card__avatar-ph {
-  background-color: var(--th-accent-soft);
-  color: var(--th-primary);
+  background-color: color-mix(in srgb, var(--sec-accent, var(--th-primary)) 12%, transparent);
+  color: var(--sec-accent, var(--th-primary));
   font-weight: 800;
   display: inline-flex;
   align-items: center;
@@ -96,7 +96,7 @@
 .th-review-card__name {
   font-size: 0.88rem;
   font-weight: 700;
-  color: var(--th-text);
+  color: var(--sec-text, var(--th-text));
 }
 
 .th-review-card__role {

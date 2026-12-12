@@ -1305,12 +1305,97 @@
           ]
         },
         {
+          "id": "section_styling_title",
+          "type": "static",
+          "format": "title",
+          "label": "تنسيق القسم (الألوان، التخطيط، والحواف)"
+        },
+        {
+          "id": "section_bg",
+          "type": "string",
+          "format": "color",
+          "label": "لون خلفية القسم",
+          "description": "اتركه فارغاً لاستخدام اللون العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "section_text",
+          "type": "string",
+          "format": "color",
+          "label": "لون النصوص والعناوين في القسم",
+          "description": "اتركه فارغاً لاستخدام لون النصوص العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "section_accent",
+          "type": "string",
+          "format": "color",
+          "label": "لون التمييز والأزرار داخل القسم",
+          "description": "اتركه فارغاً لاستخدام اللون الأساسي العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "section_radius",
+          "type": "number",
+          "format": "number",
+          "label": "استدارة حواف البطاقات والعناصر في القسم (بكسل)",
+          "value": 14,
+          "min": 0,
+          "max": 32,
+          "required": false
+        },
+        {
+          "id": "section_border",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إظهار إطار حدود خفيف حول بطاقات القسم",
+          "value": false,
+          "selected": false,
+          "required": false
+        },
+        {
+          "id": "section_padding_y",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "المسافة الرأسية (الحشوة) أعلى وأسفل القسم",
+          "source": "Manual",
+          "value": "normal",
+          "selected": [
+            {
+              "label": "متوازن",
+              "value": "normal",
+              "key": "normal"
+            }
+          ],
+          "options": [
+            {
+              "label": "مدمج",
+              "value": "compact",
+              "key": "compact"
+            },
+            {
+              "label": "متوازن",
+              "value": "normal",
+              "key": "normal"
+            },
+            {
+              "label": "واسع",
+              "value": "spacious",
+              "key": "spacious"
+            }
+          ]
+        },
+        {
           "id": "hide_on_mobile",
           "type": "boolean",
           "format": "switch",
           "label": "إخفاء هذا القسم في الشاشات الصغيرة (الجوال)",
           "value": false,
-          "selected": false
+          "selected": false,
+          "required": false
         },
         {
           "id": "hide_sidebar_on_mobile",
@@ -1341,7 +1426,8 @@
           "type": "string",
           "format": "text",
           "label": "كلاس CSS إضافي (للمطورين)",
-          "value": ""
+          "value": "",
+          "required": false
         }
       ]
     },
@@ -1420,19 +1506,105 @@
           "label": "معرف المنتج للإضافة السريعة"
         },
         {
+          "id": "section_styling_title",
+          "type": "static",
+          "format": "title",
+          "label": "تنسيق القسم (الألوان، التخطيط، والحواف)"
+        },
+        {
+          "id": "section_bg",
+          "type": "string",
+          "format": "color",
+          "label": "لون خلفية القسم",
+          "description": "اتركه فارغاً لاستخدام اللون العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "section_text",
+          "type": "string",
+          "format": "color",
+          "label": "لون النصوص والعناوين في القسم",
+          "description": "اتركه فارغاً لاستخدام لون النصوص العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "section_accent",
+          "type": "string",
+          "format": "color",
+          "label": "لون التمييز والأزرار داخل القسم",
+          "description": "اتركه فارغاً لاستخدام اللون الأساسي العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "section_radius",
+          "type": "number",
+          "format": "number",
+          "label": "استدارة حواف البطاقات والعناصر في القسم (بكسل)",
+          "value": 14,
+          "min": 0,
+          "max": 32,
+          "required": false
+        },
+        {
+          "id": "section_border",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إظهار إطار حدود خفيف حول بطاقات القسم",
+          "value": false,
+          "selected": false,
+          "required": false
+        },
+        {
+          "id": "section_padding_y",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "المسافة الرأسية (الحشوة) أعلى وأسفل القسم",
+          "source": "Manual",
+          "value": "normal",
+          "selected": [
+            {
+              "label": "متوازن",
+              "value": "normal",
+              "key": "normal"
+            }
+          ],
+          "options": [
+            {
+              "label": "مدمج",
+              "value": "compact",
+              "key": "compact"
+            },
+            {
+              "label": "متوازن",
+              "value": "normal",
+              "key": "normal"
+            },
+            {
+              "label": "واسع",
+              "value": "spacious",
+              "key": "spacious"
+            }
+          ]
+        },
+        {
           "id": "hide_on_mobile",
           "type": "boolean",
           "format": "switch",
           "label": "إخفاء هذا القسم في الشاشات الصغيرة (الجوال)",
           "value": false,
-          "selected": false
+          "selected": false,
+          "required": false
         },
         {
           "id": "custom_class",
           "type": "string",
           "format": "text",
           "label": "كلاس CSS إضافي (للمطورين)",
-          "value": ""
+          "value": "",
+          "required": false
         }
       ]
     },
@@ -1501,19 +1673,105 @@
           ]
         },
         {
+          "id": "section_styling_title",
+          "type": "static",
+          "format": "title",
+          "label": "تنسيق القسم (الألوان، التخطيط، والحواف)"
+        },
+        {
+          "id": "section_bg",
+          "type": "string",
+          "format": "color",
+          "label": "لون خلفية القسم",
+          "description": "اتركه فارغاً لاستخدام اللون العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "section_text",
+          "type": "string",
+          "format": "color",
+          "label": "لون النصوص والعناوين في القسم",
+          "description": "اتركه فارغاً لاستخدام لون النصوص العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "section_accent",
+          "type": "string",
+          "format": "color",
+          "label": "لون التمييز والأزرار داخل القسم",
+          "description": "اتركه فارغاً لاستخدام اللون الأساسي العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "section_radius",
+          "type": "number",
+          "format": "number",
+          "label": "استدارة حواف البطاقات والعناصر في القسم (بكسل)",
+          "value": 14,
+          "min": 0,
+          "max": 32,
+          "required": false
+        },
+        {
+          "id": "section_border",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إظهار إطار حدود خفيف حول بطاقات القسم",
+          "value": false,
+          "selected": false,
+          "required": false
+        },
+        {
+          "id": "section_padding_y",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "المسافة الرأسية (الحشوة) أعلى وأسفل القسم",
+          "source": "Manual",
+          "value": "normal",
+          "selected": [
+            {
+              "label": "متوازن",
+              "value": "normal",
+              "key": "normal"
+            }
+          ],
+          "options": [
+            {
+              "label": "مدمج",
+              "value": "compact",
+              "key": "compact"
+            },
+            {
+              "label": "متوازن",
+              "value": "normal",
+              "key": "normal"
+            },
+            {
+              "label": "واسع",
+              "value": "spacious",
+              "key": "spacious"
+            }
+          ]
+        },
+        {
           "id": "hide_on_mobile",
           "type": "boolean",
           "format": "switch",
           "label": "إخفاء هذا القسم في الشاشات الصغيرة (الجوال)",
           "value": false,
-          "selected": false
+          "selected": false,
+          "required": false
         },
         {
           "id": "custom_class",
           "type": "string",
           "format": "text",
           "label": "كلاس CSS إضافي (للمطورين)",
-          "value": ""
+          "value": "",
+          "required": false
         }
       ]
     },
@@ -1607,19 +1865,105 @@
           "label": "معرف المنتج للإضافة السريعة"
         },
         {
+          "id": "section_styling_title",
+          "type": "static",
+          "format": "title",
+          "label": "تنسيق القسم (الألوان، التخطيط، والحواف)"
+        },
+        {
+          "id": "section_bg",
+          "type": "string",
+          "format": "color",
+          "label": "لون خلفية القسم",
+          "description": "اتركه فارغاً لاستخدام اللون العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "section_text",
+          "type": "string",
+          "format": "color",
+          "label": "لون النصوص والعناوين في القسم",
+          "description": "اتركه فارغاً لاستخدام لون النصوص العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "section_accent",
+          "type": "string",
+          "format": "color",
+          "label": "لون التمييز والأزرار داخل القسم",
+          "description": "اتركه فارغاً لاستخدام اللون الأساسي العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "section_radius",
+          "type": "number",
+          "format": "number",
+          "label": "استدارة حواف البطاقات والعناصر في القسم (بكسل)",
+          "value": 14,
+          "min": 0,
+          "max": 32,
+          "required": false
+        },
+        {
+          "id": "section_border",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إظهار إطار حدود خفيف حول بطاقات القسم",
+          "value": false,
+          "selected": false,
+          "required": false
+        },
+        {
+          "id": "section_padding_y",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "المسافة الرأسية (الحشوة) أعلى وأسفل القسم",
+          "source": "Manual",
+          "value": "normal",
+          "selected": [
+            {
+              "label": "متوازن",
+              "value": "normal",
+              "key": "normal"
+            }
+          ],
+          "options": [
+            {
+              "label": "مدمج",
+              "value": "compact",
+              "key": "compact"
+            },
+            {
+              "label": "متوازن",
+              "value": "normal",
+              "key": "normal"
+            },
+            {
+              "label": "واسع",
+              "value": "spacious",
+              "key": "spacious"
+            }
+          ]
+        },
+        {
           "id": "hide_on_mobile",
           "type": "boolean",
           "format": "switch",
           "label": "إخفاء هذا القسم في الشاشات الصغيرة (الجوال)",
           "value": false,
-          "selected": false
+          "selected": false,
+          "required": false
         },
         {
           "id": "custom_class",
           "type": "string",
           "format": "text",
           "label": "كلاس CSS إضافي (للمطورين)",
-          "value": ""
+          "value": "",
+          "required": false
         }
       ]
     },
@@ -1708,15 +2052,6 @@
           "required": false
         },
         {
-          "id": "limit",
-          "type": "number",
-          "format": "number",
-          "label": "عدد المنتجات",
-          "value": 8,
-          "min": 4,
-          "max": 16
-        },
-        {
           "id": "show_tabs",
           "type": "boolean",
           "format": "switch",
@@ -1725,19 +2060,152 @@
           "selected": true
         },
         {
+          "id": "section_styling_title",
+          "type": "static",
+          "format": "title",
+          "label": "تنسيق القسم (الألوان، التخطيط، والحواف)"
+        },
+        {
+          "id": "section_bg",
+          "type": "string",
+          "format": "color",
+          "label": "لون خلفية القسم",
+          "description": "اتركه فارغاً لاستخدام اللون العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "section_text",
+          "type": "string",
+          "format": "color",
+          "label": "لون النصوص والعناوين في القسم",
+          "description": "اتركه فارغاً لاستخدام لون النصوص العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "section_accent",
+          "type": "string",
+          "format": "color",
+          "label": "لون التمييز والأزرار داخل القسم",
+          "description": "اتركه فارغاً لاستخدام اللون الأساسي العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "items_limit",
+          "type": "number",
+          "format": "number",
+          "label": "الحد الأقصى لعدد العناصر المعروضة",
+          "value": 8,
+          "min": 2,
+          "max": 16,
+          "required": false
+        },
+        {
+          "id": "columns_desktop",
+          "type": "number",
+          "format": "number",
+          "label": "عدد الأعمدة في الكمبيوتر",
+          "value": 4,
+          "min": 1,
+          "max": 6,
+          "required": false
+        },
+        {
+          "id": "columns_mobile",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "عدد الأعمدة في الجوال",
+          "source": "Manual",
+          "value": "2",
+          "selected": [
+            {
+              "label": "عمودان",
+              "value": "2",
+              "key": "2"
+            }
+          ],
+          "options": [
+            {
+              "label": "عمود واحد",
+              "value": "1",
+              "key": "1"
+            },
+            {
+              "label": "عمودان",
+              "value": "2",
+              "key": "2"
+            }
+          ]
+        },
+        {
+          "id": "section_radius",
+          "type": "number",
+          "format": "number",
+          "label": "استدارة حواف البطاقات والعناصر في القسم (بكسل)",
+          "value": 14,
+          "min": 0,
+          "max": 32,
+          "required": false
+        },
+        {
+          "id": "section_border",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إظهار إطار حدود خفيف حول بطاقات القسم",
+          "value": false,
+          "selected": false,
+          "required": false
+        },
+        {
+          "id": "section_padding_y",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "المسافة الرأسية (الحشوة) أعلى وأسفل القسم",
+          "source": "Manual",
+          "value": "normal",
+          "selected": [
+            {
+              "label": "متوازن",
+              "value": "normal",
+              "key": "normal"
+            }
+          ],
+          "options": [
+            {
+              "label": "مدمج",
+              "value": "compact",
+              "key": "compact"
+            },
+            {
+              "label": "متوازن",
+              "value": "normal",
+              "key": "normal"
+            },
+            {
+              "label": "واسع",
+              "value": "spacious",
+              "key": "spacious"
+            }
+          ]
+        },
+        {
           "id": "hide_on_mobile",
           "type": "boolean",
           "format": "switch",
           "label": "إخفاء هذا القسم في الشاشات الصغيرة (الجوال)",
           "value": false,
-          "selected": false
+          "selected": false,
+          "required": false
         },
         {
           "id": "custom_class",
           "type": "string",
           "format": "text",
           "label": "كلاس CSS إضافي (للمطورين)",
-          "value": ""
+          "value": "",
+          "required": false
         }
       ]
     },
@@ -1775,19 +2243,152 @@
           ]
         },
         {
+          "id": "section_styling_title",
+          "type": "static",
+          "format": "title",
+          "label": "تنسيق القسم (الألوان، التخطيط، والحواف)"
+        },
+        {
+          "id": "section_bg",
+          "type": "string",
+          "format": "color",
+          "label": "لون خلفية القسم",
+          "description": "اتركه فارغاً لاستخدام اللون العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "section_text",
+          "type": "string",
+          "format": "color",
+          "label": "لون النصوص والعناوين في القسم",
+          "description": "اتركه فارغاً لاستخدام لون النصوص العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "section_accent",
+          "type": "string",
+          "format": "color",
+          "label": "لون التمييز والأزرار داخل القسم",
+          "description": "اتركه فارغاً لاستخدام اللون الأساسي العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "items_limit",
+          "type": "number",
+          "format": "number",
+          "label": "الحد الأقصى لعدد العناصر المعروضة",
+          "value": 5,
+          "min": 1,
+          "max": 5,
+          "required": false
+        },
+        {
+          "id": "columns_desktop",
+          "type": "number",
+          "format": "number",
+          "label": "عدد الأعمدة في الكمبيوتر",
+          "value": 5,
+          "min": 1,
+          "max": 6,
+          "required": false
+        },
+        {
+          "id": "columns_mobile",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "عدد الأعمدة في الجوال",
+          "source": "Manual",
+          "value": "2",
+          "selected": [
+            {
+              "label": "عمودان",
+              "value": "2",
+              "key": "2"
+            }
+          ],
+          "options": [
+            {
+              "label": "عمود واحد",
+              "value": "1",
+              "key": "1"
+            },
+            {
+              "label": "عمودان",
+              "value": "2",
+              "key": "2"
+            }
+          ]
+        },
+        {
+          "id": "section_radius",
+          "type": "number",
+          "format": "number",
+          "label": "استدارة حواف البطاقات والعناصر في القسم (بكسل)",
+          "value": 14,
+          "min": 0,
+          "max": 32,
+          "required": false
+        },
+        {
+          "id": "section_border",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إظهار إطار حدود خفيف حول بطاقات القسم",
+          "value": false,
+          "selected": false,
+          "required": false
+        },
+        {
+          "id": "section_padding_y",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "المسافة الرأسية (الحشوة) أعلى وأسفل القسم",
+          "source": "Manual",
+          "value": "normal",
+          "selected": [
+            {
+              "label": "متوازن",
+              "value": "normal",
+              "key": "normal"
+            }
+          ],
+          "options": [
+            {
+              "label": "مدمج",
+              "value": "compact",
+              "key": "compact"
+            },
+            {
+              "label": "متوازن",
+              "value": "normal",
+              "key": "normal"
+            },
+            {
+              "label": "واسع",
+              "value": "spacious",
+              "key": "spacious"
+            }
+          ]
+        },
+        {
           "id": "hide_on_mobile",
           "type": "boolean",
           "format": "switch",
           "label": "إخفاء هذا القسم في الشاشات الصغيرة (الجوال)",
           "value": false,
-          "selected": false
+          "selected": false,
+          "required": false
         },
         {
           "id": "custom_class",
           "type": "string",
           "format": "text",
           "label": "كلاس CSS إضافي (للمطورين)",
-          "value": ""
+          "value": "",
+          "required": false
         }
       ]
     },
@@ -1833,19 +2434,152 @@
           ]
         },
         {
+          "id": "section_styling_title",
+          "type": "static",
+          "format": "title",
+          "label": "تنسيق القسم (الألوان، التخطيط، والحواف)"
+        },
+        {
+          "id": "section_bg",
+          "type": "string",
+          "format": "color",
+          "label": "لون خلفية القسم",
+          "description": "اتركه فارغاً لاستخدام اللون العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "section_text",
+          "type": "string",
+          "format": "color",
+          "label": "لون النصوص والعناوين في القسم",
+          "description": "اتركه فارغاً لاستخدام لون النصوص العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "section_accent",
+          "type": "string",
+          "format": "color",
+          "label": "لون التمييز والأزرار داخل القسم",
+          "description": "اتركه فارغاً لاستخدام اللون الأساسي العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "items_limit",
+          "type": "number",
+          "format": "number",
+          "label": "الحد الأقصى لعدد العناصر المعروضة",
+          "value": 8,
+          "min": 1,
+          "max": 12,
+          "required": false
+        },
+        {
+          "id": "columns_desktop",
+          "type": "number",
+          "format": "number",
+          "label": "عدد الأعمدة في الكمبيوتر",
+          "value": 1,
+          "min": 1,
+          "max": 6,
+          "required": false
+        },
+        {
+          "id": "columns_mobile",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "عدد الأعمدة في الجوال",
+          "source": "Manual",
+          "value": "1",
+          "selected": [
+            {
+              "label": "عمود واحد",
+              "value": "1",
+              "key": "1"
+            }
+          ],
+          "options": [
+            {
+              "label": "عمود واحد",
+              "value": "1",
+              "key": "1"
+            },
+            {
+              "label": "عمودان",
+              "value": "2",
+              "key": "2"
+            }
+          ]
+        },
+        {
+          "id": "section_radius",
+          "type": "number",
+          "format": "number",
+          "label": "استدارة حواف البطاقات والعناصر في القسم (بكسل)",
+          "value": 14,
+          "min": 0,
+          "max": 32,
+          "required": false
+        },
+        {
+          "id": "section_border",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إظهار إطار حدود خفيف حول بطاقات القسم",
+          "value": false,
+          "selected": false,
+          "required": false
+        },
+        {
+          "id": "section_padding_y",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "المسافة الرأسية (الحشوة) أعلى وأسفل القسم",
+          "source": "Manual",
+          "value": "normal",
+          "selected": [
+            {
+              "label": "متوازن",
+              "value": "normal",
+              "key": "normal"
+            }
+          ],
+          "options": [
+            {
+              "label": "مدمج",
+              "value": "compact",
+              "key": "compact"
+            },
+            {
+              "label": "متوازن",
+              "value": "normal",
+              "key": "normal"
+            },
+            {
+              "label": "واسع",
+              "value": "spacious",
+              "key": "spacious"
+            }
+          ]
+        },
+        {
           "id": "hide_on_mobile",
           "type": "boolean",
           "format": "switch",
           "label": "إخفاء هذا القسم في الشاشات الصغيرة (الجوال)",
           "value": false,
-          "selected": false
+          "selected": false,
+          "required": false
         },
         {
           "id": "custom_class",
           "type": "string",
           "format": "text",
           "label": "كلاس CSS إضافي (للمطورين)",
-          "value": ""
+          "value": "",
+          "required": false
         }
       ]
     },
@@ -1963,19 +2697,152 @@
           ]
         },
         {
+          "id": "section_styling_title",
+          "type": "static",
+          "format": "title",
+          "label": "تنسيق القسم (الألوان، التخطيط، والحواف)"
+        },
+        {
+          "id": "section_bg",
+          "type": "string",
+          "format": "color",
+          "label": "لون خلفية القسم",
+          "description": "اتركه فارغاً لاستخدام اللون العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "section_text",
+          "type": "string",
+          "format": "color",
+          "label": "لون النصوص والعناوين في القسم",
+          "description": "اتركه فارغاً لاستخدام لون النصوص العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "section_accent",
+          "type": "string",
+          "format": "color",
+          "label": "لون التمييز والأزرار داخل القسم",
+          "description": "اتركه فارغاً لاستخدام اللون الأساسي العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "items_limit",
+          "type": "number",
+          "format": "number",
+          "label": "الحد الأقصى لعدد العناصر المعروضة",
+          "value": 10,
+          "min": 2,
+          "max": 16,
+          "required": false
+        },
+        {
+          "id": "columns_desktop",
+          "type": "number",
+          "format": "number",
+          "label": "عدد الأعمدة في الكمبيوتر",
+          "value": 4,
+          "min": 1,
+          "max": 6,
+          "required": false
+        },
+        {
+          "id": "columns_mobile",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "عدد الأعمدة في الجوال",
+          "source": "Manual",
+          "value": "2",
+          "selected": [
+            {
+              "label": "عمودان",
+              "value": "2",
+              "key": "2"
+            }
+          ],
+          "options": [
+            {
+              "label": "عمود واحد",
+              "value": "1",
+              "key": "1"
+            },
+            {
+              "label": "عمودان",
+              "value": "2",
+              "key": "2"
+            }
+          ]
+        },
+        {
+          "id": "section_radius",
+          "type": "number",
+          "format": "number",
+          "label": "استدارة حواف البطاقات والعناصر في القسم (بكسل)",
+          "value": 14,
+          "min": 0,
+          "max": 32,
+          "required": false
+        },
+        {
+          "id": "section_border",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إظهار إطار حدود خفيف حول بطاقات القسم",
+          "value": false,
+          "selected": false,
+          "required": false
+        },
+        {
+          "id": "section_padding_y",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "المسافة الرأسية (الحشوة) أعلى وأسفل القسم",
+          "source": "Manual",
+          "value": "normal",
+          "selected": [
+            {
+              "label": "متوازن",
+              "value": "normal",
+              "key": "normal"
+            }
+          ],
+          "options": [
+            {
+              "label": "مدمج",
+              "value": "compact",
+              "key": "compact"
+            },
+            {
+              "label": "متوازن",
+              "value": "normal",
+              "key": "normal"
+            },
+            {
+              "label": "واسع",
+              "value": "spacious",
+              "key": "spacious"
+            }
+          ]
+        },
+        {
           "id": "hide_on_mobile",
           "type": "boolean",
           "format": "switch",
           "label": "إخفاء هذا القسم في الشاشات الصغيرة (الجوال)",
           "value": false,
-          "selected": false
+          "selected": false,
+          "required": false
         },
         {
           "id": "custom_class",
           "type": "string",
           "format": "text",
           "label": "كلاس CSS إضافي (للمطورين)",
-          "value": ""
+          "value": "",
+          "required": false
         }
       ]
     },
@@ -2085,19 +2952,152 @@
           ]
         },
         {
+          "id": "section_styling_title",
+          "type": "static",
+          "format": "title",
+          "label": "تنسيق القسم (الألوان، التخطيط، والحواف)"
+        },
+        {
+          "id": "section_bg",
+          "type": "string",
+          "format": "color",
+          "label": "لون خلفية القسم",
+          "description": "اتركه فارغاً لاستخدام اللون العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "section_text",
+          "type": "string",
+          "format": "color",
+          "label": "لون النصوص والعناوين في القسم",
+          "description": "اتركه فارغاً لاستخدام لون النصوص العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "section_accent",
+          "type": "string",
+          "format": "color",
+          "label": "لون التمييز والأزرار داخل القسم",
+          "description": "اتركه فارغاً لاستخدام اللون الأساسي العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "items_limit",
+          "type": "number",
+          "format": "number",
+          "label": "الحد الأقصى لعدد العناصر المعروضة",
+          "value": 4,
+          "min": 1,
+          "max": 6,
+          "required": false
+        },
+        {
+          "id": "columns_desktop",
+          "type": "number",
+          "format": "number",
+          "label": "عدد الأعمدة في الكمبيوتر",
+          "value": 2,
+          "min": 1,
+          "max": 6,
+          "required": false
+        },
+        {
+          "id": "columns_mobile",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "عدد الأعمدة في الجوال",
+          "source": "Manual",
+          "value": "1",
+          "selected": [
+            {
+              "label": "عمود واحد",
+              "value": "1",
+              "key": "1"
+            }
+          ],
+          "options": [
+            {
+              "label": "عمود واحد",
+              "value": "1",
+              "key": "1"
+            },
+            {
+              "label": "عمودان",
+              "value": "2",
+              "key": "2"
+            }
+          ]
+        },
+        {
+          "id": "section_radius",
+          "type": "number",
+          "format": "number",
+          "label": "استدارة حواف البطاقات والعناصر في القسم (بكسل)",
+          "value": 14,
+          "min": 0,
+          "max": 32,
+          "required": false
+        },
+        {
+          "id": "section_border",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إظهار إطار حدود خفيف حول بطاقات القسم",
+          "value": false,
+          "selected": false,
+          "required": false
+        },
+        {
+          "id": "section_padding_y",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "المسافة الرأسية (الحشوة) أعلى وأسفل القسم",
+          "source": "Manual",
+          "value": "normal",
+          "selected": [
+            {
+              "label": "متوازن",
+              "value": "normal",
+              "key": "normal"
+            }
+          ],
+          "options": [
+            {
+              "label": "مدمج",
+              "value": "compact",
+              "key": "compact"
+            },
+            {
+              "label": "متوازن",
+              "value": "normal",
+              "key": "normal"
+            },
+            {
+              "label": "واسع",
+              "value": "spacious",
+              "key": "spacious"
+            }
+          ]
+        },
+        {
           "id": "hide_on_mobile",
           "type": "boolean",
           "format": "switch",
           "label": "إخفاء هذا القسم في الشاشات الصغيرة (الجوال)",
           "value": false,
-          "selected": false
+          "selected": false,
+          "required": false
         },
         {
           "id": "custom_class",
           "type": "string",
           "format": "text",
           "label": "كلاس CSS إضافي (للمطورين)",
-          "value": ""
+          "value": "",
+          "required": false
         }
       ]
     },
@@ -2167,19 +3167,105 @@
           "value": "أضف للسلة الآن"
         },
         {
+          "id": "section_styling_title",
+          "type": "static",
+          "format": "title",
+          "label": "تنسيق القسم (الألوان، التخطيط، والحواف)"
+        },
+        {
+          "id": "section_bg",
+          "type": "string",
+          "format": "color",
+          "label": "لون خلفية القسم",
+          "description": "اتركه فارغاً لاستخدام اللون العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "section_text",
+          "type": "string",
+          "format": "color",
+          "label": "لون النصوص والعناوين في القسم",
+          "description": "اتركه فارغاً لاستخدام لون النصوص العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "section_accent",
+          "type": "string",
+          "format": "color",
+          "label": "لون التمييز والأزرار داخل القسم",
+          "description": "اتركه فارغاً لاستخدام اللون الأساسي العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "section_radius",
+          "type": "number",
+          "format": "number",
+          "label": "استدارة حواف البطاقات والعناصر في القسم (بكسل)",
+          "value": 14,
+          "min": 0,
+          "max": 32,
+          "required": false
+        },
+        {
+          "id": "section_border",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إظهار إطار حدود خفيف حول بطاقات القسم",
+          "value": false,
+          "selected": false,
+          "required": false
+        },
+        {
+          "id": "section_padding_y",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "المسافة الرأسية (الحشوة) أعلى وأسفل القسم",
+          "source": "Manual",
+          "value": "normal",
+          "selected": [
+            {
+              "label": "متوازن",
+              "value": "normal",
+              "key": "normal"
+            }
+          ],
+          "options": [
+            {
+              "label": "مدمج",
+              "value": "compact",
+              "key": "compact"
+            },
+            {
+              "label": "متوازن",
+              "value": "normal",
+              "key": "normal"
+            },
+            {
+              "label": "واسع",
+              "value": "spacious",
+              "key": "spacious"
+            }
+          ]
+        },
+        {
           "id": "hide_on_mobile",
           "type": "boolean",
           "format": "switch",
           "label": "إخفاء هذا القسم في الشاشات الصغيرة (الجوال)",
           "value": false,
-          "selected": false
+          "selected": false,
+          "required": false
         },
         {
           "id": "custom_class",
           "type": "string",
           "format": "text",
           "label": "كلاس CSS إضافي (للمطورين)",
-          "value": ""
+          "value": "",
+          "required": false
         }
       ]
     },
@@ -2253,19 +3339,105 @@
           "value": "/offers"
         },
         {
+          "id": "section_styling_title",
+          "type": "static",
+          "format": "title",
+          "label": "تنسيق القسم (الألوان، التخطيط، والحواف)"
+        },
+        {
+          "id": "section_bg",
+          "type": "string",
+          "format": "color",
+          "label": "لون خلفية القسم",
+          "description": "اتركه فارغاً لاستخدام اللون العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "section_text",
+          "type": "string",
+          "format": "color",
+          "label": "لون النصوص والعناوين في القسم",
+          "description": "اتركه فارغاً لاستخدام لون النصوص العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "section_accent",
+          "type": "string",
+          "format": "color",
+          "label": "لون التمييز والأزرار داخل القسم",
+          "description": "اتركه فارغاً لاستخدام اللون الأساسي العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "section_radius",
+          "type": "number",
+          "format": "number",
+          "label": "استدارة حواف البطاقات والعناصر في القسم (بكسل)",
+          "value": 14,
+          "min": 0,
+          "max": 32,
+          "required": false
+        },
+        {
+          "id": "section_border",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إظهار إطار حدود خفيف حول بطاقات القسم",
+          "value": false,
+          "selected": false,
+          "required": false
+        },
+        {
+          "id": "section_padding_y",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "المسافة الرأسية (الحشوة) أعلى وأسفل القسم",
+          "source": "Manual",
+          "value": "normal",
+          "selected": [
+            {
+              "label": "متوازن",
+              "value": "normal",
+              "key": "normal"
+            }
+          ],
+          "options": [
+            {
+              "label": "مدمج",
+              "value": "compact",
+              "key": "compact"
+            },
+            {
+              "label": "متوازن",
+              "value": "normal",
+              "key": "normal"
+            },
+            {
+              "label": "واسع",
+              "value": "spacious",
+              "key": "spacious"
+            }
+          ]
+        },
+        {
           "id": "hide_on_mobile",
           "type": "boolean",
           "format": "switch",
           "label": "إخفاء هذا القسم في الشاشات الصغيرة (الجوال)",
           "value": false,
-          "selected": false
+          "selected": false,
+          "required": false
         },
         {
           "id": "custom_class",
           "type": "string",
           "format": "text",
           "label": "كلاس CSS إضافي (للمطورين)",
-          "value": ""
+          "value": "",
+          "required": false
         }
       ]
     },
@@ -2365,19 +3537,152 @@
           ]
         },
         {
+          "id": "section_styling_title",
+          "type": "static",
+          "format": "title",
+          "label": "تنسيق القسم (الألوان، التخطيط، والحواف)"
+        },
+        {
+          "id": "section_bg",
+          "type": "string",
+          "format": "color",
+          "label": "لون خلفية القسم",
+          "description": "اتركه فارغاً لاستخدام اللون العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "section_text",
+          "type": "string",
+          "format": "color",
+          "label": "لون النصوص والعناوين في القسم",
+          "description": "اتركه فارغاً لاستخدام لون النصوص العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "section_accent",
+          "type": "string",
+          "format": "color",
+          "label": "لون التمييز والأزرار داخل القسم",
+          "description": "اتركه فارغاً لاستخدام اللون الأساسي العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "items_limit",
+          "type": "number",
+          "format": "number",
+          "label": "الحد الأقصى لعدد العناصر المعروضة",
+          "value": 6,
+          "min": 1,
+          "max": 12,
+          "required": false
+        },
+        {
+          "id": "columns_desktop",
+          "type": "number",
+          "format": "number",
+          "label": "عدد الأعمدة في الكمبيوتر",
+          "value": 3,
+          "min": 1,
+          "max": 6,
+          "required": false
+        },
+        {
+          "id": "columns_mobile",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "عدد الأعمدة في الجوال",
+          "source": "Manual",
+          "value": "1",
+          "selected": [
+            {
+              "label": "عمود واحد",
+              "value": "1",
+              "key": "1"
+            }
+          ],
+          "options": [
+            {
+              "label": "عمود واحد",
+              "value": "1",
+              "key": "1"
+            },
+            {
+              "label": "عمودان",
+              "value": "2",
+              "key": "2"
+            }
+          ]
+        },
+        {
+          "id": "section_radius",
+          "type": "number",
+          "format": "number",
+          "label": "استدارة حواف البطاقات والعناصر في القسم (بكسل)",
+          "value": 14,
+          "min": 0,
+          "max": 32,
+          "required": false
+        },
+        {
+          "id": "section_border",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إظهار إطار حدود خفيف حول بطاقات القسم",
+          "value": false,
+          "selected": false,
+          "required": false
+        },
+        {
+          "id": "section_padding_y",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "المسافة الرأسية (الحشوة) أعلى وأسفل القسم",
+          "source": "Manual",
+          "value": "normal",
+          "selected": [
+            {
+              "label": "متوازن",
+              "value": "normal",
+              "key": "normal"
+            }
+          ],
+          "options": [
+            {
+              "label": "مدمج",
+              "value": "compact",
+              "key": "compact"
+            },
+            {
+              "label": "متوازن",
+              "value": "normal",
+              "key": "normal"
+            },
+            {
+              "label": "واسع",
+              "value": "spacious",
+              "key": "spacious"
+            }
+          ]
+        },
+        {
           "id": "hide_on_mobile",
           "type": "boolean",
           "format": "switch",
           "label": "إخفاء هذا القسم في الشاشات الصغيرة (الجوال)",
           "value": false,
-          "selected": false
+          "selected": false,
+          "required": false
         },
         {
           "id": "custom_class",
           "type": "string",
           "format": "text",
           "label": "كلاس CSS إضافي (للمطورين)",
-          "value": ""
+          "value": "",
+          "required": false
         }
       ]
     },
@@ -2457,19 +3762,152 @@
           ]
         },
         {
+          "id": "section_styling_title",
+          "type": "static",
+          "format": "title",
+          "label": "تنسيق القسم (الألوان، التخطيط، والحواف)"
+        },
+        {
+          "id": "section_bg",
+          "type": "string",
+          "format": "color",
+          "label": "لون خلفية القسم",
+          "description": "اتركه فارغاً لاستخدام اللون العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "section_text",
+          "type": "string",
+          "format": "color",
+          "label": "لون النصوص والعناوين في القسم",
+          "description": "اتركه فارغاً لاستخدام لون النصوص العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "section_accent",
+          "type": "string",
+          "format": "color",
+          "label": "لون التمييز والأزرار داخل القسم",
+          "description": "اتركه فارغاً لاستخدام اللون الأساسي العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "items_limit",
+          "type": "number",
+          "format": "number",
+          "label": "الحد الأقصى لعدد العناصر المعروضة",
+          "value": 12,
+          "min": 2,
+          "max": 20,
+          "required": false
+        },
+        {
+          "id": "columns_desktop",
+          "type": "number",
+          "format": "number",
+          "label": "عدد الأعمدة في الكمبيوتر",
+          "value": 6,
+          "min": 1,
+          "max": 6,
+          "required": false
+        },
+        {
+          "id": "columns_mobile",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "عدد الأعمدة في الجوال",
+          "source": "Manual",
+          "value": "2",
+          "selected": [
+            {
+              "label": "عمودان",
+              "value": "2",
+              "key": "2"
+            }
+          ],
+          "options": [
+            {
+              "label": "عمود واحد",
+              "value": "1",
+              "key": "1"
+            },
+            {
+              "label": "عمودان",
+              "value": "2",
+              "key": "2"
+            }
+          ]
+        },
+        {
+          "id": "section_radius",
+          "type": "number",
+          "format": "number",
+          "label": "استدارة حواف البطاقات والعناصر في القسم (بكسل)",
+          "value": 14,
+          "min": 0,
+          "max": 32,
+          "required": false
+        },
+        {
+          "id": "section_border",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إظهار إطار حدود خفيف حول بطاقات القسم",
+          "value": false,
+          "selected": false,
+          "required": false
+        },
+        {
+          "id": "section_padding_y",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "المسافة الرأسية (الحشوة) أعلى وأسفل القسم",
+          "source": "Manual",
+          "value": "normal",
+          "selected": [
+            {
+              "label": "متوازن",
+              "value": "normal",
+              "key": "normal"
+            }
+          ],
+          "options": [
+            {
+              "label": "مدمج",
+              "value": "compact",
+              "key": "compact"
+            },
+            {
+              "label": "متوازن",
+              "value": "normal",
+              "key": "normal"
+            },
+            {
+              "label": "واسع",
+              "value": "spacious",
+              "key": "spacious"
+            }
+          ]
+        },
+        {
           "id": "hide_on_mobile",
           "type": "boolean",
           "format": "switch",
           "label": "إخفاء هذا القسم في الشاشات الصغيرة (الجوال)",
           "value": false,
-          "selected": false
+          "selected": false,
+          "required": false
         },
         {
           "id": "custom_class",
           "type": "string",
           "format": "text",
           "label": "كلاس CSS إضافي (للمطورين)",
-          "value": ""
+          "value": "",
+          "required": false
         }
       ]
     },
@@ -2569,19 +4007,105 @@
           "value": "/products"
         },
         {
+          "id": "section_styling_title",
+          "type": "static",
+          "format": "title",
+          "label": "تنسيق القسم (الألوان، التخطيط، والحواف)"
+        },
+        {
+          "id": "section_bg",
+          "type": "string",
+          "format": "color",
+          "label": "لون خلفية القسم",
+          "description": "اتركه فارغاً لاستخدام اللون العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "section_text",
+          "type": "string",
+          "format": "color",
+          "label": "لون النصوص والعناوين في القسم",
+          "description": "اتركه فارغاً لاستخدام لون النصوص العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "section_accent",
+          "type": "string",
+          "format": "color",
+          "label": "لون التمييز والأزرار داخل القسم",
+          "description": "اتركه فارغاً لاستخدام اللون الأساسي العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "section_radius",
+          "type": "number",
+          "format": "number",
+          "label": "استدارة حواف البطاقات والعناصر في القسم (بكسل)",
+          "value": 14,
+          "min": 0,
+          "max": 32,
+          "required": false
+        },
+        {
+          "id": "section_border",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إظهار إطار حدود خفيف حول بطاقات القسم",
+          "value": false,
+          "selected": false,
+          "required": false
+        },
+        {
+          "id": "section_padding_y",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "المسافة الرأسية (الحشوة) أعلى وأسفل القسم",
+          "source": "Manual",
+          "value": "normal",
+          "selected": [
+            {
+              "label": "متوازن",
+              "value": "normal",
+              "key": "normal"
+            }
+          ],
+          "options": [
+            {
+              "label": "مدمج",
+              "value": "compact",
+              "key": "compact"
+            },
+            {
+              "label": "متوازن",
+              "value": "normal",
+              "key": "normal"
+            },
+            {
+              "label": "واسع",
+              "value": "spacious",
+              "key": "spacious"
+            }
+          ]
+        },
+        {
           "id": "hide_on_mobile",
           "type": "boolean",
           "format": "switch",
           "label": "إخفاء هذا القسم في الشاشات الصغيرة (الجوال)",
           "value": false,
-          "selected": false
+          "selected": false,
+          "required": false
         },
         {
           "id": "custom_class",
           "type": "string",
           "format": "text",
           "label": "كلاس CSS إضافي (للمطورين)",
-          "value": ""
+          "value": "",
+          "required": false
         }
       ]
     },
@@ -2640,19 +4164,105 @@
           "value": "/products"
         },
         {
+          "id": "section_styling_title",
+          "type": "static",
+          "format": "title",
+          "label": "تنسيق القسم (الألوان، التخطيط، والحواف)"
+        },
+        {
+          "id": "section_bg",
+          "type": "string",
+          "format": "color",
+          "label": "لون خلفية القسم",
+          "description": "اتركه فارغاً لاستخدام اللون العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "section_text",
+          "type": "string",
+          "format": "color",
+          "label": "لون النصوص والعناوين في القسم",
+          "description": "اتركه فارغاً لاستخدام لون النصوص العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "section_accent",
+          "type": "string",
+          "format": "color",
+          "label": "لون التمييز والأزرار داخل القسم",
+          "description": "اتركه فارغاً لاستخدام اللون الأساسي العام للثيم.",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "section_radius",
+          "type": "number",
+          "format": "number",
+          "label": "استدارة حواف البطاقات والعناصر في القسم (بكسل)",
+          "value": 14,
+          "min": 0,
+          "max": 32,
+          "required": false
+        },
+        {
+          "id": "section_border",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إظهار إطار حدود خفيف حول بطاقات القسم",
+          "value": false,
+          "selected": false,
+          "required": false
+        },
+        {
+          "id": "section_padding_y",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "المسافة الرأسية (الحشوة) أعلى وأسفل القسم",
+          "source": "Manual",
+          "value": "normal",
+          "selected": [
+            {
+              "label": "متوازن",
+              "value": "normal",
+              "key": "normal"
+            }
+          ],
+          "options": [
+            {
+              "label": "مدمج",
+              "value": "compact",
+              "key": "compact"
+            },
+            {
+              "label": "متوازن",
+              "value": "normal",
+              "key": "normal"
+            },
+            {
+              "label": "واسع",
+              "value": "spacious",
+              "key": "spacious"
+            }
+          ]
+        },
+        {
           "id": "hide_on_mobile",
           "type": "boolean",
           "format": "switch",
           "label": "إخفاء هذا القسم في الشاشات الصغيرة (الجوال)",
           "value": false,
-          "selected": false
+          "selected": false,
+          "required": false
         },
         {
           "id": "custom_class",
           "type": "string",
           "format": "text",
           "label": "كلاس CSS إضافي (للمطورين)",
-          "value": ""
+          "value": "",
+          "required": false
         }
       ]
     }

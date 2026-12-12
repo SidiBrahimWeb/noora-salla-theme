@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { sanitizeCustomClass } from '../../lib/salla-cart';
 import type { CustomClassProps, TrustStripItem } from '../../lib/types';
+import { resolveItemsLimit, SectionWrapper } from './SectionWrapper';
 
 export const DEFAULT_TRUST_ITEMS: TrustStripItem[] = [
   { icon: 'truck', title: 'توصيل مجاني', subtitle: 'للطلبات فوق 300 ر.س' },
@@ -61,8 +62,9 @@ export interface NoraTrustStripProps extends NoraTrustStripData {
 
 export function NoraTrustStrip(props: NoraTrustStripProps) {
   const config: NoraTrustStripData = props.data ?? props;
-  const { items, embedded = false, hide_on_mobile = false, custom_class, className } = config;
-  const list = items && items.length > 0 ? items : DEFAULT_TRUST_ITEMS;
+  const { items, embedded = false, custom_class, className } = config;
+  const itemsLimit = resolveItemsLimit(config.items_limit, 5, 1, 5);
+  const list = (items && items.length > 0 ? items : DEFAULT_TRUST_ITEMS).slice(0, itemsLimit);
 
   const content = (
     <div
@@ -89,15 +91,8 @@ export function NoraTrustStrip(props: NoraTrustStripProps) {
   }
 
   return (
-    <section
-      className={sanitizeCustomClass(
-        'th-section th-section--compact',
-        hide_on_mobile && 'th-hide-mobile',
-        custom_class,
-        className,
-      )}
-    >
+    <SectionWrapper fields={config} baseClassName="th-section th-section--compact">
       <div className="th-container">{content}</div>
-    </section>
+    </SectionWrapper>
   );
 }

@@ -4,6 +4,7 @@ import { sanitizeCustomClass } from '../../lib/salla-cart';
 import { toInternalStorePath } from '../../lib/salla-url';
 import { extractDropdownValue, extractImageUrl } from '../../lib/theme-settings';
 import type { CustomClassProps } from '../../lib/types';
+import { resolveItemsLimit, SectionWrapper } from './SectionWrapper';
 
 export interface PromoBannerItem {
   image?: unknown;
@@ -51,20 +52,15 @@ export function NoraPromoBanners(props: NoraPromoBannersProps) {
   const layout =
     layoutRaw === '3-cols' || layoutRaw === 'bento-asymmetric' ? layoutRaw : '2-cols';
 
-  const items =
+  const itemsLimit = resolveItemsLimit(config.items_limit, 4, 1, 6);
+  const items = (
     Array.isArray(config.banners) && config.banners.length > 0
       ? config.banners
-      : FALLBACK_BANNERS;
+      : FALLBACK_BANNERS
+  ).slice(0, itemsLimit);
 
   return (
-    <section
-      className={sanitizeCustomClass(
-        'th-section th-promo-banners',
-        config.hide_on_mobile && 'th-hide-mobile',
-        config.custom_class,
-        config.className,
-      )}
-    >
+    <SectionWrapper fields={config} baseClassName="th-section th-promo-banners">
       <div className="th-container">
         {(config.eyebrow || config.title) && (
           <div className="th-section__head">
@@ -121,6 +117,6 @@ export function NoraPromoBanners(props: NoraPromoBannersProps) {
           })}
         </div>
       </div>
-    </section>
+    </SectionWrapper>
   );
 }

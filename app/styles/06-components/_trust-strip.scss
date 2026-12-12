@@ -2,18 +2,18 @@
 
 .th-hero-trust-strip {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(var(--sec-cols-mobile, 2), minmax(0, 1fr));
   gap: 14px;
 
   @include th-md {
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(var(--sec-cols-desktop, 5), minmax(0, 1fr));
   }
 }
 
 .th-hero-trust-card {
   background-color: var(--th-surface);
-  border: 1px solid var(--th-border);
-  border-radius: var(--th-radius-card);
+  border: 1px solid var(--sec-card-border, var(--th-border));
+  border-radius: var(--sec-radius, var(--th-radius-card));
   padding: 16px 14px;
   display: flex;
   align-items: center;
@@ -22,7 +22,7 @@
   transition: border-color 180ms ease;
 
   &:hover {
-    border-color: var(--th-accent-border);
+    border-color: var(--sec-accent, var(--th-accent-border));
   }
 }
 
@@ -30,8 +30,8 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background-color: var(--th-accent-soft);
-  color: var(--th-primary);
+  background-color: color-mix(in srgb, var(--sec-accent, var(--th-primary)) 12%, transparent);
+  color: var(--sec-accent, var(--th-primary));
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -48,7 +48,7 @@
 .th-hero-trust-card__title {
   font-size: 0.85rem;
   font-weight: 700;
-  color: var(--th-text);
+  color: var(--sec-text, var(--th-text));
   line-height: 1.3;
 }
 

@@ -6,26 +6,26 @@
 }
 
 .th-cats-grid--circles {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--sec-cols-mobile, 2), minmax(0, 1fr));
 
   @include th-md {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--sec-cols-desktop, 4), minmax(0, 1fr));
   }
 
   @include th-lg {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--sec-cols-desktop, 6), minmax(0, 1fr));
   }
 }
 
 .th-cats-grid--cards {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--sec-cols-mobile, 2), minmax(0, 1fr));
 
   @include th-md {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--sec-cols-desktop, 3), minmax(0, 1fr));
   }
 
   @include th-lg {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--sec-cols-desktop, 4), minmax(0, 1fr));
   }
 }
 
@@ -56,7 +56,7 @@
     height: 112px;
     border-radius: 50%;
     overflow: hidden;
-    border: 2px solid var(--th-border);
+    border: 2px solid var(--sec-card-border, var(--th-border));
     background-color: var(--th-surface-alt);
     display: flex;
     align-items: center;
@@ -65,14 +65,14 @@
   }
 
   &:hover .th-cat-card__media {
-    border-color: var(--th-primary);
+    border-color: var(--sec-accent, var(--th-primary));
   }
 }
 
 .th-cat-card--cards {
   background-color: var(--th-surface);
-  border: 1px solid var(--th-border);
-  border-radius: var(--th-radius-card);
+  border: 1px solid var(--sec-card-border, var(--th-border));
+  border-radius: var(--sec-radius, var(--th-radius-card));
   overflow: hidden;
   padding-bottom: 14px;
   box-shadow: var(--th-shadow-sm);
@@ -96,7 +96,7 @@
   flex-direction: row;
   padding: 8px 16px 8px 10px;
   border-radius: var(--th-radius-pill);
-  border: 1px solid var(--th-border);
+  border: 1px solid var(--sec-card-border, var(--th-border));
   background-color: var(--th-surface);
   text-align: start;
 
@@ -113,7 +113,7 @@
   }
 
   &:hover {
-    border-color: var(--th-primary);
+    border-color: var(--sec-accent, var(--th-primary));
   }
 }
 
@@ -126,7 +126,7 @@
 .th-cat-card__initial {
   font-size: 1.5rem;
   font-weight: 800;
-  color: var(--th-primary);
+  color: var(--sec-accent, var(--th-primary));
 }
 
 .th-cat-card__body {
@@ -138,7 +138,7 @@
 .th-cat-card__title {
   font-size: 0.9rem;
   font-weight: 700;
-  color: var(--th-text);
+  color: var(--sec-text, var(--th-text));
 }
 
 .th-cat-card__sub {

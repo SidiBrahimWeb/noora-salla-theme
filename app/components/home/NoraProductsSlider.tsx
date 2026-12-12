@@ -5,6 +5,7 @@ import { useTheme } from '@salla.sa/twilight-theme-engine/hooks/useTheme';
 import { NoraProductCard } from '../product/NoraProductCard';
 import { sanitizeCustomClass } from '../../lib/salla-cart';
 import type { CustomClassProps, SallaProduct } from '../../lib/types';
+import { resolveItemsLimit, SectionWrapper } from './SectionWrapper';
 
 type PickerValue =
   | string
@@ -183,10 +184,7 @@ export function resolveNoraProductsListParams(
   reverseOrder: boolean;
   limit: number;
 } {
-  const parsedLimit = Number(config.limit ?? 8);
-  const limit = Number.isFinite(parsedLimit)
-    ? Math.max(4, Math.min(16, Math.round(parsedLimit)))
-    : 8;
+  const limit = resolveItemsLimit(config.items_limit ?? config.limit, 8, 2, 16);
 
   const prehydrated = isPrehydratedProductList(config.products) ? config.products : [];
   const explicitSource = extractSingleValue(config.source);
@@ -292,12 +290,10 @@ export function NoraProductsSlider(props: NoraProductsSliderProps) {
     source: rawSource,
     category: rawCategory,
     products: rawProducts,
+    items_limit: rawItemsLimit,
     limit: rawLimit = 8,
     show_tabs,
     show_filter_tabs,
-    hide_on_mobile = false,
-    custom_class,
-    className,
   } = config;
 
   const { isRTL = true } = useTheme();
@@ -318,11 +314,12 @@ export function NoraProductsSlider(props: NoraProductsSliderProps) {
           source: rawSource,
           category: rawCategory,
           products: rawProducts,
+          items_limit: rawItemsLimit,
           limit: rawLimit,
         },
         activeTab,
       ),
-    [rawSource, rawCategory, rawProducts, rawLimit, activeTab],
+    [rawSource, rawCategory, rawProducts, rawItemsLimit, rawLimit, activeTab],
   );
 
   const {
@@ -421,15 +418,7 @@ export function NoraProductsSlider(props: NoraProductsSliderProps) {
   };
 
   return (
-    <section
-      className={sanitizeCustomClass(
-        'th-section',
-        'th-product-slider',
-        hide_on_mobile && 'th-hide-mobile',
-        custom_class,
-        className,
-      )}
-    >
+    <SectionWrapper fields={config} baseClassName="th-section th-product-slider">
       <div className="th-container">
         <div className="th-section__head">
           <div className="th-section__head-group">
@@ -527,6 +516,6 @@ export function NoraProductsSlider(props: NoraProductsSliderProps) {
           )}
         </div>
       </div>
-    </section>
+    </SectionWrapper>
   );
 }

@@ -2,10 +2,11 @@
 
 .th-countdown-banner {
   position: relative;
-  border-radius: var(--th-radius-card);
+  border-radius: var(--sec-radius, var(--th-radius-card));
+  border: 1px solid var(--sec-card-border, transparent);
   overflow: hidden;
-  background-color: var(--th-deal-bg, #111827);
-  color: #ffffff;
+  background-color: var(--sec-accent, var(--th-deal-bg, #111827));
+  color: var(--sec-text, #ffffff);
   padding: 32px 24px;
   display: flex;
   flex-direction: column;

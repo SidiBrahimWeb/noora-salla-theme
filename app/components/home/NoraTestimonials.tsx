@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { sanitizeCustomClass } from '../../lib/salla-cart';
 import { clampNumber, extractDropdownValue, extractImageUrl } from '../../lib/theme-settings';
 import type { CustomClassProps } from '../../lib/types';
+import { resolveItemsLimit, SectionWrapper } from './SectionWrapper';
 
 export interface NoraTestimonialItem {
   author_name?: string;
@@ -52,10 +53,12 @@ export function NoraTestimonials(props: NoraTestimonialsProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const layoutChoice = extractDropdownValue(config.layout) === 'slider' ? 'slider' : 'grid';
 
-  const list =
+  const itemsLimit = resolveItemsLimit(config.items_limit, 6, 1, 12);
+  const list = (
     Array.isArray(config.reviews) && config.reviews.length > 0
       ? config.reviews
-      : FALLBACK_REVIEWS;
+      : FALLBACK_REVIEWS
+  ).slice(0, itemsLimit);
 
   const scrollByAmount = (dir: -1 | 1) => {
     const el = trackRef.current;
@@ -64,14 +67,7 @@ export function NoraTestimonials(props: NoraTestimonialsProps) {
   };
 
   return (
-    <section
-      className={sanitizeCustomClass(
-        'th-section th-testimonials-section',
-        config.hide_on_mobile && 'th-hide-mobile',
-        config.custom_class,
-        config.className,
-      )}
-    >
+    <SectionWrapper fields={config} baseClassName="th-section th-testimonials-section">
       <div className="th-container">
         <div className="th-section__head">
           <div className="th-section__head-group">
@@ -153,6 +149,6 @@ export function NoraTestimonials(props: NoraTestimonialsProps) {
           })}
         </div>
       </div>
-    </section>
+    </SectionWrapper>
   );
 }

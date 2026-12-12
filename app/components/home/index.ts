@@ -18,3 +18,4 @@ export { NoraTestimonials } from './NoraTestimonials';
 export { NoraBrandsStrip } from './NoraBrandsStrip';
 export { NoraEditorialStory } from './NoraEditorialStory';
 export { NoraVideoBanner } from './NoraVideoBanner';
+export { SectionWrapper, buildSectionStyle, resolveItemsLimit } from './SectionWrapper';

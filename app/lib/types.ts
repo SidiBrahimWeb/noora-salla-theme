@@ -170,11 +170,22 @@ export interface SallaCartState {
   items: SallaCartItem[];
 }
 
-export interface CustomClassProps {
+export interface SectionStyleFields {
+  section_bg?: string;
+  section_text?: string;
+  section_accent?: string;
+  items_limit?: number | string;
+  columns_desktop?: number | string;
+  columns_mobile?: unknown;
+  section_radius?: number | string;
+  section_border?: boolean;
+  section_padding_y?: unknown;
+  hide_on_mobile?: boolean;
   custom_class?: string;
   className?: string;
-  hide_on_mobile?: boolean;
 }
+
+export interface CustomClassProps extends SectionStyleFields {}
 
 export interface TrustStripItem {
   icon?: string;

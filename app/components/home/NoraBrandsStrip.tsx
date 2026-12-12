@@ -1,9 +1,9 @@
 import { Link } from '@salla.sa/twilight-theme-engine/common';
 import { useStore } from '@salla.sa/twilight-theme-engine/hooks/useStore';
-import { sanitizeCustomClass } from '../../lib/salla-cart';
 import { toInternalStorePath } from '../../lib/salla-url';
 import { extractDropdownValue, extractImageUrl } from '../../lib/theme-settings';
 import type { CustomClassProps } from '../../lib/types';
+import { resolveItemsLimit, SectionWrapper } from './SectionWrapper';
 
 export interface NoraBrandItem {
   logo?: unknown;
@@ -36,8 +36,10 @@ export function NoraBrandsStrip(props: NoraBrandsStripProps) {
   const store = useStore();
   const mode = extractDropdownValue(config.display_mode) === 'marquee' ? 'marquee' : 'grid';
 
-  const list =
-    Array.isArray(config.brands) && config.brands.length > 0 ? config.brands : FALLBACK_BRANDS;
+  const itemsLimit = resolveItemsLimit(config.items_limit, 12, 2, 20);
+  const list = (
+    Array.isArray(config.brands) && config.brands.length > 0 ? config.brands : FALLBACK_BRANDS
+  ).slice(0, itemsLimit);
 
   const renderBrandCard = (brand: NoraBrandItem, key: string) => {
     const logoUrl = extractImageUrl(brand.logo);
@@ -61,14 +63,7 @@ export function NoraBrandsStrip(props: NoraBrandsStripProps) {
   };
 
   return (
-    <section
-      className={sanitizeCustomClass(
-        'th-section th-section--compact th-brands-strip',
-        config.hide_on_mobile && 'th-hide-mobile',
-        config.custom_class,
-        config.className,
-      )}
-    >
+    <SectionWrapper fields={config} baseClassName="th-section th-section--compact th-brands-strip">
       <div className="th-container">
         {(config.eyebrow || config.title) && (
           <div className="th-section__head th-section__head--centered">
@@ -92,6 +87,6 @@ export function NoraBrandsStrip(props: NoraBrandsStripProps) {
           </div>
         )}
       </div>
-    </section>
+    </SectionWrapper>
   );
 }
