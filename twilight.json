@@ -964,6 +964,12 @@
       "icon": "sicon-layout-grid-rearrange",
       "fields": [
         {
+          "id": "title_section_content",
+          "type": "static",
+          "format": "title",
+          "label": "محتوى القسم"
+        },
+        {
           "id": "banner_mode",
           "type": "items",
           "format": "dropdown-list",
@@ -1305,10 +1311,10 @@
           ]
         },
         {
-          "id": "section_styling_title",
+          "id": "title_section_colors",
           "type": "static",
           "format": "title",
-          "label": "تنسيق القسم (الألوان، التخطيط، والحواف)"
+          "label": "الألوان الخاصة بالقسم"
         },
         {
           "id": "section_bg",
@@ -1336,6 +1342,12 @@
           "description": "اتركه فارغاً لاستخدام اللون الأساسي العام للثيم.",
           "value": "",
           "required": false
+        },
+        {
+          "id": "title_section_borders_mobile",
+          "type": "static",
+          "format": "title",
+          "label": "الحواف والحدود والجوال"
         },
         {
           "id": "section_radius",
@@ -1438,6 +1450,12 @@
       "icon": "sicon-sparkles",
       "fields": [
         {
+          "id": "title_section_content",
+          "type": "static",
+          "format": "title",
+          "label": "محتوى القسم"
+        },
+        {
           "id": "badge",
           "type": "string",
           "format": "text",
@@ -1506,10 +1524,10 @@
           "label": "معرف المنتج للإضافة السريعة"
         },
         {
-          "id": "section_styling_title",
+          "id": "title_section_colors",
           "type": "static",
           "format": "title",
-          "label": "تنسيق القسم (الألوان، التخطيط، والحواف)"
+          "label": "الألوان الخاصة بالقسم"
         },
         {
           "id": "section_bg",
@@ -1537,6 +1555,12 @@
           "description": "اتركه فارغاً لاستخدام اللون الأساسي العام للثيم.",
           "value": "",
           "required": false
+        },
+        {
+          "id": "title_section_borders_mobile",
+          "type": "static",
+          "format": "title",
+          "label": "الحواف والحدود والجوال"
         },
         {
           "id": "section_radius",
@@ -1615,6 +1639,12 @@
       "icon": "sicon-camera",
       "fields": [
         {
+          "id": "title_section_content",
+          "type": "static",
+          "format": "title",
+          "label": "محتوى القسم"
+        },
+        {
           "id": "slides",
           "type": "collection",
           "label": "الشرائح السينمائية",
@@ -1673,10 +1703,10 @@
           ]
         },
         {
-          "id": "section_styling_title",
+          "id": "title_section_colors",
           "type": "static",
           "format": "title",
-          "label": "تنسيق القسم (الألوان، التخطيط، والحواف)"
+          "label": "الألوان الخاصة بالقسم"
         },
         {
           "id": "section_bg",
@@ -1704,6 +1734,12 @@
           "description": "اتركه فارغاً لاستخدام اللون الأساسي العام للثيم.",
           "value": "",
           "required": false
+        },
+        {
+          "id": "title_section_borders_mobile",
+          "type": "static",
+          "format": "title",
+          "label": "الحواف والحدود والجوال"
         },
         {
           "id": "section_radius",
@@ -1781,6 +1817,12 @@
       "path": "home.nora-hero-digital",
       "icon": "sicon-laptop",
       "fields": [
+        {
+          "id": "title_section_content",
+          "type": "static",
+          "format": "title",
+          "label": "محتوى القسم"
+        },
         {
           "id": "title",
           "type": "string",
@@ -1865,10 +1907,10 @@
           "label": "معرف المنتج للإضافة السريعة"
         },
         {
-          "id": "section_styling_title",
+          "id": "title_section_colors",
           "type": "static",
           "format": "title",
-          "label": "تنسيق القسم (الألوان، التخطيط، والحواف)"
+          "label": "الألوان الخاصة بالقسم"
         },
         {
           "id": "section_bg",
@@ -1896,6 +1938,12 @@
           "description": "اتركه فارغاً لاستخدام اللون الأساسي العام للثيم.",
           "value": "",
           "required": false
+        },
+        {
+          "id": "title_section_borders_mobile",
+          "type": "static",
+          "format": "title",
+          "label": "الحواف والحدود والجوال"
         },
         {
           "id": "section_radius",
@@ -1973,6 +2021,12 @@
       "path": "home.nora-products-slider",
       "icon": "sicon-shopping-bag",
       "fields": [
+        {
+          "id": "title_section_content",
+          "type": "static",
+          "format": "title",
+          "label": "محتوى القسم"
+        },
         {
           "id": "eyebrow",
           "type": "string",
@@ -2060,10 +2114,10 @@
           "selected": true
         },
         {
-          "id": "section_styling_title",
+          "id": "title_section_colors",
           "type": "static",
           "format": "title",
-          "label": "تنسيق القسم (الألوان، التخطيط، والحواف)"
+          "label": "الألوان الخاصة بالقسم"
         },
         {
           "id": "section_bg",
@@ -2091,6 +2145,12 @@
           "description": "اتركه فارغاً لاستخدام اللون الأساسي العام للثيم.",
           "value": "",
           "required": false
+        },
+        {
+          "id": "title_section_layout",
+          "type": "static",
+          "format": "title",
+          "label": "العدد والتخطيط"
         },
         {
           "id": "items_limit",
@@ -2138,6 +2198,12 @@
               "key": "2"
             }
           ]
+        },
+        {
+          "id": "title_section_borders_mobile",
+          "type": "static",
+          "format": "title",
+          "label": "الحواف والحدود والجوال"
         },
         {
           "id": "section_radius",
@@ -2216,6 +2282,12 @@
       "icon": "sicon-shield-check",
       "fields": [
         {
+          "id": "title_section_content",
+          "type": "static",
+          "format": "title",
+          "label": "محتوى القسم"
+        },
+        {
           "id": "items",
           "type": "collection",
           "label": "عناصر الثقة",
@@ -2243,10 +2315,10 @@
           ]
         },
         {
-          "id": "section_styling_title",
+          "id": "title_section_colors",
           "type": "static",
           "format": "title",
-          "label": "تنسيق القسم (الألوان، التخطيط، والحواف)"
+          "label": "الألوان الخاصة بالقسم"
         },
         {
           "id": "section_bg",
@@ -2274,6 +2346,12 @@
           "description": "اتركه فارغاً لاستخدام اللون الأساسي العام للثيم.",
           "value": "",
           "required": false
+        },
+        {
+          "id": "title_section_layout",
+          "type": "static",
+          "format": "title",
+          "label": "العدد والتخطيط"
         },
         {
           "id": "items_limit",
@@ -2321,6 +2399,12 @@
               "key": "2"
             }
           ]
+        },
+        {
+          "id": "title_section_borders_mobile",
+          "type": "static",
+          "format": "title",
+          "label": "الحواف والحدود والجوال"
         },
         {
           "id": "section_radius",
@@ -2399,6 +2483,12 @@
       "icon": "sicon-help-circle",
       "fields": [
         {
+          "id": "title_section_content",
+          "type": "static",
+          "format": "title",
+          "label": "محتوى القسم"
+        },
+        {
           "id": "eyebrow",
           "type": "string",
           "format": "text",
@@ -2434,10 +2524,10 @@
           ]
         },
         {
-          "id": "section_styling_title",
+          "id": "title_section_colors",
           "type": "static",
           "format": "title",
-          "label": "تنسيق القسم (الألوان، التخطيط، والحواف)"
+          "label": "الألوان الخاصة بالقسم"
         },
         {
           "id": "section_bg",
@@ -2465,6 +2555,12 @@
           "description": "اتركه فارغاً لاستخدام اللون الأساسي العام للثيم.",
           "value": "",
           "required": false
+        },
+        {
+          "id": "title_section_layout",
+          "type": "static",
+          "format": "title",
+          "label": "العدد والتخطيط"
         },
         {
           "id": "items_limit",
@@ -2512,6 +2608,12 @@
               "key": "2"
             }
           ]
+        },
+        {
+          "id": "title_section_borders_mobile",
+          "type": "static",
+          "format": "title",
+          "label": "الحواف والحدود والجوال"
         },
         {
           "id": "section_radius",
@@ -2589,6 +2691,12 @@
       "path": "home.nora-categories-grid",
       "icon": "sicon-layout-grid-rearrange",
       "fields": [
+        {
+          "id": "title_section_content",
+          "type": "static",
+          "format": "title",
+          "label": "محتوى القسم"
+        },
         {
           "id": "eyebrow",
           "type": "string",
@@ -2697,10 +2805,10 @@
           ]
         },
         {
-          "id": "section_styling_title",
+          "id": "title_section_colors",
           "type": "static",
           "format": "title",
-          "label": "تنسيق القسم (الألوان، التخطيط، والحواف)"
+          "label": "الألوان الخاصة بالقسم"
         },
         {
           "id": "section_bg",
@@ -2728,6 +2836,12 @@
           "description": "اتركه فارغاً لاستخدام اللون الأساسي العام للثيم.",
           "value": "",
           "required": false
+        },
+        {
+          "id": "title_section_layout",
+          "type": "static",
+          "format": "title",
+          "label": "العدد والتخطيط"
         },
         {
           "id": "items_limit",
@@ -2775,6 +2889,12 @@
               "key": "2"
             }
           ]
+        },
+        {
+          "id": "title_section_borders_mobile",
+          "type": "static",
+          "format": "title",
+          "label": "الحواف والحدود والجوال"
         },
         {
           "id": "section_radius",
@@ -2852,6 +2972,12 @@
       "path": "home.nora-promo-banners",
       "icon": "sicon-image",
       "fields": [
+        {
+          "id": "title_section_content",
+          "type": "static",
+          "format": "title",
+          "label": "محتوى القسم"
+        },
         {
           "id": "eyebrow",
           "type": "string",
@@ -2952,10 +3078,10 @@
           ]
         },
         {
-          "id": "section_styling_title",
+          "id": "title_section_colors",
           "type": "static",
           "format": "title",
-          "label": "تنسيق القسم (الألوان، التخطيط، والحواف)"
+          "label": "الألوان الخاصة بالقسم"
         },
         {
           "id": "section_bg",
@@ -2983,6 +3109,12 @@
           "description": "اتركه فارغاً لاستخدام اللون الأساسي العام للثيم.",
           "value": "",
           "required": false
+        },
+        {
+          "id": "title_section_layout",
+          "type": "static",
+          "format": "title",
+          "label": "العدد والتخطيط"
         },
         {
           "id": "items_limit",
@@ -3030,6 +3162,12 @@
               "key": "2"
             }
           ]
+        },
+        {
+          "id": "title_section_borders_mobile",
+          "type": "static",
+          "format": "title",
+          "label": "الحواف والحدود والجوال"
         },
         {
           "id": "section_radius",
@@ -3108,6 +3246,12 @@
       "icon": "sicon-star",
       "fields": [
         {
+          "id": "title_section_content",
+          "type": "static",
+          "format": "title",
+          "label": "محتوى القسم"
+        },
+        {
           "id": "product",
           "type": "items",
           "format": "dropdown-list",
@@ -3167,10 +3311,10 @@
           "value": "أضف للسلة الآن"
         },
         {
-          "id": "section_styling_title",
+          "id": "title_section_colors",
           "type": "static",
           "format": "title",
-          "label": "تنسيق القسم (الألوان، التخطيط، والحواف)"
+          "label": "الألوان الخاصة بالقسم"
         },
         {
           "id": "section_bg",
@@ -3198,6 +3342,12 @@
           "description": "اتركه فارغاً لاستخدام اللون الأساسي العام للثيم.",
           "value": "",
           "required": false
+        },
+        {
+          "id": "title_section_borders_mobile",
+          "type": "static",
+          "format": "title",
+          "label": "الحواف والحدود والجوال"
         },
         {
           "id": "section_radius",
@@ -3276,6 +3426,12 @@
       "icon": "sicon-clock",
       "fields": [
         {
+          "id": "title_section_content",
+          "type": "static",
+          "format": "title",
+          "label": "محتوى القسم"
+        },
+        {
           "id": "image",
           "type": "string",
           "format": "image",
@@ -3339,10 +3495,10 @@
           "value": "/offers"
         },
         {
-          "id": "section_styling_title",
+          "id": "title_section_colors",
           "type": "static",
           "format": "title",
-          "label": "تنسيق القسم (الألوان، التخطيط، والحواف)"
+          "label": "الألوان الخاصة بالقسم"
         },
         {
           "id": "section_bg",
@@ -3370,6 +3526,12 @@
           "description": "اتركه فارغاً لاستخدام اللون الأساسي العام للثيم.",
           "value": "",
           "required": false
+        },
+        {
+          "id": "title_section_borders_mobile",
+          "type": "static",
+          "format": "title",
+          "label": "الحواف والحدود والجوال"
         },
         {
           "id": "section_radius",
@@ -3447,6 +3609,12 @@
       "path": "home.nora-testimonials",
       "icon": "sicon-chat",
       "fields": [
+        {
+          "id": "title_section_content",
+          "type": "static",
+          "format": "title",
+          "label": "محتوى القسم"
+        },
         {
           "id": "eyebrow",
           "type": "string",
@@ -3537,10 +3705,10 @@
           ]
         },
         {
-          "id": "section_styling_title",
+          "id": "title_section_colors",
           "type": "static",
           "format": "title",
-          "label": "تنسيق القسم (الألوان، التخطيط، والحواف)"
+          "label": "الألوان الخاصة بالقسم"
         },
         {
           "id": "section_bg",
@@ -3568,6 +3736,12 @@
           "description": "اتركه فارغاً لاستخدام اللون الأساسي العام للثيم.",
           "value": "",
           "required": false
+        },
+        {
+          "id": "title_section_layout",
+          "type": "static",
+          "format": "title",
+          "label": "العدد والتخطيط"
         },
         {
           "id": "items_limit",
@@ -3615,6 +3789,12 @@
               "key": "2"
             }
           ]
+        },
+        {
+          "id": "title_section_borders_mobile",
+          "type": "static",
+          "format": "title",
+          "label": "الحواف والحدود والجوال"
         },
         {
           "id": "section_radius",
@@ -3693,6 +3873,12 @@
       "icon": "sicon-award",
       "fields": [
         {
+          "id": "title_section_content",
+          "type": "static",
+          "format": "title",
+          "label": "محتوى القسم"
+        },
+        {
           "id": "eyebrow",
           "type": "string",
           "format": "text",
@@ -3762,10 +3948,10 @@
           ]
         },
         {
-          "id": "section_styling_title",
+          "id": "title_section_colors",
           "type": "static",
           "format": "title",
-          "label": "تنسيق القسم (الألوان، التخطيط، والحواف)"
+          "label": "الألوان الخاصة بالقسم"
         },
         {
           "id": "section_bg",
@@ -3793,6 +3979,12 @@
           "description": "اتركه فارغاً لاستخدام اللون الأساسي العام للثيم.",
           "value": "",
           "required": false
+        },
+        {
+          "id": "title_section_layout",
+          "type": "static",
+          "format": "title",
+          "label": "العدد والتخطيط"
         },
         {
           "id": "items_limit",
@@ -3840,6 +4032,12 @@
               "key": "2"
             }
           ]
+        },
+        {
+          "id": "title_section_borders_mobile",
+          "type": "static",
+          "format": "title",
+          "label": "الحواف والحدود والجوال"
         },
         {
           "id": "section_radius",
@@ -3917,6 +4115,12 @@
       "path": "home.nora-editorial-story",
       "icon": "sicon-book",
       "fields": [
+        {
+          "id": "title_section_content",
+          "type": "static",
+          "format": "title",
+          "label": "محتوى القسم"
+        },
         {
           "id": "image",
           "type": "string",
@@ -4007,10 +4211,10 @@
           "value": "/products"
         },
         {
-          "id": "section_styling_title",
+          "id": "title_section_colors",
           "type": "static",
           "format": "title",
-          "label": "تنسيق القسم (الألوان، التخطيط، والحواف)"
+          "label": "الألوان الخاصة بالقسم"
         },
         {
           "id": "section_bg",
@@ -4038,6 +4242,12 @@
           "description": "اتركه فارغاً لاستخدام اللون الأساسي العام للثيم.",
           "value": "",
           "required": false
+        },
+        {
+          "id": "title_section_borders_mobile",
+          "type": "static",
+          "format": "title",
+          "label": "الحواف والحدود والجوال"
         },
         {
           "id": "section_radius",
@@ -4116,6 +4326,12 @@
       "icon": "sicon-video-camera",
       "fields": [
         {
+          "id": "title_section_content",
+          "type": "static",
+          "format": "title",
+          "label": "محتوى القسم"
+        },
+        {
           "id": "video_url",
           "type": "string",
           "format": "url",
@@ -4164,10 +4380,10 @@
           "value": "/products"
         },
         {
-          "id": "section_styling_title",
+          "id": "title_section_colors",
           "type": "static",
           "format": "title",
-          "label": "تنسيق القسم (الألوان، التخطيط، والحواف)"
+          "label": "الألوان الخاصة بالقسم"
         },
         {
           "id": "section_bg",
@@ -4195,6 +4411,12 @@
           "description": "اتركه فارغاً لاستخدام اللون الأساسي العام للثيم.",
           "value": "",
           "required": false
+        },
+        {
+          "id": "title_section_borders_mobile",
+          "type": "static",
+          "format": "title",
+          "label": "الحواف والحدود والجوال"
         },
         {
           "id": "section_radius",
