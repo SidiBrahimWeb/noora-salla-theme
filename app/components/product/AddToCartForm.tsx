@@ -15,7 +15,7 @@ import type { ReactNode } from 'react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useHydrated } from '../../hooks/useHydrated';
 import { usePriceBump } from '../../hooks/usePriceBump';
-import { ProductOptionsPanel, type PanelOption } from '../common/ProductOptionsPanel';
+import { ProductOptionsPanel, type PanelOption } from '../common';
 import { PriceAmount } from './PriceAmount';
 
 /** The web component's `type="submit"` path skips its own loader, so drive the

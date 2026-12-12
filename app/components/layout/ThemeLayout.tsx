@@ -88,6 +88,7 @@ export function ThemeLayout({ children }: ThemeLayoutProps) {
   const [cart, setCart] = useState<SallaCartState>(INITIAL_CART);
   const [cartOpen, setCartOpen] = useState(false);
   const prevCartCountRef = useRef<number | null>(null);
+  const fontLinkRef = useRef<HTMLLinkElement | null>(null);
 
   const presetChoice = extractDropdownValue(settings?.theme_preset) || 'modern';
   const fontChoice = extractDropdownValue(settings?.font_family) || 'inherit';
@@ -238,29 +239,38 @@ export function ThemeLayout({ children }: ThemeLayoutProps) {
     };
   }, [customVars]);
 
-  // Dynamically load the chosen Google Font on the client (never blocks SSR)
+  // Dynamically load the chosen Google Font on the client via ref (never blocks SSR)
   useEffect(() => {
     if (typeof document === 'undefined') return;
-    const linkId = 'th-google-font-stylesheet';
-    const existing = document.getElementById(linkId) as HTMLLinkElement | null;
     const href = GOOGLE_FONTS_MAP[fontChoice];
 
     if (!href) {
-      if (existing) existing.remove();
+      fontLinkRef.current?.remove();
+      fontLinkRef.current = null;
       return;
     }
 
-    if (existing) {
-      if (existing.href !== href) existing.href = href;
+    if (fontLinkRef.current) {
+      if (fontLinkRef.current.href !== href) {
+        fontLinkRef.current.href = href;
+      }
       return;
     }
 
     const link = document.createElement('link');
-    link.id = linkId;
+    link.id = 'th-google-font-stylesheet';
     link.rel = 'stylesheet';
     link.href = href;
     document.head.appendChild(link);
+    fontLinkRef.current = link;
   }, [fontChoice]);
+
+  useEffect(() => {
+    return () => {
+      fontLinkRef.current?.remove();
+      fontLinkRef.current = null;
+    };
+  }, []);
 
   useEffect(() => {
     let mounted = true;

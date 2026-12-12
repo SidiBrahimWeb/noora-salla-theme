@@ -241,6 +241,7 @@ export function ProductPageView({ product, breadcrumbs }: ProductPageViewProps) 
   return (
     <section className="th-pdp">
       <div className="th-container">
+        <HookSlot name="product:start" context={{ product }} />
         <HookSlot name="product:single.start" context={{ product }} />
 
         {/* Top Bar & Breadcrumbs */}
@@ -355,6 +356,8 @@ export function ProductPageView({ product, breadcrumbs }: ProductPageViewProps) 
 
           {/* Sticky Buy Box */}
           <div className="th-pdp__buy-box">
+            <HookSlot name="product:details.start" context={{ product }} />
+
             <div className="th-pdp__meta">
               <div className="th-pdp__meta-badges">
                 {showStock && (
@@ -521,10 +524,12 @@ export function ProductPageView({ product, breadcrumbs }: ProductPageViewProps) 
             )}
 
             <HookSlot name="product:single.form.end" context={{ product }} />
+            <HookSlot name="product:details.end" context={{ product }} />
           </div>
         </div>
 
         {/* Product Details Tabs */}
+        <HookSlot name="product:single.description" context={{ product }} />
         <HookSlot name="product:single.description.start" context={{ product }} />
 
         <div className="th-pdp-tabs">
@@ -634,6 +639,8 @@ export function ProductPageView({ product, breadcrumbs }: ProductPageViewProps) 
         <HookSlot name="product:single.description.end" context={{ product }} />
 
         {/* Related Products Section */}
+        <HookSlot name="product:related.start" context={{ product }} />
+
         {relatedProducts.length > 0 && (
           <div className="th-pdp-related">
             <div className="th-section__head">
@@ -650,7 +657,10 @@ export function ProductPageView({ product, breadcrumbs }: ProductPageViewProps) 
           </div>
         )}
 
+        <HookSlot name="product:related.end" context={{ product }} />
+
         <HookSlot name="product:single.end" context={{ product }} />
+        <HookSlot name="product:end" context={{ product }} />
       </div>
 
       {/* Lightbox Modal */}
@@ -693,7 +703,13 @@ export function ProductPageView({ product, breadcrumbs }: ProductPageViewProps) 
                 </button>
               </>
             )}
-            <img src={mainImage.url} alt={mainImage.alt} className="th-lightbox__img" />
+            <img
+              src={mainImage.url}
+              alt={mainImage.alt}
+              width={1200}
+              height={1200}
+              className="th-lightbox__img"
+            />
           </div>
         </div>
       )}

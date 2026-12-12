@@ -7,7 +7,7 @@ import { useCartItemRemoval } from '@salla.sa/twilight-theme-engine/cart';
 import { Link, Image } from '@salla.sa/twilight-theme-engine/common';
 import { SallaCartItemOffers } from '@salla.sa/twilight-components-react/cart-item-offers';
 import { Delete01Icon, HeartIcon, MinusIcon, PlusIcon } from '../icons';
-import { ProductOptionsPanel, type PanelOption } from '../common/ProductOptionsPanel';
+import { ProductOptionsPanel, type PanelOption } from '../common';
 
 interface CartItemProps {
   item: CartItemType;

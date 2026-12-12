@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { SallaMetadata } from '@salla.sa/twilight-components-react/metadata';
 
 interface ProductMetadataProps {
@@ -6,86 +6,94 @@ interface ProductMetadataProps {
   className?: string;
 }
 
+function setOpenClassName(el: HTMLElement, isOpen: boolean) {
+  const tokens = el.className.split(/\s+/).filter(Boolean);
+  const hasOpen = tokens.includes('is-open');
+  if (isOpen && !hasOpen) {
+    el.className = [...tokens, 'is-open'].join(' ');
+  } else if (!isOpen && hasOpen) {
+    el.className = tokens.filter((t) => t !== 'is-open').join(' ');
+  }
+}
+
 /**
  * `<SallaMetadata>` (product specs) rendered as collapsible accordion groups.
  *
- * The web component emits static `.s-metadata-box` blocks — this wires
- * click-to-toggle on their `.s-metadata-box-header`s (adds `.is-open` on the
- * box; the open/closed styling lives in `04-components/metadata.scss`) and
- * opens the first group once it appears. A MutationObserver handles the async
- * spec fetch; the click handler is delegated so it survives re-renders.
- *
- * Rendered under the gallery slider on `md`+ ({@link ProductGallery}) and at the
- * end of the description on mobile ({@link ProductDetails}); the `className`
- * carries the `hidden md:block` / `md:hidden` toggle.
- *
- * The headers are plain `<div>`s, so each one also gets `role="button"`,
- * `tabindex="0"` and an `aria-expanded` that follows its box, and Enter / Space
- * toggle it — otherwise keyboard and screen-reader users can only read the
- * first group.
- *
- * The build's `no-manual-dom` check flags the `classList` / attribute calls.
- * They stay: the boxes are rendered by `<salla-metadata>`, not React, so there
- * is no ref or React state that reaches them.
+ * The web component emits static `.s-metadata-box` blocks — React state
+ * (`openIndices`) tracks which groups are expanded (defaulting to index 0) and
+ * syncs `.is-open` + `aria-expanded` / keyboard accessibility onto the
+ * rendered headers. A MutationObserver re-syncs when specs arrive asynchronously.
  */
 export function ProductMetadata({ className }: ProductMetadataProps) {
   const rootRef = useRef<HTMLDivElement>(null);
+  const [openIndices, setOpenIndices] = useState<number[]>([0]);
+
+  const syncBoxes = useCallback((openList: number[]) => {
+    const root = rootRef.current;
+    if (!root) return;
+
+    const openSet = new Set(openList);
+    const boxes = root.querySelectorAll<HTMLElement>('.s-metadata-box');
+    boxes.forEach((box, idx) => {
+      const isOpen = openSet.has(idx);
+      setOpenClassName(box, isOpen);
+      const header = box.querySelector<HTMLElement>('.s-metadata-box-header');
+      if (header) {
+        if (!header.hasAttribute('role')) {
+          header.setAttribute('role', 'button');
+          header.setAttribute('tabindex', '0');
+        }
+        header.setAttribute('aria-expanded', String(isOpen));
+      }
+    });
+  }, []);
+
+  useEffect(() => {
+    syncBoxes(openIndices);
+  }, [openIndices, syncBoxes]);
 
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
 
-    const syncExpanded = (header: Element) =>
-      header.setAttribute(
-        'aria-expanded',
-        String(!!header.parentElement?.classList.contains('is-open'))
-      );
-
-    // Runs on every change under the root: the specs arrive after an async fetch,
-    // and the component can re-render its boxes.
-    let opened = false;
-    const setUp = () => {
-      if (!opened) {
-        const first = root.querySelector<HTMLElement>('.s-metadata-box');
-        if (first) {
-          first.classList.add('is-open');
-          opened = true;
-        }
-      }
-      root.querySelectorAll('.s-metadata-box-header').forEach((header) => {
-        if (!header.hasAttribute('role')) {
-          header.setAttribute('role', 'button');
-          header.setAttribute('tabindex', '0');
-        }
-        syncExpanded(header);
+    const observer = new MutationObserver(() => {
+      setOpenIndices((prev) => {
+        syncBoxes(prev);
+        return prev;
       });
-    };
-
-    const observer = new MutationObserver(setUp);
+    });
     observer.observe(root, { childList: true, subtree: true });
-    setUp();
 
     const headerOf = (event: Event) => {
       const header = (event.target as HTMLElement).closest('.s-metadata-box-header');
       return header && root.contains(header) ? header : null;
     };
-    const toggle = (header: Element) => {
-      header.parentElement?.classList.toggle('is-open');
-      syncExpanded(header);
+
+    const toggleHeader = (header: Element) => {
+      const boxes = Array.from(root.querySelectorAll<HTMLElement>('.s-metadata-box'));
+      const box = header.parentElement as HTMLElement | null;
+      const idx = box ? boxes.indexOf(box) : -1;
+      if (idx < 0) return;
+
+      setOpenIndices((prev) =>
+        prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx],
+      );
     };
 
     const onClick = (event: MouseEvent) => {
       const header = headerOf(event);
-      if (header) toggle(header);
+      if (header) toggleHeader(header);
     };
+
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Enter' && event.key !== ' ') return;
       const header = headerOf(event);
       if (!header) return;
       // Space would otherwise scroll the page.
       event.preventDefault();
-      toggle(header);
+      toggleHeader(header);
     };
+
     root.addEventListener('click', onClick);
     root.addEventListener('keydown', onKeyDown);
 
@@ -94,7 +102,7 @@ export function ProductMetadata({ className }: ProductMetadataProps) {
       root.removeEventListener('click', onClick);
       root.removeEventListener('keydown', onKeyDown);
     };
-  }, []);
+  }, [syncBoxes]);
 
   return (
     <div ref={rootRef} className={`product-metadata${className ? ` ${className}` : ''}`}>

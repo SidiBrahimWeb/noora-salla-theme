@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { product, type ProductsListSource } from '@salla.sa/twilight-theme-engine/api/product';
 import { useTheme } from '@salla.sa/twilight-theme-engine/hooks/useTheme';
-import { NoraProductCard } from '../product/NoraProductCard';
+import { NoraProductCard } from '../product';
 import { sanitizeCustomClass } from '../../lib/salla-cart';
 import type { CustomClassProps, SallaProduct } from '../../lib/types';
 import { resolveItemsLimit, SectionWrapper } from './SectionWrapper';
